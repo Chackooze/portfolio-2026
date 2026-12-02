@@ -118,7 +118,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 </dl>
 
                 {/* Hero visual */}
-                {project.cover ? (
+                {project.video ? null : project.cover ? (
                   <div className="border-b border-ink/15 bg-paper">
                     <img src={project.cover} alt={`${project.title} · ${project.type}`} className="mx-auto block w-full" decoding="async" />
                   </div>
@@ -190,7 +190,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     )}
                     {project.link && (
                       <a href={project.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink bg-lime px-6 py-3 font-semibold">
-                        View full project <ArrowUpRight className="h-4 w-4" />
+                        {project.link.includes("youtube.com") ? "Watch on YouTube" : "View full project"} <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
                   </section>

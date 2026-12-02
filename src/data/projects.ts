@@ -53,6 +53,12 @@ export type Project = {
 };
 
 const img = (n: string) => `/projects/${n}.webp`;
+// YouTube helpers: thumbnail (falls back to hqdefault if maxres is missing) + privacy-friendly embed
+const yt = (id: string) => ({
+  cover: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+  video: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
+  link: `https://www.youtube.com/watch?v=${id}`,
+});
 
 export const projects: Project[] = [
   /* ─── Graphic Design ─── */
@@ -211,20 +217,45 @@ export const projects: Project[] = [
     title: "Music Video Clip",
     category: "Video & Motion",
     type: "Video Clip",
-    description: "Music video clip with green-screen compositing.",
+    description: "Music video clip with green-screen compositing, produced for an Audio Video course.",
     tools: ["Premiere Pro", "After Effects"],
-    cover: img("video-clip"),
+    year: 2025,
+    featured: true,
+    ...yt("QCOujBVI4D0"),
     art: { bg: "#EDEDED", fg: "#111111", shape: "type", glyph: "▶" },
   },
   {
     slug: "clip-edit",
-    title: "Gameplay Clip Edit",
+    title: "Rainbow Six Siege Edit",
     category: "Video & Motion",
     type: "Clip Edit",
-    description: "Fast-paced gameplay montage with kinetic typography and effects.",
+    description: "Fast-paced Rainbow Six Siege gameplay montage with kinetic typography and effects.",
     tools: ["After Effects", "Premiere Pro"],
-    cover: img("clip-edit"),
+    year: 2025,
+    ...yt("NRnLSAn3gOI"),
     art: { bg: "#D7F55A", fg: "#111111", shape: "type", glyph: "▶" },
+  },
+  {
+    slug: "audio-video-project",
+    title: "Audio Video Project",
+    category: "Video & Motion",
+    type: "Video Production",
+    description: "Coursework video for an Audio Video class, shot and edited from start to finish.",
+    tools: ["Premiere Pro", "DaVinci Resolve"],
+    year: 2025,
+    ...yt("70dALychgaw"),
+    art: { bg: "#111111", fg: "#D7F55A", shape: "type", glyph: "▶" },
+  },
+  {
+    slug: "blender-3d-animation",
+    title: "3D Animation in Blender",
+    category: "Video & Motion",
+    type: "3D Animation",
+    description: "3D animation modeled, lit, animated and rendered in Blender.",
+    tools: ["Blender"],
+    year: 2025,
+    ...yt("z-Byi1B2SuI"),
+    art: { bg: "#CFEAF9", fg: "#111111", shape: "cube" },
   },
 ];
 

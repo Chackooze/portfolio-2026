@@ -42,6 +42,10 @@ export default function ProjectArt({
             src={project.cover}
             alt={`${project.title} · ${project.type}`}
             loading={eager ? "eager" : "lazy"}
+            onError={(e) => {
+              const el = e.currentTarget;
+              if (el.src.includes("maxresdefault")) el.src = el.src.replace("maxresdefault", "hqdefault");
+            }}
             decoding="async"
             className="h-full w-full object-cover"
           />
