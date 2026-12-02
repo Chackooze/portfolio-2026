@@ -146,7 +146,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       <Splatter className="bottom-[22%] right-[-6%] h-80 w-80 md:h-[30rem] md:w-[30rem]" seed={11} />
 
       <h1 className="sr-only">
-        {site.fullName} — {site.title}. {site.headline.join(" ")}
+        {site.fullName} · {site.title}. {site.headline.join(" ")}
       </h1>
 
       <div className="wrap relative grid items-center gap-10 pb-10 pt-8 md:min-h-[calc(100svh-6rem)] md:grid-cols-12 md:pt-4">

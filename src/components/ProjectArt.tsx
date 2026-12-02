@@ -40,7 +40,7 @@ export default function ProjectArt({
         {project.cover ? (
           <img
             src={project.cover}
-            alt={`${project.title} — ${project.type}`}
+            alt={`${project.title} · ${project.type}`}
             loading={eager ? "eager" : "lazy"}
             decoding="async"
             className="h-full w-full object-cover"

@@ -17,9 +17,9 @@ export const experiences: Experience[] = [
     role: "Graphic Designer",
     company: "BAZNAS RI (Head Office)",
     employment: "Full-time",
-    period: "Feb 2026 — Dec 2026",
+    period: "Feb 2026 – Dec 2026",
     summary:
-      "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency — turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines.",
+      "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines.",
     scope: [
       "Graphic Design",
       "Event & Campaign Visuals",
@@ -34,8 +34,8 @@ export const experiences: Experience[] = [
     role: "Graphic Design Intern",
     company: "PT Urus Izin Indonesia",
     employment: "Internship",
-    period: "Apr 2022 — Oct 2022",
-    summary: "Helped small businesses (MSMEs) rebrand — logos, posters, flyers and short promo videos — tailoring every design to the owner's business and audience.",
+    period: "Apr 2022 – Oct 2022",
+    summary: "Helped small businesses (MSMEs) rebrand with logos, posters, flyers and short promo videos, tailoring every design to the owner's business and audience.",
     scope: ["Logo Design", "Poster Design", "Flyer Design", "Short Promotional Videos"],
     note: "Every business had different visual needs, so each design process was tailored to the client's character and goals.",
   },
@@ -44,20 +44,20 @@ export const experiences: Experience[] = [
     role: "Freelance Designer",
     company: "Independent",
     employment: "Freelance",
-    period: "2020 — Present",
-    summary: "Independent client work since 2020 — characters, posters, logos, video, animation and mockups — handling briefs, revisions and delivery end to end.",
+    period: "2020 – Present",
+    summary: "Independent client work since 2020 (characters, posters, logos, video, animation and mockups), handling briefs, revisions and delivery end to end.",
     scope: ["Character Design", "Poster Design", "Logo Design", "Audio & Video", "Animation", "Mockup"],
     related: ["poster-series", "character-drawings"],
   },
 ];
 
 export const education = [
-  { school: "Politeknik Negeri Media Kreatif", program: "Multimedia Engineering Technology", period: "2023 — Present" },
-  { school: "State Vocational High School 50 Jakarta", program: "Multimedia", period: "2020 — 2023" },
+  { school: "Politeknik Negeri Media Kreatif", program: "Multimedia Engineering Technology", period: "2023 – Present" },
+  { school: "State Vocational High School 50 Jakarta", program: "Multimedia", period: "2020 – 2023" },
 ];
 
 export const organisations = [
-  { role: "Chief Executive", org: "MAX 11 — Media Art Exhibition" },
+  { role: "Chief Executive", org: "MAX 11, Media Art Exhibition" },
   { role: "Staff, Research & Development", org: "Student Association" },
 ];
 

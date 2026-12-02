@@ -18,7 +18,7 @@ const services = [
   },
   {
     title: "UI/UX Design",
-    desc: "App and web interfaces from user flow to clickable prototype — clear, consistent and ready for developers.",
+    desc: "App and web interfaces from user flow to clickable prototype, clear, consistent and ready for developers.",
     apps: [tools.figma],
     rows: [
       ["Tools", "Figma"],
@@ -36,7 +36,7 @@ const services = [
   },
   {
     title: "Video & Motion",
-    desc: "Cinematic edits, short films and promo videos — paced for social feeds and big screens alike.",
+    desc: "Cinematic edits, short films and promo videos, paced for social feeds and big screens alike.",
     apps: [tools.premiere, tools.aftereffects, tools.davinci],
     rows: [
       ["Tools", "Pr · Ae · DaVinci"],

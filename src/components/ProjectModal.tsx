@@ -5,7 +5,7 @@ import { categories, projects, type Project } from "../data/projects";
 import ProjectArt from "./ProjectArt";
 import { ease } from "./ui";
 
-/** Fullscreen project detail — page transition fade + slide. */
+/** Fullscreen project detail · page transition fade + slide. */
 export default function ProjectModal({ project, onClose, onNavigate }: { project: Project | null; onClose: () => void; onNavigate: (p: Project) => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -103,7 +103,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 {/* Title */}
                 <header className="pad pb-8 pt-8 md:pb-10 md:pt-12">
                   <div className="eyebrow">
-                    {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}{project.year ? ` — ${project.year}` : ""}{project.client ? ` — ${project.client}` : ""}
+                    {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}{project.year ? ` · ${project.year}` : ""}{project.client ? ` · ${project.client}` : ""}
                   </div>
                   <h2 id="project-title" className="wide mt-3 text-2xl md:text-4xl">
                     {project.title}
@@ -120,7 +120,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 {/* Hero visual */}
                 {project.cover ? (
                   <div className="border-b border-ink/15 bg-paper">
-                    <img src={project.cover} alt={`${project.title} — ${project.type}`} className="mx-auto block w-full" decoding="async" />
+                    <img src={project.cover} alt={`${project.title} · ${project.type}`} className="mx-auto block w-full" decoding="async" />
                   </div>
                 ) : (
                   <ProjectArt project={project} className="aspect-[16/9] w-full border-b border-ink" hoverZoom={false} eager />
@@ -170,7 +170,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                       <img
                         key={src}
                         src={src}
-                        alt={`${project.title} — documentation ${i + 1}`}
+                        alt={`${project.title} · documentation ${i + 1}`}
                         loading="lazy"
                         decoding="async"
                         className={`w-full bg-paper object-cover ${i % 3 === 0 ? "md:col-span-2" : ""}`}

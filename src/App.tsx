@@ -26,7 +26,7 @@ export default function App() {
 
   useEffect(() => initSmoothScroll(!!reduced), [reduced]);
 
-  // Deep link: #/work/<slug> — bisa dibagikan & tombol back menutup modal
+  // Deep link: #/work/<slug> · bisa dibagikan & tombol back menutup modal
   useEffect(() => {
     const on = () => setActive(fromHash());
     window.addEventListener("popstate", on);
@@ -35,7 +35,7 @@ export default function App() {
 
   useEffect(() => {
     lockScroll(!!active);
-    document.title = active ? `${active.title} — ${site.name}` : `${site.name} — ${site.title} · Portfolio ${site.year}`;
+    document.title = active ? `${active.title} · ${site.name}` : `${site.name} · ${site.title} · Portfolio ${site.year}`;
   }, [active]);
 
   const open = useCallback((p: Project) => {

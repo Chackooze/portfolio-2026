@@ -5,7 +5,7 @@ import { useFinePointer } from "../lib/hooks";
 type Mode = "default" | "link" | "label";
 
 /**
- * Custom cursor — a small dot that follows the mouse with a spring.
+ * Custom cursor · a small dot that follows the mouse with a spring.
  * Elements with data-cursor="VIEW" (or any label) turn it into a
  * labelled lime circle. Disabled on touch screens.
  */

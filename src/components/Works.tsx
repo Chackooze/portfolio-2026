@@ -59,7 +59,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
 
           <div className="md:col-span-6 md:col-start-7">
             <Reveal className="space-y-4 text-lg leading-relaxed text-ink/80 md:text-xl">
-              <p>Every project here started from a real brief — a campaign, a product, a classroom, a client. I design to be noticed, but never at the cost of clarity.</p>
+              <p>Every project here started from a real brief: a campaign, a product, a classroom, a client. I design to be noticed, but never at the cost of clarity.</p>
               <p>People should get the message in seconds and know exactly where to go next. Pick a discipline below, or open any project for the details.</p>
             </Reveal>
 
@@ -88,7 +88,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
           </div>
         </div>
 
-        {/* 3-up showcase — middle column raised, like the reference */}
+        {/* 3-up showcase · middle column raised, like the reference */}
         <motion.div layout className="mx-auto mt-16 grid max-w-[1280px] gap-x-8 gap-y-16 md:mt-24 md:grid-cols-3 lg:gap-x-14">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
@@ -196,8 +196,8 @@ function Spotlight() {
 
         <div className="relative z-10 flex flex-col justify-end gap-8 pb-4 md:col-span-4">
           <Reveal>
-            <p className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{projects.length} projects across {categories.length} disciplines — posters, apps, characters, 3D renders and films.</p>
-            <p className="mt-6 text-lg leading-relaxed text-ink/70">Different formats, one standard: every piece has a job to do, and the design is there to get it done — not just to decorate.</p>
+            <p className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{projects.length} projects across {categories.length} disciplines: posters, apps, characters, 3D renders and films.</p>
+            <p className="mt-6 text-lg leading-relaxed text-ink/70">Different formats, one standard: every piece has a job to do, and the design is there to get it done, not just to decorate.</p>
           </Reveal>
           <Button variant="light" onClick={() => scrollToId("archive")} icon={<ArrowUpRight className="h-5 w-5" />} className="self-start px-10 py-5 text-xl">
             See all works

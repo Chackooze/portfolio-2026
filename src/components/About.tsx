@@ -101,7 +101,7 @@ export default function About() {
               <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
                 <p>
                   <strong className="font-semibold text-ink">One designer, the whole pipeline.</strong> I can brand it, design the screens, model it in 3D,
-                  cut the video and help build the app — fewer hand-offs, and visuals that stay consistent from poster to prototype.
+                  cut the video and help build the app. That means fewer hand-offs, and visuals that stay consistent from poster to prototype.
                 </p>
                 <p>
                   At BAZNAS RI I create campaign, event and publication visuals for a national audience on real deadlines. Before that I helped
@@ -184,7 +184,7 @@ export default function About() {
                       type="button"
                       onClick={() => goToWorks(directionTarget[d] ?? "Graphic Design")}
                       className="group flex w-full items-center gap-3 py-1.5 text-left text-lg text-ink/80 transition-colors hover:text-ink md:text-xl"
-                      aria-label={`${d} — see related works`}
+                      aria-label={`${d} · see related works`}
                     >
                       <span className="h-2 w-2 shrink-0 rounded-full bg-ink/20 transition-colors group-hover:bg-lime group-hover:ring-1 group-hover:ring-ink" />
                       <span className="transition-transform duration-500 group-hover:translate-x-1.5">{d}</span>

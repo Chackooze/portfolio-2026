@@ -1,13 +1,13 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  MAIN SITE DATA — edit this file to change your details.
+ *  MAIN SITE DATA · edit this file to change your details.
  *  Everything marked "REPLACE" is still a placeholder.
  * ─────────────────────────────────────────────────────────────
  */
 
 export const site = {
   name: "Fabian Ahmad Revindra",
-  // Full name (optional) — shown in About & footer
+  // Full name (optional) · shown in About & footer
   fullName: "Fabian Ahmad Revindra",
   title: "Multimedia Designer",
   location: "Jakarta, Indonesia",
@@ -22,7 +22,7 @@ export const site = {
   headline: ["I turn ideas", "into visual", "experiences."],
 
   intro:
-    "A multimedia designer who takes an idea from first sketch to finished product — brand visuals, app interfaces, 3D renders and video. Designing since 2020 for freelance clients, small businesses and, in-house, for BAZNAS RI, Indonesia's national zakat agency.",
+    "A multimedia designer who takes an idea from first sketch to finished product: brand visuals, app interfaces, 3D renders and video. Designing since 2020 for freelance clients, small businesses and, in-house, for BAZNAS RI, Indonesia's national zakat agency.",
 
   // REPLACE the social links below with your real profiles
   email: "ahmadrevindra@gmail.com",

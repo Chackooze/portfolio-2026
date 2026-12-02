@@ -35,7 +35,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       aria-hidden
     >
       <div className="label">
-        {site.name} — {site.title}
+        {site.name} · {site.title}
       </div>
       <div className="flex items-start gap-3">
         <span className="wide text-[24vw] tabular-nums md:text-[16vw]">{yr}</span>
