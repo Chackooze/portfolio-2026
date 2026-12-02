@@ -57,7 +57,8 @@ export const education = [
 ];
 
 export const organisations = [
-  { role: "Chief Executive", org: "MAX 11, Media Art Exhibition" },
+  { role: "Event Chair", org: "Media Art Exhibition 11 (2025)" },
+  { role: "Field Coordinator", org: "IMEDIA 2025, Multimedia Student Association" },
   { role: "Staff, Research & Development", org: "Student Association" },
 ];
 

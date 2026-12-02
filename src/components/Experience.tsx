@@ -1,14 +1,21 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Plus } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { experiences, organisations } from "../data/experience";
-import { certificates, projects, type Project } from "../data/projects";
+import { certificates, projects, type Certificate, type Project } from "../data/projects";
 import { BgWords, Scribble, Splatter, StarBurst } from "./Decor";
 import ProjectArt from "./ProjectArt";
 import { Eyebrow, Reveal, ease } from "./ui";
 
 export default function Experience({ onOpen }: { onOpen: (p: Project) => void }) {
   const [active, setActive] = useState(0);
+  const [cert, setCert] = useState<Certificate | null>(null);
+  useEffect(() => {
+    if (!cert) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setCert(null);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [cert]);
   const shown = Math.max(active, 0);
   const listRef = useRef<HTMLOListElement>(null);
   const reduced = useReducedMotion();
@@ -175,24 +182,81 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
               ))}
             </ul>
           </Reveal>
-          <Reveal className="relative md:col-span-8" delay={0.1}>
+          <div className="relative md:col-span-8">
             <div className="flex items-baseline justify-between">
               <h3 className="wide text-2xl tracking-[-0.02em]">Certificates</h3>
-              <span className="label text-ink/50">{certificates.count} certificates</span>
+              <span className="label text-ink/50">{certificates.length} certificates</span>
             </div>
             <Splatter className="-right-10 -top-10 h-56 w-56" seed={41} density={14} />
-            <div className="group relative mt-5 overflow-hidden rounded-2xl bg-[#EDEBE6] ring-1 ring-ink/10">
-              <img
-                src={certificates.image}
-                alt="Certificates received by Fabian Ahmad Revindra"
-                loading="lazy"
-                decoding="async"
-                className="w-full transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
-              />
-            </div>
-          </Reveal>
+            <ul className="relative mt-5 grid gap-4 sm:grid-cols-2">
+              {certificates.map((c, i) => (
+                <motion.li
+                  key={c.slug}
+                  initial={reduced ? false : { opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-5% 0px" }}
+                  transition={{ duration: 0.6, ease, delay: (i % 2) * 0.08 }}
+                >
+                  <button
+                    type="button"
+                    data-cursor="VIEW"
+                    onClick={() => setCert(c)}
+                    className="group flex w-full gap-4 rounded-2xl bg-paper p-3 text-left ring-1 ring-ink/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(17,17,17,0.4)] hover:ring-ink"
+                  >
+                    <div className="aspect-[1.42] w-[42%] shrink-0 overflow-hidden rounded-lg bg-bone">
+                      <img src={c.image} alt={`${c.title} certificate`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    </div>
+                    <div className="min-w-0 py-1">
+                      <div className="label text-ink/50">{c.date}</div>
+                      <div className="mt-1.5 font-semibold leading-snug">{c.title}</div>
+                      <div className="mt-1 inline-block rounded-full bg-sky px-2 py-0.5 text-xs">{c.role}</div>
+                      <div className="mt-1.5 text-xs leading-snug text-ink/55">{c.issuer}</div>
+                    </div>
+                  </button>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
+
+      <AnimatePresence>
+        {cert && (
+          <motion.div
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm"
+            onClick={() => setCert(null)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.figure
+              role="dialog"
+              aria-modal="true"
+              aria-label={cert.title}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[640px] overflow-hidden rounded-3xl bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.6)]"
+              initial={{ y: 30, scale: 0.94 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: 20, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            >
+              <img src={cert.image} alt={`${cert.title} certificate`} className="w-full bg-paper" />
+              <figcaption className="flex items-start justify-between gap-4 p-5">
+                <div>
+                  <div className="label text-ink/50">{cert.date}</div>
+                  <div className="mt-1 text-lg font-semibold">{cert.title}</div>
+                  <div className="text-sm text-ink/65">
+                    {cert.role} · {cert.issuer}
+                  </div>
+                </div>
+                <button type="button" onClick={() => setCert(null)} className="shrink-0 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-lime hover:text-ink">
+                  Close
+                </button>
+              </figcaption>
+            </motion.figure>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
