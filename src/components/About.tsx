@@ -1,23 +1,31 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { education } from "../data/experience";
-import { projects } from "../data/projects";
+import { projects, type Category } from "../data/projects";
+import { allTools } from "../data/tools";
+import { scrollToId } from "../lib/scroll";
 import { disciplines, rotatingWords, site } from "../data/site";
 import { BgWords, Splatter, StarBurst, Tag } from "./Decor";
 import { Eyebrow, Reveal, ease } from "./ui";
 
-const tools = [
-  { a: "Ps", n: "Photoshop" },
-  { a: "Ai", n: "Illustrator" },
-  { a: "Id", n: "InDesign" },
-  { a: "Fg", n: "Figma" },
-  { a: "Cs", n: "Clip Studio Paint" },
-  { a: "Pr", n: "Premiere Pro" },
-  { a: "Ae", n: "After Effects" },
-  { a: "Dv", n: "DaVinci Resolve" },
-  { a: "Bl", n: "Blender" },
-  { a: "Ca", n: "Canva" },
-];
+// Directions → which works category to show when clicked
+const directionTarget: Record<string, Category> = {
+  "Graphic Design": "Graphic Design",
+  "Branding & Logo Design": "Graphic Design",
+  "Character Design": "Drawing & Illustration",
+  "Video Editing & Motion Graphics": "Video & Motion",
+  "UI/UX Design": "UI/UX Design",
+  "Web Design": "UI/UX Design",
+  "2D & 3D Game Development": "UI/UX Design",
+  "3D Animation & Rigging": "3D",
+  "Visual Storytelling": "Video & Motion",
+};
+
+const goToWorks = (c: Category) => {
+  window.dispatchEvent(new CustomEvent("works:filter", { detail: c }));
+  scrollToId("work");
+};
 
 function RotatingWord() {
   const reduced = useReducedMotion();
@@ -51,7 +59,7 @@ export default function About() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [60, -60]);
   const starR = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-20, 40]);
-  const years = site.year - site.since;
+  const years = new Date().getFullYear() - site.since;
 
   return (
     <section id="about" className="relative overflow-hidden py-20 md:py-28">
@@ -87,7 +95,7 @@ export default function About() {
 
             <Reveal className="mt-16 md:mt-20">
               <p className="text-2xl font-semibold tracking-tight md:text-[1.7rem]">
-                I&apos;m {site.name}, multidisciplinary designer
+                I&apos;m {site.fullName}, multidisciplinary designer
               </p>
               <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
                 <p>
@@ -143,20 +151,20 @@ export default function About() {
             <Reveal>
               <h3 className="wide text-2xl tracking-[-0.02em] md:text-3xl">Tools</h3>
               <ul className="mt-5 grid grid-cols-5 gap-2">
-                {tools.map((t, i) => (
+                {allTools.map((t, i) => (
                   <motion.li
-                    key={t.a}
-                    title={t.n}
+                    key={t.key}
+                    title={t.name}
                     initial={reduced ? false : { opacity: 0, scale: 0.6 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, ease, delay: i * 0.04 }}
                     whileHover={{ y: -4, rotate: -4 }}
-                    className="group relative flex aspect-square items-center justify-center rounded-xl bg-ink text-lg font-bold text-lime"
+                    className="group relative flex aspect-square items-center justify-center"
                   >
-                    {t.a}
+                    <img src={t.icon} alt={t.name} loading="lazy" className="h-full w-full object-contain drop-shadow-[0_6px_10px_rgba(17,17,17,0.18)]" />
                     <span className="label pointer-events-none absolute -bottom-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-[9px] text-paper opacity-0 transition-opacity group-hover:opacity-100">
-                      {t.n}
+                      {t.name}
                     </span>
                   </motion.li>
                 ))}
@@ -167,9 +175,17 @@ export default function About() {
               <h3 className="wide text-2xl tracking-[-0.02em] md:text-3xl">Directions</h3>
               <ul className="mt-4">
                 {disciplines.map((d) => (
-                  <li key={d} className="group flex items-center gap-3 py-1.5 text-lg text-ink/80 md:text-xl">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-ink/20 transition-colors group-hover:bg-lime group-hover:ring-1 group-hover:ring-ink" />
-                    <span className="transition-transform duration-500 group-hover:translate-x-1.5">{d}</span>
+                  <li key={d}>
+                    <button
+                      type="button"
+                      onClick={() => goToWorks(directionTarget[d] ?? "Graphic Design")}
+                      className="group flex w-full items-center gap-3 py-1.5 text-left text-lg text-ink/80 transition-colors hover:text-ink md:text-xl"
+                      aria-label={`${d} — see related works`}
+                    >
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-ink/20 transition-colors group-hover:bg-lime group-hover:ring-1 group-hover:ring-ink" />
+                      <span className="transition-transform duration-500 group-hover:translate-x-1.5">{d}</span>
+                      <ArrowDownRight className="h-4 w-4 -translate-x-2 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
+                    </button>
                   </li>
                 ))}
               </ul>

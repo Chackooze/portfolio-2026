@@ -24,7 +24,7 @@ export default function Contact() {
       window.location.href = `mailto:${site.email}`;
     }
   };
-  const subject = encodeURIComponent("Internship / Project Inquiry");
+  const subject = encodeURIComponent("Project Inquiry");
   const handle = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
   return (
@@ -56,7 +56,7 @@ export default function Contact() {
         </div>
 
         <Reveal className="mt-10 max-w-2xl text-2xl leading-snug text-ink/80 md:text-3xl">
-          Have a project or an internship opening?
+          Have a project or an idea?
           <br />
           I&apos;d love to talk about the details.
         </Reveal>
@@ -116,7 +116,7 @@ export default function Contact() {
       <footer className="relative mt-24 md:mt-32">
         <div className="-rotate-1 bg-lime py-3">
           <Marquee
-            items={["Multidisciplinary designer", "Open for internship — Jan 2027", `Portfolio ${site.year}`]}
+            items={[site.fullName, "Multidisciplinary designer", `Portfolio ${site.year}`]}
             speed={30}
             separator="✦"
             className="wide text-xl tracking-[-0.02em] md:text-3xl"
@@ -136,9 +136,11 @@ export default function Contact() {
             </button>
           </div>
           <div ref={nameRef} className="select-none overflow-hidden" aria-hidden>
-            <motion.div style={{ y: nameY }} className="wide whitespace-nowrap text-center text-[12.6vw] text-paper">
-              {site.name}
-              <span className="text-lime">.</span>
+            <motion.div style={{ y: nameY }} className="wide pb-2 text-center text-[8.4vw] leading-[0.9] text-paper">
+              <span className="block">Fabian Ahmad</span>
+              <span className="block">
+                Revindra<span className="text-lime">.</span>
+              </span>
             </motion.div>
           </div>
         </div>

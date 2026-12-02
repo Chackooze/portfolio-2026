@@ -1,4 +1,7 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Plus } from "lucide-react";
+import { useState } from "react";
+import { tools, type Tool } from "../data/tools";
 import { toolGroups } from "../data/experience";
 import { BgWords, Splatter, StarBurst } from "./Decor";
 import { Eyebrow, Marquee, ease } from "./ui";
@@ -7,14 +10,16 @@ const services = [
   {
     title: "Graphic Design",
     desc: "Posters, brand identities, packaging, brochures and social media visuals.",
+    apps: [tools.photoshop, tools.illustrator, tools.canva],
     rows: [
-      ["Tools", "Ps · Ai · Id · Canva"],
+      ["Tools", "Ps · Ai · Canva"],
       ["Output", "Print & digital"],
     ],
   },
   {
     title: "UI/UX Design",
     desc: "Mobile apps, redesigns, AR experiences and interactive learning flows.",
+    apps: [tools.figma],
     rows: [
       ["Tools", "Figma"],
       ["Output", "Wireframes · Prototypes"],
@@ -23,6 +28,7 @@ const services = [
   {
     title: "3D & Illustration",
     desc: "Product renders, interiors, 3D animation and original characters.",
+    apps: [tools.blender, tools.clipstudio],
     rows: [
       ["Tools", "Blender · Clip Studio"],
       ["Output", "Renders · Characters"],
@@ -31,6 +37,7 @@ const services = [
   {
     title: "Video & Motion",
     desc: "Cinematic edits, short films, music video clips and promo content.",
+    apps: [tools.premiere, tools.aftereffects, tools.davinci],
     rows: [
       ["Tools", "Pr · Ae · DaVinci"],
       ["Output", "Edits · Motion"],
@@ -41,6 +48,7 @@ const services = [
 export default function Services() {
   const reduced = useReducedMotion();
   const all = toolGroups.flatMap((g) => g.tools);
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section id="services" className="relative overflow-hidden pt-20 md:pt-28">
       <BgWords rows={3} />
@@ -84,30 +92,58 @@ export default function Services() {
         </h2>
 
         <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s, i) => (
-            <motion.li
-              key={s.title}
-              initial={reduced ? false : { opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 0.7, ease, delay: i * 0.08 }}
-              whileHover={reduced ? undefined : { y: -8 }}
-              className="group relative flex min-h-[360px] flex-col overflow-hidden rounded-[2rem] bg-sky p-6 md:p-7"
-            >
-              <span className="absolute inset-0 translate-y-full rounded-[2rem] bg-lime transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
-              <span className="relative text-xl">0{i + 1} /</span>
-              <h3 className="relative mt-10 text-3xl font-bold tracking-tight">{s.title}</h3>
-              <p className="relative mt-3 text-lg leading-snug text-ink/75">{s.desc}</p>
-              <div className="relative mt-auto border-t border-ink pt-5">
-                {s.rows.map(([k, v]) => (
-                  <div key={k} className="flex items-baseline justify-between gap-3 py-1.5">
-                    <span className="text-ink/70">{k}</span>
-                    <span className="text-right font-bold">{v}</span>
+          {services.map((s, i) => {
+            const isOpen = open === i;
+            return (
+              <motion.li
+                key={s.title}
+                initial={reduced ? false : { opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-10% 0px" }}
+                transition={{ duration: 0.7, ease, delay: i * 0.08 }}
+                whileHover={reduced ? undefined : { y: -8 }}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  aria-controls={`svc-${i}`}
+                  data-cursor={isOpen ? "CLOSE" : "TOOLS"}
+                  className="group relative flex min-h-[380px] w-full flex-col overflow-hidden rounded-[2rem] bg-sky p-6 text-left md:p-7"
+                >
+                  <span
+                    className={`absolute inset-0 rounded-[2rem] bg-lime transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
+                      isOpen ? "translate-y-0" : "translate-y-full group-hover:translate-y-0"
+                    }`}
+                  />
+                  <span className="relative flex items-center justify-between text-xl">
+                    0{i + 1} /
+                    <motion.span
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.4, ease }}
+                      className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-ink"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </motion.span>
+                  </span>
+                  <h3 className="relative mt-10 text-3xl font-bold tracking-tight">{s.title}</h3>
+                  <p className="relative mt-3 text-lg leading-snug text-ink/75">{s.desc}</p>
+                  <div className="relative mt-auto border-t border-ink pt-5">
+                    {s.rows.map(([k, v]) => (
+                      <div key={k} className="flex items-baseline justify-between gap-3 py-1.5">
+                        <span className="text-ink/70">{k}</span>
+                        <span className="text-right font-bold">{v}</span>
+                      </div>
+                    ))}
+                    <div className="label mt-2 text-ink/50">{isOpen ? "Tap to close" : "Tap to see the apps ↑"}</div>
                   </div>
-                ))}
-              </div>
-            </motion.li>
-          ))}
+
+                  <AnimatePresence>{isOpen && <AppsPopup id={`svc-${i}`} apps={s.apps} reduced={!!reduced} />}</AnimatePresence>
+                </button>
+              </motion.li>
+            );
+          })}
         </ul>
         <p className="mt-6 text-ink/60">*Every brief is different — scope and format are shaped around what you need.</p>
       </div>
@@ -116,5 +152,35 @@ export default function Services() {
         <Marquee items={all} speed={40} separator="✦" className="wide text-xl tracking-[-0.02em] md:text-2xl" />
       </div>
     </section>
+  );
+}
+
+/* App icons that pop up from the bottom of a service card */
+function AppsPopup({ apps, id, reduced }: { apps: Tool[]; id: string; reduced: boolean }) {
+  return (
+    <motion.div
+      id={id}
+      className="absolute inset-x-3 bottom-3 z-10 rounded-[1.5rem] bg-ink p-4 text-paper shadow-[0_20px_40px_-10px_rgba(17,17,17,0.5)]"
+      initial={reduced ? { opacity: 0 } : { y: "110%", opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      exit={reduced ? { opacity: 0 } : { y: "110%", opacity: 0 }}
+      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+    >
+      <div className="label mb-3 text-paper/60">Apps I use</div>
+      <ul className="flex flex-wrap gap-3">
+        {apps.map((a, k) => (
+          <motion.li
+            key={a.key}
+            className="flex w-[64px] flex-col items-center gap-1.5 text-center"
+            initial={reduced ? false : { y: 40, scale: 0.4, opacity: 0 }}
+            animate={{ y: 0, scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.12 + k * 0.07 }}
+          >
+            <img src={a.icon} alt="" className="h-14 w-14 object-contain" />
+            <span className="text-[10px] leading-tight text-paper/80">{a.name}</span>
+          </motion.li>
+        ))}
+      </ul>
+    </motion.div>
   );
 }

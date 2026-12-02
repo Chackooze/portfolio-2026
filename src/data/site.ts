@@ -6,18 +6,18 @@
  */
 
 export const site = {
-  name: "Revindra",
+  name: "Fabian Ahmad Revindra",
   // Full name (optional) — shown in About & footer
   fullName: "Fabian Ahmad Revindra",
   title: "Multidisciplinary Designer",
   location: "Jakarta, Indonesia",
   timezone: "Asia/Jakarta",
-  year: 2026,
+  year: 2027,
   since: 2020,
 
-  // Availability status — shown in hero, nav, and contact
-  status: "Open for Internship — January 2027",
-  statusShort: "Available · Jan 2027",
+  // Short label shown in hero, nav, and contact
+  status: "Portfolio 2027",
+  statusShort: "Portfolio 2027",
 
   headline: ["I turn ideas", "into visual", "experiences."],
 

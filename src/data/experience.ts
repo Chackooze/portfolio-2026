@@ -62,7 +62,7 @@ export const organisations = [
 ];
 
 export const toolGroups: { group: string; tools: string[]; use: string }[] = [
-  { group: "Design", tools: ["Photoshop", "Illustrator", "InDesign", "Figma", "Canva"], use: "Branding, posters, layout, UI" },
+  { group: "Design", tools: ["Photoshop", "Illustrator", "Figma", "Canva"], use: "Branding, posters, layout, UI" },
   { group: "Illustration", tools: ["Clip Studio Paint"], use: "Character design & drawing" },
   { group: "Video & Motion", tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"], use: "Editing, motion, color grading" },
   { group: "3D & Game", tools: ["Blender", "Unity", "Unreal Engine"], use: "Modeling, rendering, animation" },

@@ -50,7 +50,7 @@ export default function Nav() {
           className="group flex items-center gap-2.5"
         >
           <StarBurst className="h-7 w-7 transition-transform duration-700 group-hover:rotate-90" spin={false} />
-          <span className="font-wide text-base font-extrabold uppercase tracking-[-0.02em]">{site.name}</span>
+          <span className="font-wide text-[12px] font-extrabold uppercase tracking-[-0.02em] sm:text-sm lg:text-base">{site.name}</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">

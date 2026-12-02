@@ -76,7 +76,7 @@ function IdCard() {
           ))}
           <div>
             <dt className="text-[8px] uppercase tracking-wider text-ink/50 sm:text-[9px]">Signature</dt>
-            <dd className="script -mt-1 text-2xl sm:text-3xl">{site.name}</dd>
+            <dd className="script -mt-1 text-2xl sm:text-3xl">Revindra</dd>
           </div>
         </dl>
       </div>
@@ -84,7 +84,7 @@ function IdCard() {
         <span>Explore ✦ Sketch ✦ Build ✦ Ship</span>
       </div>
       <Stars />
-      <Stamp text="OPEN FOR INTERNSHIP ✦ JAN 2027 ✦ " className="absolute -right-4 top-1/3 h-24 w-24 -rotate-12 sm:h-28 sm:w-28">
+      <Stamp text="PORTFOLIO ✦ 2027 ✦ PORTFOLIO ✦ 2027 ✦ " className="absolute -right-4 top-1/3 h-24 w-24 -rotate-12 sm:h-28 sm:w-28">
         <span className="font-wide text-xs font-black">2027</span>
       </Stamp>
     </div>

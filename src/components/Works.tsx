@@ -12,6 +12,12 @@ const shortOf = (c: Category) => categories.find((x) => x.name === c)?.short ?? 
 export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
   const [filter, setFilter] = useState<Category | "All">("All");
   const reduced = useReducedMotion();
+  // Directions (About) can set the filter via a window event
+  useEffect(() => {
+    const on = (e: Event) => setFilter((e as CustomEvent<Category>).detail);
+    window.addEventListener("works:filter", on);
+    return () => window.removeEventListener("works:filter", on);
+  }, []);
   const list = useMemo(
     () => (filter === "All" ? projects.filter((p) => p.featured) : projects.filter((p) => p.category === filter)),
     [filter],

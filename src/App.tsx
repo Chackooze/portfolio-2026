@@ -63,7 +63,7 @@ export default function App() {
       <AnimatePresence>{intro && <Intro onDone={doneIntro} />}</AnimatePresence>
       <div>
         <div className="flex h-8 items-center overflow-hidden bg-lime">
-          <Marquee items={[site.status, "New work 2026", site.title]} speed={40} separator="✦" className="label" />
+          <Marquee items={[`Portfolio ${site.year}`, site.fullName, site.title]} speed={40} separator="✦" className="label" />
         </div>
         <Nav />
         <main>
