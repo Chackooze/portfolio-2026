@@ -13,7 +13,7 @@ export default function Contact() {
   const reduced = useReducedMotion();
   const nameRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: nameRef, offset: ["start end", "end end"] });
-  const nameY = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["50%", "6%"]);
+  const nameY = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["35%", "0%"]);
 
   const copy = async () => {
     try {
@@ -136,7 +136,7 @@ export default function Contact() {
             </button>
           </div>
           <div ref={nameRef} className="select-none overflow-hidden" aria-hidden>
-            <motion.div style={{ y: nameY }} className="wide pb-2 text-center text-[8.4vw] leading-[0.9] text-paper">
+            <motion.div style={{ y: nameY }} className="wide pb-10 pt-2 text-center text-[8.4vw] leading-[0.9] text-paper md:pb-16">
               <span className="block">Fabian Ahmad</span>
               <span className="block">
                 Revindra<span className="text-lime">.</span>
