@@ -59,8 +59,8 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
 
           <div className="md:col-span-6 md:col-start-7">
             <Reveal className="space-y-4 text-lg leading-relaxed text-ink/80 md:text-xl">
-              <p>I like design you want to stop and look at — bold type, real images, small details that make a piece memorable.</p>
-              <p>But the point never gets lost: people should instantly understand what they&apos;re seeing and where to go next.</p>
+              <p>Every project here started from a real brief — a campaign, a product, a classroom, a client. I design to be noticed, but never at the cost of clarity.</p>
+              <p>People should get the message in seconds and know exactly where to go next. Pick a discipline below, or open any project for the details.</p>
             </Reveal>
 
             <div role="tablist" aria-label="Project categories" className="no-scrollbar -mx-5 mt-8 flex gap-1 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
@@ -196,8 +196,8 @@ function Spotlight() {
 
         <div className="relative z-10 flex flex-col justify-end gap-8 pb-4 md:col-span-4">
           <Reveal>
-            <p className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Posters, apps, characters, 3D renders and films — solutions for different briefs.</p>
-            <p className="mt-6 text-lg leading-relaxed text-ink/70">I look for the right delivery for each task, so the design doesn&apos;t just decorate — it gets to the point.</p>
+            <p className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{projects.length} projects across {categories.length} disciplines — posters, apps, characters, 3D renders and films.</p>
+            <p className="mt-6 text-lg leading-relaxed text-ink/70">Different formats, one standard: every piece has a job to do, and the design is there to get it done — not just to decorate.</p>
           </Reveal>
           <Button variant="light" onClick={() => scrollToId("archive")} icon={<ArrowUpRight className="h-5 w-5" />} className="self-start px-10 py-5 text-xl">
             See all works

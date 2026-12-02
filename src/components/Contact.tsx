@@ -56,9 +56,9 @@ export default function Contact() {
         </div>
 
         <Reveal className="mt-10 max-w-2xl text-2xl leading-snug text-ink/80 md:text-3xl">
-          Have a project or an idea?
+          Have a project or a role in mind?
           <br />
-          I&apos;d love to talk about the details.
+          Let&apos;s talk about what I can bring to your team.
         </Reveal>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -116,7 +116,7 @@ export default function Contact() {
       <footer className="relative mt-24 md:mt-32">
         <div className="-rotate-1 bg-lime py-3">
           <Marquee
-            items={[site.fullName, "Multidisciplinary designer", `Portfolio ${site.year}`]}
+            items={[site.fullName, "Multimedia designer", `Portfolio ${site.year}`]}
             speed={30}
             separator="✦"
             className="wide text-xl tracking-[-0.02em] md:text-3xl"

@@ -104,8 +104,8 @@ function StickerCard() {
           visuals
         </div>
         <div className="flex flex-col items-end gap-1.5">
-          {["Graphic design", "Illustration", "UI/UX", "3D", "Video"].map((t, i) => (
-            <span key={t} className="bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-paper sm:text-xs" style={{ transform: `rotate(${i % 2 ? 2 : -2}deg)` }}>
+          {["Graphic Designer", "UI/UX Designer", "3D Artist", "Video Editor", "3D Animation", "App Developer", "Event Branding"].map((t, i) => (
+            <span key={t} className="whitespace-nowrap bg-ink px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-paper sm:text-xs" style={{ transform: `rotate(${i % 2 ? 2 : -2}deg)` }}>
               {t}
             </span>
           ))}

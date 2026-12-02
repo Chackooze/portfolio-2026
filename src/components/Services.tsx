@@ -9,7 +9,7 @@ import { Eyebrow, Marquee, ease } from "./ui";
 const services = [
   {
     title: "Graphic Design",
-    desc: "Posters, brand identities, packaging, brochures and social media visuals.",
+    desc: "Campaign key visuals, brand identities, posters, event materials and social content that stay on-brand in every format.",
     apps: [tools.photoshop, tools.illustrator, tools.canva],
     rows: [
       ["Tools", "Ps · Ai · Canva"],
@@ -18,7 +18,7 @@ const services = [
   },
   {
     title: "UI/UX Design",
-    desc: "Mobile apps, redesigns, AR experiences and interactive learning flows.",
+    desc: "App and web interfaces from user flow to clickable prototype — clear, consistent and ready for developers.",
     apps: [tools.figma],
     rows: [
       ["Tools", "Figma"],
@@ -27,7 +27,7 @@ const services = [
   },
   {
     title: "3D & Illustration",
-    desc: "Product renders, interiors, 3D animation and original characters.",
+    desc: "Product renders, interiors, 3D animation and original characters that make an idea feel real.",
     apps: [tools.blender, tools.clipstudio],
     rows: [
       ["Tools", "Blender · Clip Studio"],
@@ -36,7 +36,7 @@ const services = [
   },
   {
     title: "Video & Motion",
-    desc: "Cinematic edits, short films, music video clips and promo content.",
+    desc: "Cinematic edits, short films and promo videos — paced for social feeds and big screens alike.",
     apps: [tools.premiere, tools.aftereffects, tools.davinci],
     rows: [
       ["Tools", "Pr · Ae · DaVinci"],
@@ -145,7 +145,7 @@ export default function Services() {
             );
           })}
         </ul>
-        <p className="mt-6 text-ink/60">*Every brief is different — scope and format are shaped around what you need.</p>
+        <p className="mt-6 text-ink/60">*Need one person who can move between disciplines in the same project? That&apos;s exactly where I&apos;m most useful.</p>
       </div>
 
       <div className="relative mt-20 rotate-1 bg-lime py-3">

@@ -16,7 +16,8 @@ const directionTarget: Record<string, Category> = {
   "Character Design": "Drawing & Illustration",
   "Video Editing & Motion Graphics": "Video & Motion",
   "UI/UX Design": "UI/UX Design",
-  "Web Design": "UI/UX Design",
+  "Web & App Development": "UI/UX Design",
+  "Event Branding": "Graphic Design",
   "2D & 3D Game Development": "UI/UX Design",
   "3D Animation & Rigging": "3D",
   "Visual Storytelling": "Video & Motion",
@@ -95,14 +96,17 @@ export default function About() {
 
             <Reveal className="mt-16 md:mt-20">
               <p className="text-2xl font-semibold tracking-tight md:text-[1.7rem]">
-                I&apos;m {site.fullName}, multidisciplinary designer
+                I&apos;m {site.fullName}, multimedia designer
               </p>
               <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
                 <p>
-                  A creative graphic designer with {years}+ years of experience developing visual concepts — posters, brands, characters,
-                  apps, 3D, and film.
+                  <strong className="font-semibold text-ink">One designer, the whole pipeline.</strong> I can brand it, design the screens, model it in 3D,
+                  cut the video and help build the app — fewer hand-offs, and visuals that stay consistent from poster to prototype.
                 </p>
-                <p>For me a good result doesn&apos;t start with a pretty layout. It starts with understanding the people, the idea, and what they need.</p>
+                <p>
+                  At BAZNAS RI I create campaign, event and publication visuals for a national audience on real deadlines. Before that I helped
+                  small businesses rebrand, so I&apos;m used to listening first and designing for what the brief actually needs.
+                </p>
               </div>
             </Reveal>
 
@@ -150,7 +154,7 @@ export default function About() {
           <div className="relative z-20 md:col-span-4 md:pl-8 lg:pl-14">
             <Reveal>
               <h3 className="wide text-2xl tracking-[-0.02em] md:text-3xl">Tools</h3>
-              <ul className="mt-5 grid grid-cols-5 gap-2">
+              <ul className="mt-5 grid grid-cols-5 gap-x-3 gap-y-9">
                 {allTools.map((t, i) => (
                   <motion.li
                     key={t.key}
@@ -159,11 +163,11 @@ export default function About() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, ease, delay: i * 0.04 }}
-                    whileHover={{ y: -4, rotate: -4 }}
+                    whileHover={{ y: -4 }}
                     className="group relative flex aspect-square items-center justify-center"
                   >
                     <img src={t.icon} alt={t.name} loading="lazy" className="h-full w-full object-contain drop-shadow-[0_6px_10px_rgba(17,17,17,0.18)]" />
-                    <span className="label pointer-events-none absolute -bottom-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-[9px] text-paper opacity-0 transition-opacity group-hover:opacity-100">
+                    <span className="label pointer-events-none absolute -bottom-7 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-[9px] text-paper opacity-0 transition-opacity group-hover:opacity-100">
                       {t.name}
                     </span>
                   </motion.li>

@@ -9,7 +9,7 @@ export const site = {
   name: "Fabian Ahmad Revindra",
   // Full name (optional) — shown in About & footer
   fullName: "Fabian Ahmad Revindra",
-  title: "Multidisciplinary Designer",
+  title: "Multimedia Designer",
   location: "Jakarta, Indonesia",
   timezone: "Asia/Jakarta",
   year: 2027,
@@ -22,15 +22,14 @@ export const site = {
   headline: ["I turn ideas", "into visual", "experiences."],
 
   intro:
-    "A creative graphic designer with more than 5 years of experience developing visual design concepts, audio, video, and digital media — from posters and brand identities to UI/UX, 3D, and film.",
+    "A multimedia designer who takes an idea from first sketch to finished product — brand visuals, app interfaces, 3D renders and video. Designing since 2020 for freelance clients, small businesses and, in-house, for BAZNAS RI, Indonesia's national zakat agency.",
 
   // REPLACE the social links below with your real profiles
   email: "ahmadrevindra@gmail.com",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/username" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/username" },
-    { label: "Behance", href: "https://www.behance.net/gallery/241622353/Portfolio" },
-    // Add more, e.g. { label: "Dribbble", href: "https://dribbble.com/username" },
+    { label: "Instagram", href: "https://www.instagram.com/raden.vindra/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/fabianahmadrevindra/" },
+    { label: "Behance", href: "https://www.behance.net/fabianrevindra" },
   ],
 
   // CV path (put the file in /public, e.g. "/cv-revindra.pdf"). Leave empty to hide the button.
@@ -46,7 +45,8 @@ export const disciplines = [
   "Character Design",
   "Video Editing & Motion Graphics",
   "UI/UX Design",
-  "Web Design",
+  "Web & App Development",
+  "Event Branding",
   "2D & 3D Game Development",
   "3D Animation & Rigging",
   "Visual Storytelling",

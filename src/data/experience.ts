@@ -19,7 +19,7 @@ export const experiences: Experience[] = [
     employment: "Full-time",
     period: "Feb 2026 — Dec 2026",
     summary:
-      "Graphic Designer on staff at BAZNAS RI, Indonesia's national zakat agency, producing visual communication for campaigns, events, publications, and digital channels.",
+      "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency — turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines.",
     scope: [
       "Graphic Design",
       "Event & Campaign Visuals",
@@ -35,7 +35,7 @@ export const experiences: Experience[] = [
     company: "PT Urus Izin Indonesia",
     employment: "Internship",
     period: "Apr 2022 — Oct 2022",
-    summary: "Supported the rebranding of small businesses (MSMEs) that came to the company needing visual design.",
+    summary: "Helped small businesses (MSMEs) rebrand — logos, posters, flyers and short promo videos — tailoring every design to the owner's business and audience.",
     scope: ["Logo Design", "Poster Design", "Flyer Design", "Short Promotional Videos"],
     note: "Every business had different visual needs, so each design process was tailored to the client's character and goals.",
   },
@@ -45,7 +45,7 @@ export const experiences: Experience[] = [
     company: "Independent",
     employment: "Freelance",
     period: "2020 — Present",
-    summary: "Handling creative projects independently for a range of clients.",
+    summary: "Independent client work since 2020 — characters, posters, logos, video, animation and mockups — handling briefs, revisions and delivery end to end.",
     scope: ["Character Design", "Poster Design", "Logo Design", "Audio & Video", "Animation", "Mockup"],
     related: ["poster-series", "character-drawings"],
   },
