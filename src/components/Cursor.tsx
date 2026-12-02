@@ -1,11 +1,11 @@
-import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useFinePointer } from "../lib/hooks";
 
 type Mode = "default" | "link" | "label";
 
 /**
- * Custom cursor · a small dot that follows the mouse with a spring.
+ * Custom cursor · a small dot that follows the mouse with the pointer 1:1.
  * Elements with data-cursor="VIEW" (or any label) turn it into a
  * semi-transparent lime circle (no text). Disabled on touch screens.
  */
@@ -14,8 +14,6 @@ export default function Cursor() {
   const reduced = useReducedMotion();
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
   const [mode, setMode] = useState<Mode>("default");
   const [hidden, setHidden] = useState(true);
 
@@ -57,7 +55,7 @@ export default function Cursor() {
     <motion.div
       aria-hidden
       className="pointer-events-none fixed left-0 top-0 z-[100]"
-      style={{ x: reduced ? x : sx, y: reduced ? y : sy }}
+      style={{ x, y }}
     >
       <motion.div
         className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ${
