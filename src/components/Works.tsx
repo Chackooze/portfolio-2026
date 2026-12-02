@@ -1,143 +1,204 @@
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { categories, projects, type Category, type Project } from "../data/projects";
+import { scrollToId } from "../lib/scroll";
+import { BgWords, Flower, Splatter } from "./Decor";
 import ProjectArt from "./ProjectArt";
-import { Marquee, SectionHead, SplitLines, ease } from "./ui";
+import { Button, Eyebrow, Reveal, ease } from "./ui";
 
-// Asymmetric span pattern on the 4-column grid — repeats every 7 items
-const pattern = [
-  "md:col-span-2 md:row-span-2",
-  "md:col-span-1 md:row-span-1",
-  "md:col-span-1 md:row-span-2",
-  "md:col-span-1 md:row-span-1",
-  "md:col-span-2 md:row-span-1",
-  "md:col-span-1 md:row-span-1",
-  "md:col-span-1 md:row-span-1",
-];
-
-// Few items (filtered view): use simpler spans so the grid has no holes
-function spanFor(i: number, n: number) {
-  if (n === 1) return "md:col-span-4 md:row-span-2";
-  if (n === 2) return "md:col-span-2 md:row-span-2";
-  if (n === 3) return i === 0 ? "md:col-span-2 md:row-span-2" : "md:col-span-2 md:row-span-1";
-  return pattern[i % pattern.length];
-}
+const shortOf = (c: Category) => categories.find((x) => x.name === c)?.short ?? c;
 
 export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
   const [filter, setFilter] = useState<Category | "All">("All");
+  const reduced = useReducedMotion();
   const list = useMemo(
     () => (filter === "All" ? projects.filter((p) => p.featured) : projects.filter((p) => p.category === filter)),
     [filter],
   );
 
   return (
-    <section id="work" className="border-t border-ink">
-      <SectionHead index="02" label="Selected work">
-        {projects.length} projects
-      </SectionHead>
+    <section id="work" className="relative overflow-hidden pt-20 md:pt-28">
+      <BgWords rows={5} />
+      <Flower className="absolute -left-20 top-10 h-72 w-72 animate-spin-slower opacity-60" />
+      <Flower className="absolute -right-24 top-[30%] h-96 w-96 animate-spin-slower opacity-40" color="#CFEAF9" />
 
-      <div className="grid gap-6 pad py-12 md:grid-cols-12 md:items-end md:py-16">
-        <SplitLines lines={["Selected works,", "2020 — 2026."]} className="anton text-[13vw] md:col-span-8 md:text-[7vw]" />
-        <p className="max-w-xs text-sm leading-relaxed text-ink/75 md:col-span-4 md:justify-self-end">
-          A selection of work across branding, digital, motion, games, and 3D. Click any project to see the process and the final
-          result.
-        </p>
+      <div className="wrap relative">
+        <Eyebrow index="02">Selected works</Eyebrow>
+
+        {/* Header: script headline + text + filter */}
+        <div className="mt-8 grid gap-10 md:grid-cols-12">
+          <div className="relative md:col-span-5">
+            <motion.h2
+              className="script text-[18vw] leading-[0.82] md:text-[8vw] xl:text-[7.5rem]"
+              initial={reduced ? false : { opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease }}
+            >
+              Seen, felt,
+              <br />
+              <span className="pl-[0.4em]">remembered</span>
+            </motion.h2>
+            <motion.span
+              className="wide absolute -bottom-4 right-0 bg-ink px-3 py-2 text-lg text-paper md:right-[-4%] md:text-2xl"
+              initial={reduced ? false : { opacity: 0, rotate: 8, scale: 0.8 }}
+              whileInView={{ opacity: 1, rotate: -3, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.4 }}
+            >
+              selected works
+            </motion.span>
+          </div>
+
+          <div className="md:col-span-6 md:col-start-7">
+            <Reveal className="space-y-4 text-lg leading-relaxed text-ink/80 md:text-xl">
+              <p>I like design you want to stop and look at — bold type, real images, small details that make a piece memorable.</p>
+              <p>But the point never gets lost: people should instantly understand what they&apos;re seeing and where to go next.</p>
+            </Reveal>
+
+            <div role="tablist" aria-label="Project categories" className="no-scrollbar -mx-5 mt-8 flex gap-1 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
+              {(["All", ...categories.map((c) => c.name)] as const).map((c) => {
+                const active = filter === c;
+                const label = c === "All" ? "Featured" : shortOf(c);
+                const count = c === "All" ? projects.filter((p) => p.featured).length : projects.filter((p) => p.category === c).length;
+                return (
+                  <button
+                    key={c}
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setFilter(c)}
+                    title={c}
+                    className="relative shrink-0 rounded-full px-4 py-2 text-lg text-ink/70 transition-colors hover:text-ink"
+                  >
+                    {active && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-lime ring-1 ring-ink" transition={{ duration: 0.45, ease }} />}
+                    <span className={`relative ${active ? "text-ink" : ""}`}>
+                      {label} <sup className="text-[10px]">{count}</sup>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* 3-up showcase — middle column raised, like the reference */}
+        <motion.div layout className="mt-16 grid gap-x-6 gap-y-14 md:mt-24 md:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {list.map((p, i) => (
+              <motion.div
+                key={p.slug}
+                layout
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.6, ease }}
+                className={i % 3 === 1 ? "md:-mt-10" : "md:mt-10"}
+              >
+                <WorkCard project={p} index={projects.indexOf(p)} big={i % 3 === 1} onOpen={onOpen} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
-      {/* Filter as bordered cells */}
-      <div role="tablist" aria-label="Project categories" className="no-scrollbar flex overflow-x-auto border-y border-ink">
-        {(["All", ...categories.map((c) => c.name)] as const).map((c, i) => {
-          const active = filter === c;
-          const label = c === "All" ? "Featured" : categories.find((x) => x.name === c)!.short;
-          const count = c === "All" ? projects.filter((p) => p.featured).length : projects.filter((p) => p.category === c).length;
-          return (
-            <button
-              key={c}
-              role="tab"
-              aria-selected={active}
-              onClick={() => setFilter(c)}
-              title={c}
-              className={`label relative flex h-12 shrink-0 items-center gap-2 px-6 md:flex-1 md:justify-center ${i ? "border-l border-ink" : ""} ${
-                active ? "text-paper" : "hover:bg-lime"
-              }`}
-            >
-              {active && <motion.span layoutId="filter-cell" className="absolute inset-0 bg-ink" transition={{ duration: 0.45, ease }} />}
-              <span className="relative">{label}</span>
-              <span className={`relative ${active ? "text-lime" : "text-mute"}`}>({count})</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Product-grid style project wall */}
-      <motion.div
-        layout
-        className="grid auto-rows-[320px] grid-cols-1 sm:grid-cols-2 sm:auto-rows-[360px] md:grid-flow-row-dense md:grid-cols-4 md:auto-rows-[300px] xl:auto-rows-[340px]"
-      >
-        <AnimatePresence mode="popLayout">
-          {list.map((p, i) => (
-            <motion.div
-              key={p.slug}
-              layout
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5, ease }}
-              className={`-mb-px -mr-px border-b border-r border-ink ${spanFor(i, list.length)}`}
-            >
-              <WorkCell project={p} index={i} big={i % pattern.length === 0 || list.length <= 2} onOpen={onOpen} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
+      <Spotlight />
       <Archive onOpen={onOpen} />
     </section>
   );
 }
 
-function WorkCell({ project: p, index, big, onOpen }: { project: Project; index: number; big: boolean; onOpen: (p: Project) => void }) {
+function WorkCard({ project: p, index, big, onOpen }: { project: Project; index: number; big: boolean; onOpen: (p: Project) => void }) {
   return (
-    <button
-      type="button"
-      data-cursor="VIEW"
-      onClick={() => onOpen(p)}
-      className="group flex h-full w-full flex-col text-left"
-      aria-label={`View project details: ${p.title}`}
-    >
-      <div className="relative min-h-0 flex-1 overflow-hidden">
+    <button type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className="group block w-full text-left" aria-label={`View project details: ${p.title}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-paper shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10 ${big ? "aspect-[4/3.3]" : "aspect-[4/3]"}`}>
         <ProjectArt project={p} className="absolute inset-0" />
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5 opacity-0 transition-all duration-500 group-hover:opacity-100 md:-translate-y-2 md:group-hover:translate-y-0">
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5 opacity-0 transition-all duration-500 group-hover:opacity-100 md:translate-y-2 md:group-hover:translate-y-0">
           {p.tools.map((t) => (
-            <span key={t} className="label border border-ink bg-paper px-2 py-1">
+            <span key={t} className="label rounded-full bg-paper/95 px-2.5 py-1">
               {t}
             </span>
           ))}
         </div>
-        <span className="label absolute right-3 top-3 border border-ink bg-paper px-2 py-1">{String(index + 1).padStart(2, "0")}</span>
+        <span className="absolute right-3 top-3 flex h-10 w-10 scale-0 items-center justify-center rounded-full bg-lime ring-1 ring-ink transition-transform duration-500 group-hover:scale-100">
+          <ArrowUpRight className="h-5 w-5" />
+        </span>
       </div>
-      {big && (
-        <div className="border-t border-ink bg-lime py-1">
-          <Marquee items={["Featured project", p.type]} speed={18} className="label" />
+      <div className="mt-4 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-1.5">
+        <div className="text-2xl font-medium tracking-tight md:text-[1.7rem]">
+          {String(index + 1).padStart(2, "0")} / {p.title}
         </div>
-      )}
-      <div className="relative overflow-hidden border-t border-ink px-4 py-4 md:px-5">
-        <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
-        <div className="relative flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h3 className={`anton truncate uppercase transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-1.5 ${big ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"}`}>
-              {p.title}
-            </h3>
-            <div className="mt-1.5 text-[13px] text-ink/60">
-              {p.type}
-              {p.year ? ` · ${p.year}` : ""}
-            </div>
-          </div>
-          <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
+        <div className="mt-1 text-lg text-ink/55">
+          {p.type} · {shortOf(p.category)}
+          {p.year ? ` · ${p.year}` : ""}
         </div>
       </div>
     </button>
+  );
+}
+
+/* ─── "Full archive" spotlight: covers sticking out of a striped folder ─── */
+function Spotlight() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const picks = [projects[1], projects[3], projects[7], projects[0]].filter(Boolean);
+  const ys = [
+    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [200, 0]),
+    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [260, -20]),
+    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [240, -10]),
+    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [300, 10]),
+  ];
+  const rots = [-9, -3, 4, 10];
+
+  return (
+    <div ref={ref} className="relative mt-28 overflow-hidden pt-10 md:mt-40">
+      <div aria-hidden className="halftone absolute inset-0 text-sky opacity-70 [mask-image:linear-gradient(90deg,#000,transparent_45%,transparent_55%,#000)]" />
+      <div className="wrap relative grid gap-10 md:grid-cols-12">
+        <div className="md:col-span-8">
+          <Reveal>
+            <span className="inline-block bg-sky px-3 pb-1 text-4xl font-bold tracking-tight md:text-6xl">full</span>
+            <div className="mt-1 font-serif text-[22vw] uppercase leading-[0.8] tracking-[-0.04em] md:text-[11vw] xl:text-[10rem]">Archive</div>
+            <div className="mt-1 text-right text-xl text-ink/70 md:pr-[12%] md:text-2xl">Every format, one folder</div>
+          </Reveal>
+
+          {/* Folder */}
+          <div className="relative mt-10 h-[340px] sm:h-[420px] md:h-[460px]">
+            <div className="absolute inset-x-[6%] bottom-[18%] top-0 flex items-end justify-center">
+              {picks.map((p, i) => (
+                <motion.div
+                  key={p.slug}
+                  style={{ y: ys[i], rotate: rots[i] }}
+                  className="relative -mx-3 w-[27%] shrink-0 overflow-hidden rounded-lg shadow-[0_20px_40px_-15px_rgba(17,17,17,0.5)] ring-1 ring-ink/10 sm:-mx-4"
+                >
+                  <div className="aspect-[3/4]">
+                    <ProjectArt project={p} className="absolute inset-0" reveal={false} hoverZoom={false} />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+            {/* folder front */}
+            <div className="absolute inset-x-0 bottom-0 h-[44%]">
+              <div className="absolute -top-6 left-[4%] h-8 w-[22%] rounded-t-xl bg-skyd" />
+              <div
+                className="absolute inset-0 overflow-hidden rounded-xl rounded-tl-none ring-1 ring-ink/20"
+                style={{ background: "repeating-linear-gradient(90deg,#D7F55A 0 44px,#7CC3EE 44px 88px)" }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 flex flex-col justify-end gap-8 pb-4 md:col-span-4">
+          <Reveal>
+            <p className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Posters, apps, characters, 3D renders and films — solutions for different briefs.</p>
+            <p className="mt-6 text-lg leading-relaxed text-ink/70">I look for the right delivery for each task, so the design doesn&apos;t just decorate — it gets to the point.</p>
+          </Reveal>
+          <Button variant="light" onClick={() => scrollToId("archive")} icon={<ArrowUpRight className="h-5 w-5" />} className="self-start px-10 py-5 text-xl">
+            See all works
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -189,17 +250,20 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
   };
 
   return (
-    <div className="border-t border-ink">
-      <div className="flex items-stretch justify-between border-b border-ink">
-        <div className="pad py-8">
-          <div className="eyebrow">Archive · {projects.length} projects</div>
-          <h3 className="anton mt-2 text-4xl uppercase sm:text-5xl md:text-6xl">All projects</h3>
+    <div id="archive" className="relative bg-ink pb-12 pt-16 text-paper">
+      <Splatter className="-right-20 -top-20 h-80 w-80 opacity-60" seed={31} />
+      <div className="wrap relative flex items-end justify-between gap-6">
+        <div>
+          <div className="label text-paper/50">Archive · {projects.length} projects</div>
+          <h3 className="wide mt-3 text-4xl md:text-6xl">
+            All <span className="script normal-case text-lime">projects</span>
+          </h3>
         </div>
-        <div className="flex">
-          <button type="button" onClick={() => by(-1)} aria-label="Previous projects" className="flex w-16 items-center justify-center border-l border-ink transition-colors hover:bg-lime md:w-24">
+        <div className="flex gap-2">
+          <button type="button" onClick={() => by(-1)} aria-label="Previous projects" className="flex h-12 w-12 items-center justify-center rounded-full border border-paper/40 transition-colors hover:bg-lime hover:text-ink">
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <button type="button" onClick={() => by(1)} aria-label="Next projects" className="flex w-16 items-center justify-center border-l border-ink bg-ink text-paper transition-colors hover:bg-lime hover:text-ink md:w-24">
+          <button type="button" onClick={() => by(1)} aria-label="Next projects" className="flex h-12 w-12 items-center justify-center rounded-full bg-lime text-ink transition-colors hover:bg-paper">
             <ArrowRight className="h-5 w-5" />
           </button>
         </div>
@@ -213,7 +277,7 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
         onPointerUp={onUp}
         onPointerLeave={onUp}
         data-cursor="DRAG"
-        className={`no-scrollbar flex overflow-x-auto ${dragging ? "select-none" : "snap-x snap-mandatory"}`}
+        className={`no-scrollbar mt-10 flex scroll-px-5 gap-4 overflow-x-auto px-5 sm:scroll-px-8 sm:px-8 md:gap-6 lg:scroll-px-12 lg:px-12 ${dragging ? "select-none" : "snap-x snap-mandatory"}`}
         tabIndex={0}
         aria-label="All projects, scroll horizontally"
       >
@@ -229,35 +293,26 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
               }
               onOpen(p);
             }}
-            className="group w-[78vw] shrink-0 snap-start border-r border-ink text-left sm:w-[44vw] lg:w-[25vw]"
+            className="group w-[78vw] shrink-0 snap-start text-left sm:w-[44vw] lg:w-[26vw]"
           >
-            <div className="relative aspect-[4/5] overflow-hidden">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
               <ProjectArt project={p} className="pointer-events-none absolute inset-0" reveal={false} />
-              <span className="label absolute left-3 top-3 border border-ink bg-paper px-2 py-1">
-                {categories.find((c) => c.name === p.category)?.short}
-              </span>
+              <span className="label absolute left-3 top-3 rounded-full bg-paper px-2.5 py-1 text-ink">{shortOf(p.category)}</span>
             </div>
-            <div className="relative overflow-hidden border-t border-ink px-4 py-4">
-              <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-500 group-hover:translate-y-0" />
-              <div className="relative flex items-baseline justify-between gap-3">
-                <h4 className="anton truncate text-xl uppercase">{p.title}</h4>
-                <span className="label shrink-0 text-mute">
-                  {String(i + 1).padStart(2, "0")}
-                  {p.year ? `/${p.year}` : ""}
-                </span>
-              </div>
-              <p className="relative mt-1 text-[13px] text-ink/60">{p.tools.join(" · ")}</p>
+            <div className="mt-3 flex items-baseline justify-between gap-3">
+              <h4 className="truncate text-xl font-medium transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-lime">{p.title}</h4>
+              <span className="label shrink-0 text-paper/50">{String(i + 1).padStart(2, "0")}</span>
             </div>
+            <p className="mt-0.5 text-sm text-paper/55">{p.tools.join(" · ")}</p>
           </button>
         ))}
       </div>
 
-      {/* Progress indicator */}
-      <div className="flex h-9 items-center gap-4 border-t border-ink pad">
-        <div className="relative h-[3px] flex-1 overflow-hidden bg-line">
-          <motion.div className="absolute inset-0 origin-left bg-ink" style={{ scaleX }} />
+      <div className="wrap mt-8 flex items-center gap-4">
+        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-paper/15">
+          <motion.div className="absolute inset-0 origin-left bg-lime" style={{ scaleX }} />
         </div>
-        <span className="label hidden text-mute sm:inline">Drag · Swipe · Scroll</span>
+        <span className="label hidden text-paper/50 sm:inline">Drag · Swipe · Scroll</span>
       </div>
     </div>
   );

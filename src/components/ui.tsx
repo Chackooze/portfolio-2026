@@ -48,16 +48,16 @@ export function Button({
   magnetic?: boolean;
   className?: string;
 } & Record<string, unknown>) {
-  const base = `group relative inline-flex items-center justify-center gap-3 overflow-hidden border border-ink px-6 py-4 font-display text-sm uppercase tracking-[0.06em] transition-colors duration-300 ${className}`;
+  const base = `group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full border border-ink px-7 py-4 text-base font-semibold transition-colors duration-300 ${className}`;
   const styles = {
     dark: "bg-ink text-paper hover:text-ink",
-    light: "bg-paper text-ink",
+    light: "bg-transparent text-ink",
     lime: "bg-lime text-ink hover:text-paper",
   }[variant];
   const fill = variant === "lime" ? "bg-ink" : "bg-lime";
   const inner = (
     <>
-      <span className={`absolute inset-0 translate-y-full ${fill} transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0`} />
+      <span className={`absolute inset-0 translate-y-full rounded-full ${fill} transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0`} />
       <span className="relative">{children}</span>
       {icon && <span className="relative transition-transform duration-500 group-hover:rotate-45">{icon}</span>}
     </>
@@ -159,6 +159,15 @@ export function SectionHead({ index, label, children }: { index: string; label: 
         ({index}) {label}
       </span>
       {children && <span className="label text-mute">{children}</span>}
+    </div>
+  );
+}
+
+/* ─── Small section label: (01) About ─── */
+export function Eyebrow({ index, children, className = "" }: { index: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={`label flex items-center gap-2 text-ink/60 ${className}`}>
+      <span className="h-2 w-2 rounded-full bg-lime ring-1 ring-ink" />({index}) {children}
     </div>
   );
 }

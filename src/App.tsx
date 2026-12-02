@@ -8,7 +8,7 @@ import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Nav from "./components/Nav";
 import ProjectModal from "./components/ProjectModal";
-import Skills from "./components/Skills";
+import Services from "./components/Services";
 import Works from "./components/Works";
 import { projects, type Project } from "./data/projects";
 import { site } from "./data/site";
@@ -61,9 +61,9 @@ export default function App() {
       </a>
       <Cursor />
       <AnimatePresence>{intro && <Intro onDone={doneIntro} />}</AnimatePresence>
-      <div className="frame">
-        <div className="strip h-7 overflow-hidden border-t-0">
-          <Marquee items={[site.status, "New work 2026", site.title]} speed={40} className="label" />
+      <div>
+        <div className="flex h-8 items-center overflow-hidden bg-lime">
+          <Marquee items={[site.status, "New work 2026", site.title]} speed={40} separator="✦" className="label" />
         </div>
         <Nav />
         <main>
@@ -71,7 +71,7 @@ export default function App() {
           <About />
           <Works onOpen={open} />
           <Experience onOpen={open} />
-          <Skills />
+          <Services />
           <Contact />
         </main>
       </div>

@@ -72,7 +72,7 @@ export default function Cursor() {
           <motion.span
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="font-display text-base tracking-[0.08em] text-ink"
+            className="font-wide text-[11px] font-extrabold tracking-[0.04em] text-ink"
           >
             {label}
           </motion.span>

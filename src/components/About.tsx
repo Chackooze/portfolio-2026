@@ -1,8 +1,23 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { site, disciplines, rotatingWords } from "../data/site";
-import { Chain, Sky } from "./Decor";
-import { Reveal, SectionHead, SplitLines, ease } from "./ui";
+import { education } from "../data/experience";
+import { projects } from "../data/projects";
+import { disciplines, rotatingWords, site } from "../data/site";
+import { BgWords, Splatter, StarBurst, Tag } from "./Decor";
+import { Eyebrow, Reveal, ease } from "./ui";
+
+const tools = [
+  { a: "Ps", n: "Photoshop" },
+  { a: "Ai", n: "Illustrator" },
+  { a: "Id", n: "InDesign" },
+  { a: "Fg", n: "Figma" },
+  { a: "Cs", n: "Clip Studio Paint" },
+  { a: "Pr", n: "Premiere Pro" },
+  { a: "Ae", n: "After Effects" },
+  { a: "Dv", n: "DaVinci Resolve" },
+  { a: "Bl", n: "Blender" },
+  { a: "Ca", n: "Canva" },
+];
 
 function RotatingWord() {
   const reduced = useReducedMotion();
@@ -13,7 +28,7 @@ function RotatingWord() {
     return () => clearInterval(id);
   }, [reduced]);
   return (
-    <span className="relative inline-flex overflow-hidden border border-ink bg-lime px-3 align-bottom">
+    <span className="relative inline-flex overflow-hidden align-bottom">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={rotatingWords[i]}
@@ -21,7 +36,7 @@ function RotatingWord() {
           initial={{ y: "100%" }}
           animate={{ y: "0%" }}
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.6, ease }}
+          transition={{ duration: 0.55, ease }}
         >
           {rotatingWords[i]}
         </motion.span>
@@ -31,122 +46,149 @@ function RotatingWord() {
 }
 
 export default function About() {
-  const imgRef = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: imgRef, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [30, -30]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const photoY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [60, -60]);
+  const starR = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-20, 40]);
   const years = site.year - site.since;
 
   return (
-    <section id="about">
-      <SectionHead index="01" label="About me">
-        {site.location}
-      </SectionHead>
+    <section id="about" className="relative overflow-hidden py-20 md:py-28">
+      <BgWords rows={4} />
+      <div className="wrap relative">
+        <Eyebrow index="01">About</Eyebrow>
 
-      <div className="grid md:grid-cols-12">
-        {/* Left: statement */}
-        <div className="pad py-12 md:col-span-7 md:py-20">
-          <div className="eyebrow">Who I am</div>
-          <h2 className="anton mt-5 text-[11vw] md:text-[5.4vw]">
-            <SplitLines as="p" lines={["A designer who", "shapes ideas into"]} />
-            <span className="mt-2 block">
-              <RotatingWord />
-            </span>
-          </h2>
+        <div ref={ref} className="mt-8 grid gap-12 md:grid-cols-12 md:gap-6">
+          {/* Left */}
+          <div className="md:col-span-4">
+            <h2 aria-label="Hello!" className="relative">
+              <motion.span
+                aria-hidden
+                className="wide block text-[24vw] md:text-[9.5vw] xl:text-[9rem]"
+                initial={reduced ? false : { opacity: 0, x: -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, ease }}
+              >
+                Hel
+              </motion.span>
+              <motion.span
+                aria-hidden
+                className="script absolute left-[34%] top-[46%] block text-[26vw] leading-none text-skyd md:text-[10vw] xl:text-[9.6rem]"
+                initial={reduced ? false : { opacity: 0, y: 30, rotate: -8 }}
+                whileInView={{ opacity: 1, y: 0, rotate: -6 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease, delay: 0.25 }}
+              >
+                lo!
+              </motion.span>
+            </h2>
 
-          <Reveal className="mt-14 grid grid-cols-3 border border-ink" delay={0.1}>
-            {[
-              { n: `${years}+`, l: "Years creating" },
-              { n: "03", l: "Professional roles" },
-              { n: String(disciplines.length).padStart(2, "0"), l: "Disciplines" },
-            ].map((s, i) => (
-              <div key={s.l} className={`group relative overflow-hidden p-4 md:p-6 ${i ? "border-l border-ink" : ""}`}>
-                <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
-                <div className="anton relative text-5xl md:text-7xl">{s.n}</div>
-                <div className="label relative mt-2 text-mute">{s.l}</div>
+            <Reveal className="mt-16 md:mt-20">
+              <p className="text-2xl font-semibold tracking-tight md:text-[1.7rem]">
+                I&apos;m {site.name}, multidisciplinary designer
+              </p>
+              <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
+                <p>
+                  A creative graphic designer with {years}+ years of experience developing visual concepts — posters, brands, characters,
+                  apps, 3D, and film.
+                </p>
+                <p>For me a good result doesn&apos;t start with a pretty layout. It starts with understanding the people, the idea, and what they need.</p>
               </div>
-            ))}
-          </Reveal>
+            </Reveal>
 
-          <Reveal className="mt-8 flex flex-wrap gap-2" delay={0.15}>
-            {["Graphic Designer", "Illustrator", "3D", "UI/UX", "Videography"].map((t) => (
-              <span key={t} className="label border border-ink px-3 py-2 transition-colors hover:bg-lime">
-                {t}
-              </span>
-            ))}
-          </Reveal>
-        </div>
-
-        {/* Right: story */}
-        <div className="border-t border-ink md:col-span-5 md:border-l md:border-t-0">
-          <div className="pad py-12 md:py-20">
-            <h3 className="anton text-2xl uppercase tracking-[0.04em]">The story since {site.since}</h3>
-            <Reveal className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/80">
-              <p>
-                I&apos;m {site.fullName} — a creative graphic designer with more than five years of experience developing visual
-                design concepts, audio, video, and digital media.
-              </p>
-              <p>
-                I studied Multimedia at State Vocational High School 50 Jakarta and now study Multimedia Engineering Technology at
-                Politeknik Negeri Media Kreatif. Along the way I&apos;ve moved between posters, characters, apps, 3D, and film — the
-                common thread is always the same: <span className="serif-i text-lg text-ink">clear stories, told visually.</span>
-              </p>
+            <Reveal className="mt-10" delay={0.1}>
+              <h3 className="wide text-xl tracking-[-0.02em]">Education</h3>
+              <ul className="mt-4 space-y-4">
+                {education.map((e) => (
+                  <li key={e.school}>
+                    <div className="font-semibold">{e.school}</div>
+                    <div className="text-sm text-ink/60">
+                      {e.program} · {e.period}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
 
-          <div ref={imgRef} className="relative aspect-[4/5] overflow-hidden border-t border-ink md:aspect-[5/4]">
-            <Sky className="absolute inset-0">
-              {/* giant initial + chain sit behind the cut-out portrait */}
-              <span aria-hidden className="anton absolute -left-4 top-2 select-none text-[48vw] leading-none text-paper/70 md:text-[20vw]">
-                {site.name[0]}
-              </span>
-              <div className="absolute -right-10 top-[18%] w-[85%]">
-                <Chain links={8} rotate={-20} />
-              </div>
-              {site.photo ? (
-                <motion.div style={{ y }} className="absolute inset-x-0 bottom-[-4%] top-[4%] flex justify-center">
-                  <img
-                    src={site.photo}
-                    alt={`Portrait of ${site.fullName}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-auto max-w-none object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]"
-                  />
-                </motion.div>
-              ) : (
-                <motion.div style={{ y }} className="absolute inset-0 flex items-center justify-center">
-                  <span className="anton text-[42vw] leading-none md:text-[18vw]">{site.name[0]}</span>
-                </motion.div>
+          {/* Center: photo on star burst */}
+          <div className="relative flex min-h-[520px] items-end justify-center md:col-span-4 md:min-h-[640px]">
+            <motion.div style={{ rotate: starR }} className="absolute left-[-5%] top-[12%] w-[110%] max-w-[560px]">
+              <StarBurst className="h-auto w-full" spin={false} />
+            </motion.div>
+            <Splatter className="left-[-10%] top-[30%] h-72 w-72" seed={21} density={18} />
+            <motion.div style={{ y: photoY }} className="relative z-10 w-[88%] max-w-[420px]">
+              {site.photo && (
+                <img
+                  src={site.photo}
+                  alt={`Portrait of ${site.fullName}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full drop-shadow-[0_24px_30px_rgba(17,17,17,0.28)]"
+                />
               )}
-            </Sky>
-            <span className="label absolute bottom-0 left-0 border-r border-t border-ink bg-lime px-3 py-2">
-              {site.fullName} · {site.title}
-            </span>
+            </motion.div>
+            <div className="absolute bottom-[22%] right-[-4%] z-20 flex flex-col items-end gap-2">
+              <Tag rotate={-5}>ideas → visuals</Tag>
+              <Tag rotate={-3} color="bg-lime" className="mr-6">
+                I make <RotatingWord />
+              </Tag>
+            </div>
+          </div>
+
+          {/* Right */}
+          <div className="relative z-20 md:col-span-4 md:pl-8 lg:pl-14">
+            <Reveal>
+              <h3 className="wide text-2xl tracking-[-0.02em] md:text-3xl">Tools</h3>
+              <ul className="mt-5 grid grid-cols-5 gap-2">
+                {tools.map((t, i) => (
+                  <motion.li
+                    key={t.a}
+                    title={t.n}
+                    initial={reduced ? false : { opacity: 0, scale: 0.6 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, ease, delay: i * 0.04 }}
+                    whileHover={{ y: -4, rotate: -4 }}
+                    className="group relative flex aspect-square items-center justify-center rounded-xl bg-ink text-lg font-bold text-lime"
+                  >
+                    {t.a}
+                    <span className="label pointer-events-none absolute -bottom-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-[9px] text-paper opacity-0 transition-opacity group-hover:opacity-100">
+                      {t.n}
+                    </span>
+                  </motion.li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal className="mt-14" delay={0.1}>
+              <h3 className="wide text-2xl tracking-[-0.02em] md:text-3xl">Directions</h3>
+              <ul className="mt-4">
+                {disciplines.map((d) => (
+                  <li key={d} className="group flex items-center gap-3 py-1.5 text-lg text-ink/80 md:text-xl">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-ink/20 transition-colors group-hover:bg-lime group-hover:ring-1 group-hover:ring-ink" />
+                    <span className="transition-transform duration-500 group-hover:translate-x-1.5">{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal className="mt-10 grid grid-cols-3 gap-2" delay={0.15}>
+              {[
+                { n: `${years}+`, l: "Years" },
+                { n: "03", l: "Roles" },
+                { n: String(projects.length), l: "Projects" },
+              ].map((s) => (
+                <div key={s.l} className="rounded-xl bg-sky px-3 py-3">
+                  <div className="wide text-2xl tracking-[-0.03em]">{s.n}</div>
+                  <div className="label mt-1 text-ink/60">{s.l}</div>
+                </div>
+              ))}
+            </Reveal>
           </div>
         </div>
-      </div>
-
-      {/* Disciplines */}
-      <div className="border-t border-ink">
-        <div className="pad flex h-10 items-center border-b border-ink">
-          <span className="eyebrow">What I do</span>
-        </div>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-          {disciplines.map((d, i) => (
-            <motion.li
-              key={d}
-              initial={reduced ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
-              className="group relative -mb-px -mr-px flex items-baseline gap-4 overflow-hidden border-b border-r border-ink pad py-5"
-            >
-              <span className="absolute inset-0 origin-left scale-x-0 bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" />
-              <span className="label relative text-mute group-hover:text-ink">{String(i + 1).padStart(2, "0")}</span>
-              <span className="anton relative text-2xl uppercase transition-transform duration-500 group-hover:translate-x-2 md:text-3xl">{d}</span>
-            </motion.li>
-          ))}
-        </ul>
       </div>
     </section>
   );

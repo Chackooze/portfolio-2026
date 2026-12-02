@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    @apply bg-sky text-ink antialiased;
+    @apply bg-bone text-ink antialiased;
     font-family: "Inter Tight", system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
@@ -26,33 +26,25 @@
 }
 
 @layer components {
-  /* The site sits in a bordered white "window" on a sky backdrop */
-  .frame { @apply mx-auto w-full max-w-[1600px] border-x border-ink bg-paper; }
-  .pad { @apply px-5 sm:px-8 lg:px-10; }
-  .label { @apply text-[10px] font-medium uppercase tracking-[0.14em]; }
-  .eyebrow { @apply text-[10px] font-medium uppercase tracking-[0.14em] text-mute; }
-  .anton { @apply font-display font-normal leading-[0.92] tracking-[-0.01em]; }
+  .wrap { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
+  .pad { @apply px-5 sm:px-8 lg:px-12; }
+  .label { @apply text-[11px] font-medium uppercase tracking-[0.14em]; }
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-mute; }
+  .mono { @apply font-mono; }
+  /* heavy, wide display face (like the reference "PORTFOLIO") */
+  .wide { @apply font-wide font-black uppercase leading-[0.86] tracking-[-0.04em]; }
+  .script { @apply font-serif italic font-normal normal-case tracking-[-0.01em]; }
   .serif-i { @apply font-serif italic font-normal normal-case tracking-normal; }
-  .strip { @apply flex items-center border-y border-ink bg-lime; }
+  .anton { @apply font-wide font-extrabold leading-[0.95] tracking-[-0.03em]; }
+  .sky-bg { background: linear-gradient(180deg, #7cc3ee 0%, #a9d8f4 50%, #dff1fb 100%); }
 }
 
-/* Sky panel with drifting clouds */
-.sky-bg {
-  background:
-    radial-gradient(120% 80% at 50% 120%, #ffffff 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, #7cc3ee 0%, #a9d8f4 45%, #dff1fb 100%);
-}
-.cloud {
-  position: absolute;
-  border-radius: 9999px;
-  background: #fff;
-  filter: blur(28px);
-  opacity: 0.85;
-  animation: drift var(--d, 60s) linear infinite;
-}
-@keyframes drift {
-  from { transform: translateX(-30vw); }
-  to { transform: translateX(130vw); }
+/* halftone dot field (masked so it fades out) */
+.halftone {
+  background-image: radial-gradient(circle, currentColor 32%, transparent 34%);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
 }
 
 /* Marquee */
@@ -62,12 +54,16 @@
 
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .animate-spin-slow { animation: spin-slow 18s linear infinite; }
+.animate-spin-slower { animation: spin-slow 40s linear infinite; }
 
 @keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
 .animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
 
 @keyframes nudge { 0%,100% { transform: translateY(0) } 50% { transform: translateY(4px) } }
 .animate-nudge { animation: nudge 1.4s ease-in-out infinite; }
+
+@keyframes wobble { 0%,100% { transform: rotate(var(--r, -4deg)) } 50% { transform: rotate(calc(var(--r, -4deg) + 3deg)) } }
+.animate-wobble { animation: wobble 5s ease-in-out infinite; }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -78,5 +74,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .cloud { animation: none; }
 }

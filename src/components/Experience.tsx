@@ -1,11 +1,11 @@
-import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useRef, useState } from "react";
-import { education, experiences, organisations } from "../data/experience";
+import { experiences, organisations } from "../data/experience";
 import { certificates, projects, type Project } from "../data/projects";
-import { Chain, Sky } from "./Decor";
+import { BgWords, Scribble, Splatter, StarBurst } from "./Decor";
 import ProjectArt from "./ProjectArt";
-import { Reveal, SectionHead, SplitLines, ease } from "./ui";
+import { Eyebrow, Reveal, ease } from "./ui";
 
 export default function Experience({ onOpen }: { onOpen: (p: Project) => void }) {
   const [active, setActive] = useState(0);
@@ -16,171 +16,180 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
   const lineScale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0, 1]);
 
   return (
-    <section id="experience" className="border-t border-ink">
-      <SectionHead index="03" label="Experience">
-        2020 — Present
-      </SectionHead>
+    <section id="experience" className="relative overflow-hidden py-20 md:py-28">
+      <BgWords rows={4} />
+      <div className="wrap relative">
+        <Eyebrow index="03">Experience</Eyebrow>
 
-      <div className="grid md:grid-cols-12">
-        {/* Sticky sky panel */}
-        <div className="border-b border-ink md:col-span-5 md:border-b-0 md:border-r">
-          <Sky className="flex h-full min-h-[440px] flex-col justify-between gap-16 p-5 sm:p-8 lg:p-10">
-            <SplitLines lines={["Career", "journey."]} className="anton relative z-10 text-[17vw] md:text-[7vw]" />
-            <div className="absolute -left-10 top-[46%] w-[90%]">
-              <Chain links={9} rotate={-12} />
-            </div>
-            <div className="relative z-10 flex items-end justify-between gap-4">
-              <div className="relative h-[0.82em] overflow-hidden text-[30vw] md:text-[11vw]" aria-hidden>
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={shown}
-                    className="anton block leading-[0.82]"
-                    initial={{ y: "100%" }}
-                    animate={{ y: 0 }}
-                    exit={{ y: "-100%" }}
-                    transition={{ duration: 0.6, ease }}
-                  >
-                    {experiences[shown].index}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-              <div className="border border-ink bg-paper px-3 py-2 text-right">
-                <div className="label">{experiences[shown].employment}</div>
-                <div className="label text-mute">{experiences[shown].period}</div>
-              </div>
-            </div>
-          </Sky>
+        <div className="relative mt-8">
+          <Scribble className="absolute -left-[3%] -top-[10%] h-[140%] w-[78%]" />
+          <h2 className="relative" aria-label="Experience journey">
+            <motion.span
+              aria-hidden
+              className="wide block text-[13vw] md:text-[8.4vw] xl:text-[8rem]"
+              initial={reduced ? false : { opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease }}
+            >
+              Experience
+            </motion.span>
+            <motion.span
+              aria-hidden
+              className="script -mt-[0.35em] block pl-[30%] text-[18vw] leading-none text-skyd md:text-[9vw] xl:text-[8.6rem]"
+              initial={reduced ? false : { opacity: 0, x: 40, rotate: -6 }}
+              whileInView={{ opacity: 1, x: 0, rotate: -4 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease, delay: 0.2 }}
+            >
+              journey!
+            </motion.span>
+          </h2>
         </div>
 
-        <ol ref={listRef} className="relative md:col-span-7">
-          <span className="pointer-events-none absolute bottom-0 left-[27px] top-0 z-10 w-px bg-line sm:left-[39px] lg:left-[47px]" aria-hidden />
-          <motion.span style={{ scaleY: lineScale }} className="pointer-events-none absolute bottom-0 left-[27px] top-0 z-10 w-[2px] origin-top bg-ink sm:left-[39px] lg:left-[47px]" aria-hidden />
-
-          {experiences.map((x, i) => {
-            const open = active === i;
-            const related = (x.related ?? []).map((s) => projects.find((p) => p.slug === s)).filter(Boolean) as Project[];
-            return (
-              <li key={x.index} className="relative border-b border-ink">
-                <button
-                  type="button"
-                  onClick={() => setActive(open ? -1 : i)}
-                  aria-expanded={open}
-                  aria-controls={`exp-${i}`}
-                  className="group relative flex w-full items-start gap-5 overflow-hidden py-7 pl-5 pr-5 text-left sm:pl-8 sm:pr-8 lg:pl-10 lg:pr-10"
-                >
-                  <span className={`absolute inset-0 bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "-translate-x-full group-hover:translate-x-0"}`} />
-                  <motion.span
-                    aria-hidden
-                    className="relative z-20 mt-2 h-4 w-4 shrink-0 border-2 border-ink"
-                    animate={{ backgroundColor: open ? "#111111" : "#FFFFFF", rotate: open ? 45 : 0 }}
-                    transition={{ duration: 0.4 }}
-                  />
-                  <div className="relative min-w-0 flex-1">
-                    <div className="label flex flex-wrap gap-x-3 gap-y-1">
-                      <span>{x.index}</span>
-                      <span>{x.period}</span>
-                      <span className={`border border-ink px-1.5 ${x.employment === "Full-time" ? "bg-ink text-paper" : "bg-paper"}`}>{x.employment}</span>
-                    </div>
-                    <div className="anton mt-3 text-4xl uppercase md:text-5xl">{x.role}</div>
-                    <div className="mt-1 text-sm font-medium text-ink/70">{x.company}</div>
-                  </div>
-                  <motion.span
-                    animate={{ rotate: open ? 45 : 0 }}
-                    transition={{ duration: 0.4, ease }}
-                    className={`relative mt-1 flex h-10 w-10 shrink-0 items-center justify-center border border-ink ${open ? "bg-ink text-lime" : "bg-paper"}`}
-                  >
-                    <Plus className="h-5 w-5" />
-                  </motion.span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div
-                      id={`exp-${i}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+        <div className="mt-14 grid gap-10 md:grid-cols-12">
+          {/* Counter */}
+          <div className="md:col-span-4">
+            <div className="md:sticky md:top-28">
+              <div className="relative inline-block">
+                <StarBurst className="absolute -left-10 -top-10 h-56 w-56 opacity-90" />
+                <div className="relative h-[0.86em] overflow-hidden text-[38vw] md:text-[13vw] xl:text-[12rem]" aria-hidden>
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={shown}
+                      className="wide block"
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "-100%" }}
                       transition={{ duration: 0.6, ease }}
-                      className="overflow-hidden border-t border-ink"
                     >
-                      <div className="py-8 pl-14 pr-5 sm:pl-[4.5rem] sm:pr-8 lg:pl-20 lg:pr-10">
-                        <p className="max-w-xl text-[15px] leading-relaxed text-ink/80">{x.summary}</p>
-                        <ul className="mt-5 flex flex-wrap gap-2">
-                          {x.scope.map((s, k) => (
-                            <motion.li
-                              key={s}
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ delay: 0.15 + k * 0.04, duration: 0.4 }}
-                              className="label border border-ink px-3 py-2"
-                            >
-                              {s}
-                            </motion.li>
-                          ))}
-                        </ul>
-                        {x.note && <p className="mt-5 max-w-xl border-l-4 border-lime pl-4 text-sm text-ink/65">{x.note}</p>}
+                      {experiences[shown].index}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              </div>
+              <div className="mt-4 text-lg font-semibold">{experiences[shown].company}</div>
+              <div className="text-ink/60">
+                {experiences[shown].employment} · {experiences[shown].period}
+              </div>
+            </div>
+          </div>
 
-                        {related.length > 0 && (
-                          <div className="mt-7">
-                            <div className="eyebrow">Selected work</div>
-                            <div className="mt-3 grid max-w-md grid-cols-2 border border-ink">
-                              {related.map((p, k) => (
-                                <button key={p.slug} type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className={`group text-left ${k ? "border-l border-ink" : ""}`}>
-                                  <div className="relative aspect-[4/3] overflow-hidden">
+          {/* Timeline */}
+          <ol ref={listRef} className="relative space-y-4 md:col-span-8">
+            <span className="pointer-events-none absolute bottom-6 left-[27px] top-6 z-10 w-px bg-ink/15" aria-hidden />
+            <motion.span style={{ scaleY: lineScale }} className="pointer-events-none absolute bottom-6 left-[27px] top-6 z-10 w-[2px] origin-top bg-ink" aria-hidden />
+            {experiences.map((x, i) => {
+              const open = active === i;
+              const related = (x.related ?? []).map((s) => projects.find((p) => p.slug === s)).filter(Boolean) as Project[];
+              return (
+                <li key={x.index} className={`relative overflow-hidden rounded-2xl ring-1 transition-colors duration-500 ${open ? "bg-paper ring-ink" : "bg-paper/60 ring-ink/15 hover:ring-ink/40"}`}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(open ? -1 : i)}
+                    aria-expanded={open}
+                    aria-controls={`exp-${i}`}
+                    className="group relative flex w-full items-start gap-5 py-6 pl-5 pr-5 text-left md:pr-8"
+                  >
+                    <motion.span
+                      aria-hidden
+                      className="relative z-20 mt-2 h-4 w-4 shrink-0 rounded-full border-2 border-ink"
+                      animate={{ backgroundColor: open ? "#D7F55A" : "#FFFFFF", scale: open ? 1.25 : 1 }}
+                      transition={{ duration: 0.4 }}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="label flex flex-wrap items-center gap-x-3 gap-y-1 text-ink/60">
+                        <span>{x.period}</span>
+                        <span className={`rounded-full px-2 py-0.5 ${x.employment === "Full-time" ? "bg-ink text-lime" : "bg-sky text-ink"}`}>{x.employment}</span>
+                      </div>
+                      <div className="mt-2 text-3xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-1 md:text-4xl">{x.role}</div>
+                      <div className="script mt-1 text-2xl text-ink/70">{x.company}</div>
+                    </div>
+                    <motion.span
+                      animate={{ rotate: open ? 45 : 0 }}
+                      transition={{ duration: 0.4, ease }}
+                      className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${open ? "bg-lime ring-1 ring-ink" : "ring-1 ring-ink/30"}`}
+                    >
+                      <Plus className="h-5 w-5" />
+                    </motion.span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        id={`exp-${i}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.6, ease }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-7 pl-14 pr-5 md:pr-8">
+                          <p className="max-w-xl text-[15px] leading-relaxed text-ink/80">{x.summary}</p>
+                          <ul className="mt-5 flex flex-wrap gap-2">
+                            {x.scope.map((s, k) => (
+                              <motion.li
+                                key={s}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.15 + k * 0.04, duration: 0.4 }}
+                                className="rounded-full bg-sky px-3 py-1.5 text-sm"
+                              >
+                                {s}
+                              </motion.li>
+                            ))}
+                          </ul>
+                          {x.note && <p className="mt-5 max-w-xl border-l-4 border-lime pl-4 text-sm text-ink/65">{x.note}</p>}
+                          {related.length > 0 && (
+                            <div className="mt-6 grid max-w-md grid-cols-2 gap-3">
+                              {related.map((p) => (
+                                <button key={p.slug} type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className="group text-left">
+                                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                                     <ProjectArt project={p} className="absolute inset-0" reveal={false} />
                                   </div>
-                                  <div className="anton border-t border-ink px-3 py-2 text-sm uppercase transition-colors group-hover:bg-lime">{p.title}</div>
+                                  <div className="mt-1.5 text-sm font-medium transition-transform group-hover:translate-x-1">{p.title}</div>
                                 </button>
                               ))}
                             </div>
-                          </div>
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-
-      {/* Education · Organisation · Certificates */}
-      <div className="grid border-t border-ink md:grid-cols-12">
-        <div className="md:col-span-5 md:border-r md:border-ink">
-          <div className="pad flex h-10 items-center border-b border-ink">
-            <span className="eyebrow">Education</span>
-          </div>
-          {education.map((e) => (
-            <Reveal key={e.school} className="border-b border-ink pad py-6" y={16}>
-              <div className="label text-mute">{e.period}</div>
-              <div className="anton mt-2 text-2xl uppercase md:text-3xl">{e.school}</div>
-              <div className="mt-1 text-sm text-ink/70">{e.program}</div>
-            </Reveal>
-          ))}
-          <div className="pad flex h-10 items-center border-b border-ink">
-            <span className="eyebrow">Organisation</span>
-          </div>
-          {organisations.map((o, i) => (
-            <Reveal key={o.org} className={`pad py-5 ${i < organisations.length - 1 ? "border-b border-ink" : "border-b border-ink md:border-b-0"}`} y={16}>
-              <div className="anton text-xl uppercase md:text-2xl">{o.role}</div>
-              <div className="mt-1 text-sm text-ink/70">{o.org}</div>
-            </Reveal>
-          ))}
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-        <div className="flex flex-col md:col-span-7">
-          <div className="pad flex h-10 items-center justify-between border-b border-ink">
-            <span className="eyebrow">Certificates</span>
-            <span className="label text-mute">{certificates.count} certificates</span>
-          </div>
-          <Reveal className="group relative flex-1 overflow-hidden bg-[#EDEBE6]" y={24}>
-            <img
-              src={certificates.image}
-              alt="Certificates received by Fabian Ahmad Revindra"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
-            />
+
+        {/* Organisation + certificates */}
+        <div className="mt-20 grid gap-6 md:grid-cols-12">
+          <Reveal className="md:col-span-4">
+            <h3 className="wide text-2xl tracking-[-0.02em]">Organisation</h3>
+            <ul className="mt-5 space-y-3">
+              {organisations.map((o) => (
+                <li key={o.org} className="rounded-2xl bg-sky p-5">
+                  <div className="text-xl font-semibold">{o.role}</div>
+                  <div className="mt-1 text-ink/65">{o.org}</div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal className="relative md:col-span-8" delay={0.1}>
+            <div className="flex items-baseline justify-between">
+              <h3 className="wide text-2xl tracking-[-0.02em]">Certificates</h3>
+              <span className="label text-ink/50">{certificates.count} certificates</span>
+            </div>
+            <Splatter className="-right-10 -top-10 h-56 w-56" seed={41} density={14} />
+            <div className="group relative mt-5 overflow-hidden rounded-2xl bg-[#EDEBE6] ring-1 ring-ink/10">
+              <img
+                src={certificates.image}
+                alt="Certificates received by Fabian Ahmad Revindra"
+                loading="lazy"
+                decoding="async"
+                className="w-full transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
+              />
+            </div>
           </Reveal>
         </div>
       </div>

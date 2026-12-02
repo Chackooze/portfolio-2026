@@ -4,19 +4,16 @@ import { useRef, useState } from "react";
 import { site } from "../data/site";
 import { useClock } from "../lib/hooks";
 import { scrollToId } from "../lib/scroll";
-import { Chain, Sky } from "./Decor";
-import { Button, Marquee, Reveal, SectionHead, SplitLines } from "./ui";
+import { BgWords, Flower, Scribble, Splatter } from "./Decor";
+import { Button, Eyebrow, Marquee, Reveal, ease } from "./ui";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const time = useClock(site.timezone);
-  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const chainY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [120, -120]);
   const nameRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: fp } = useScroll({ target: nameRef, offset: ["start end", "end end"] });
-  const nameY = useTransform(fp, [0, 1], reduced ? ["0%", "0%"] : ["60%", "8%"]);
+  const { scrollYProgress } = useScroll({ target: nameRef, offset: ["start end", "end end"] });
+  const nameY = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["50%", "6%"]);
 
   const copy = async () => {
     try {
@@ -28,62 +25,60 @@ export default function Contact() {
     }
   };
   const subject = encodeURIComponent("Internship / Project Inquiry");
+  const handle = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
   return (
-    <section id="contact">
-      <SectionHead index="05" label="Contact">
-        {site.statusShort}
-      </SectionHead>
+    <section id="contact" className="relative overflow-hidden pt-20 md:pt-28">
+      <BgWords rows={4} />
+      <Splatter className="-right-20 bottom-40 h-[28rem] w-[28rem] md:h-[40rem] md:w-[40rem]" seed={61} density={40} />
 
-      <div ref={ref}>
-        <Sky className="min-h-[70vh] border-b border-ink pad py-16 md:py-24">
-          <div className="absolute -right-16 top-10 w-[70vw] max-w-[760px]">
-            <Chain links={12} rotate={-28} y={chainY} />
-          </div>
-          <div className="relative z-10">
-            <div className="label inline-flex items-center gap-2 border border-ink bg-paper px-3 py-2">
-              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-lime ring-1 ring-ink" />
-              {site.status}
-            </div>
-            <SplitLines
-              as="h2"
-              lines={["Let's create", "something", "meaningful."]}
-              className="anton mt-8 text-[17vw] uppercase md:text-[10vw]"
-            />
-          </div>
-        </Sky>
-      </div>
+      <div className="wrap relative">
+        <Eyebrow index="05">Contact</Eyebrow>
 
-      <div className="grid md:grid-cols-12">
-        <Reveal className="pad py-12 md:col-span-6 md:py-16">
-          <p className="max-w-md text-[15px] leading-relaxed text-ink/80">
-            I&apos;m looking for an <strong className="font-semibold text-ink">internship starting January 2027</strong> with a studio,
-            agency, or in-house creative team — and I&apos;m always open to freelance projects.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            <Button variant="lime" href={`mailto:${site.email}?subject=${subject}`} icon={<ArrowUpRight className="h-4 w-4" />}>
-              Start a project
-            </Button>
-            {site.cvUrl && (
-              <Button variant="light" href={site.cvUrl} download icon={<Download className="h-4 w-4" />}>
-                Download CV
-              </Button>
-            )}
-          </div>
+        <div className="relative mt-8 inline-block">
+          <Scribble className="absolute -left-[6%] -top-[30%] h-[160%] w-[108%]" />
+          <Flower className="absolute -right-[14%] -top-[46%] h-40 w-40 animate-spin-slower md:h-56 md:w-56" />
+          <h2 className="wide relative text-[15vw] md:text-[10vw] xl:text-[9.6rem]" aria-label="Contacts">
+            {"Contacts".split("").map((ch, i) => (
+              <span key={i} className="inline-block overflow-hidden align-bottom" aria-hidden>
+                <motion.span
+                  className={`inline-block ${i === 1 ? "text-lime [-webkit-text-stroke:2px_#111]" : ""}`}
+                  initial={reduced ? false : { y: "110%" }}
+                  whileInView={{ y: "0%" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, ease, delay: i * 0.04 }}
+                >
+                  {ch}
+                </motion.span>
+              </span>
+            ))}
+          </h2>
+        </div>
+
+        <Reveal className="mt-10 max-w-2xl text-2xl leading-snug text-ink/80 md:text-3xl">
+          Have a project or an internship opening?
+          <br />
+          I&apos;d love to talk about the details.
         </Reveal>
 
-        <div className="border-t border-ink md:col-span-6 md:border-l md:border-t-0">
-          <div className="flex items-center justify-between gap-3 border-b border-ink pad py-6">
-            <div className="min-w-0">
-              <div className="eyebrow">Email</div>
-              <a href={`mailto:${site.email}`} className="anton mt-1 block truncate text-2xl uppercase hover:underline md:text-4xl">
-                {site.email}
-              </a>
-            </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <span className="label inline-flex items-center gap-2 rounded-full border border-ink px-3 py-1.5">
+            <span className="h-2 w-2 animate-pulse-dot rounded-full bg-lime ring-1 ring-ink" />
+            {site.status}
+          </span>
+        </div>
+
+        {/* Rows */}
+        <ul className="mt-14 max-w-4xl">
+          <li className="grid grid-cols-[110px_1fr_auto] items-center gap-4 border-b border-ink py-6 md:grid-cols-[220px_1fr_auto]">
+            <span className="text-lg uppercase tracking-wide text-ink/70 md:text-2xl">Email</span>
+            <a href={`mailto:${site.email}`} className="truncate text-xl font-semibold tracking-tight hover:underline md:text-4xl">
+              {site.email}
+            </a>
             <button
               type="button"
               onClick={copy}
-              className="flex h-12 w-12 shrink-0 items-center justify-center border border-ink transition-colors hover:bg-lime"
+              className="flex h-11 w-11 items-center justify-center rounded-full ring-1 ring-ink transition-colors hover:bg-lime"
               aria-label="Copy email address"
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -91,53 +86,62 @@ export default function Contact() {
             <span role="status" className="sr-only">
               {copied ? "Email copied" : ""}
             </span>
-          </div>
-          <ul className="grid grid-cols-2">
-            {site.socials.map((s, i) => (
-              <li key={s.label} className={`-mb-px border-b border-ink ${i % 2 ? "border-l" : ""} ${i === site.socials.length - 1 && i % 2 === 0 ? "col-span-2" : ""}`}>
-                <a href={s.href} target="_blank" rel="noreferrer" className="group relative flex items-center justify-between overflow-hidden pad py-5">
-                  <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
-                  <span className="anton relative text-xl uppercase transition-transform duration-500 group-hover:translate-x-1 md:text-2xl">{s.label}</span>
-                  <ArrowUpRight className="relative h-5 w-5 transition-transform duration-500 group-hover:rotate-45" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          </li>
+          {site.socials.map((s) => (
+            <li key={s.label} className="border-b border-ink">
+              <a href={s.href} target="_blank" rel="noreferrer" className="group grid grid-cols-[110px_1fr_auto] items-center gap-4 py-6 md:grid-cols-[220px_1fr_auto]">
+                <span className="text-lg uppercase tracking-wide text-ink/70 md:text-2xl">{s.label}</span>
+                <span className="truncate text-xl font-semibold tracking-tight underline decoration-1 underline-offset-[6px] transition-transform duration-500 group-hover:translate-x-2 group-hover:decoration-lime group-hover:decoration-4 md:text-4xl">
+                  {handle(s.href)}
+                </span>
+                <ArrowUpRight className="h-6 w-6 transition-transform duration-500 group-hover:rotate-45" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button variant="dark" href={`mailto:${site.email}?subject=${subject}`} icon={<ArrowUpRight className="h-4 w-4" />}>
+            Start a project
+          </Button>
+          {site.cvUrl && (
+            <Button variant="light" href={site.cvUrl} download icon={<Download className="h-4 w-4" />}>
+              Download CV
+            </Button>
+          )}
         </div>
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-ink">
-        <div className="strip h-auto py-3">
+      <footer className="relative mt-24 md:mt-32">
+        <div className="-rotate-1 bg-lime py-3">
           <Marquee
             items={["Multidisciplinary designer", "Open for internship — Jan 2027", `Portfolio ${site.year}`]}
             speed={30}
-            separator="·"
-            className="anton text-xl uppercase md:text-3xl"
+            separator="✦"
+            className="wide text-xl tracking-[-0.02em] md:text-3xl"
           />
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4">
-          {[
-            `© ${site.year} ${site.fullName}`,
-            site.title,
-            `${site.location} · ${time} WIB`,
-          ].map((t, i) => (
-            <div key={t} className={`label flex h-11 items-center border-b border-ink pad ${i % 2 ? "border-l" : ""} ${i === 2 ? "md:border-l" : ""}`}>
-              {t}
-            </div>
-          ))}
-          <button type="button" onClick={() => scrollToId("top")} className="group label flex h-11 items-center justify-between border-b border-l border-ink bg-ink pad text-paper hover:bg-lime hover:text-ink">
-            Back to top
-            <ArrowUp className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-1" />
-          </button>
-        </div>
-        <Sky className="select-none">
-          <div ref={nameRef} className="relative overflow-hidden pt-10" aria-hidden>
-            <motion.div style={{ y: nameY }} className="anton text-center text-[25vw] uppercase leading-[0.8]">
+        <div className="bg-ink text-paper">
+          <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6">
+            <span className="label">
+              © {site.year} {site.fullName}
+            </span>
+            <span className="label text-paper/60">
+              {site.location} · {time} WIB
+            </span>
+            <button type="button" onClick={() => scrollToId("top")} className="group label flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-ink">
+              Back to top
+              <ArrowUp className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-1" />
+            </button>
+          </div>
+          <div ref={nameRef} className="select-none overflow-hidden" aria-hidden>
+            <motion.div style={{ y: nameY }} className="wide whitespace-nowrap text-center text-[12.6vw] text-paper">
               {site.name}
+              <span className="text-lime">.</span>
             </motion.div>
           </div>
-        </Sky>
+        </div>
       </footer>
     </section>
   );

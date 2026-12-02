@@ -64,7 +64,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
             aria-modal="true"
             aria-labelledby="project-title"
             data-lenis-prevent
-            className="absolute inset-0 overflow-y-auto overscroll-contain bg-sky md:inset-x-4 md:top-4"
+            className="absolute inset-0 overflow-y-auto overscroll-contain bg-bone md:inset-x-4 md:top-4 md:rounded-t-[2rem]"
             initial={{ y: "6%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "4%", opacity: 0 }}
@@ -79,8 +79,8 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 transition={{ duration: 0.45, ease }}
               >
                 {/* Top bar */}
-                <div className="frame">
-                <div className="sticky top-0 z-10 border-b border-ink bg-paper">
+                <div className="mx-auto max-w-[1600px] bg-bone">
+                <div className="sticky top-0 z-10 border-b border-ink/15 bg-bone/90 backdrop-blur-md">
                   <div className="flex h-14 items-center justify-between pl-5 sm:pl-8 lg:pl-10">
                     <span className="label flex items-center gap-3">
                       <span className="h-2 w-2 bg-lime ring-1 ring-ink" />
@@ -90,7 +90,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                       ref={closeRef}
                       type="button"
                       onClick={onClose}
-                      className="group flex h-14 items-center gap-3 border-l border-ink bg-ink px-6 font-display text-sm uppercase tracking-[0.08em] text-paper transition-colors hover:bg-lime hover:text-ink"
+                      className="group mr-3 flex items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-lime hover:text-ink"
                     >
                       <span className="hidden sm:inline">Close</span>
                       <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" />
@@ -103,7 +103,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <div className="eyebrow">
                     {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}{project.year ? ` — ${project.year}` : ""}{project.client ? ` — ${project.client}` : ""}
                   </div>
-                  <h2 id="project-title" className="anton mt-4 text-[16vw] uppercase md:text-[9vw]">
+                  <h2 id="project-title" className="wide mt-4 text-[12vw] md:text-[6vw]">
                     {project.title}
                   </h2>
                   <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75 md:text-xl">{project.description}</p>
@@ -117,7 +117,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
 
                 {/* Hero visual */}
                 {project.cover ? (
-                  <div className="border-b border-ink bg-paper">
+                  <div className="border-b border-ink/15 bg-paper">
                     <img src={project.cover} alt={`${project.title} — ${project.type}`} className="mx-auto block w-full" decoding="async" />
                   </div>
                 ) : (
@@ -187,7 +187,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                       </>
                     )}
                     {project.link && (
-                      <a href={project.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 border border-ink bg-lime px-5 py-3 font-display uppercase tracking-[0.06em]">
+                      <a href={project.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink bg-lime px-6 py-3 font-semibold">
                         View full project <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
@@ -206,7 +206,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     <div className="relative flex items-end justify-between gap-6 pad group-hover:text-ink">
                       <div>
                         <div className="label opacity-60">Next project</div>
-                        <div className="anton mt-3 text-[14vw] uppercase transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-4 md:text-[7vw]">
+                        <div className="wide mt-3 text-[11vw] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-4 md:text-[7vw]">
                           {next.title}
                         </div>
                       </div>
