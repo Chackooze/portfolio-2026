@@ -300,20 +300,21 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
   };
 
   return (
-    <div id="archive" className="relative bg-ink pb-12 pt-16 text-paper">
+    <div id="archive" className="relative overflow-hidden bg-bone pb-16 pt-20 text-ink">
+      <BgWords rows={2} />
       <Splatter className="-right-20 -top-20 h-80 w-80 opacity-60" seed={31} />
       <div className="wrap relative flex items-end justify-between gap-6">
         <div>
-          <div className="label text-paper/50">Archive · {projects.length} projects</div>
+          <div className="label text-ink/50">Archive · {projects.length} projects</div>
           <h3 className="wide mt-3 text-4xl md:text-6xl">
-            All <span className="script normal-case text-lime">projects</span>
+            All <span className="script normal-case text-skyd">projects</span>
           </h3>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => by(-1)} aria-label="Previous projects" className="flex h-12 w-12 items-center justify-center rounded-full border border-paper/40 transition-colors hover:bg-lime hover:text-ink">
+          <button type="button" onClick={() => by(-1)} aria-label="Previous projects" className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/40 transition-colors hover:bg-lime">
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <button type="button" onClick={() => by(1)} aria-label="Next projects" className="flex h-12 w-12 items-center justify-center rounded-full bg-lime text-ink transition-colors hover:bg-paper">
+          <button type="button" onClick={() => by(1)} aria-label="Next projects" className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-paper transition-colors hover:bg-lime hover:text-ink">
             <ArrowRight className="h-5 w-5" />
           </button>
         </div>
@@ -345,24 +346,24 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
             }}
             className="group w-[78vw] shrink-0 snap-start text-left sm:w-[44vw] lg:w-[26vw]"
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10">
               <ProjectArt project={p} className="pointer-events-none absolute inset-0" reveal={false} />
               <span className="label absolute left-3 top-3 rounded-full bg-paper px-2.5 py-1 text-ink">{shortOf(p.category)}</span>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-3">
-              <h4 className="truncate text-xl font-medium transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-lime">{p.title}</h4>
-              <span className="label shrink-0 text-paper/50">{String(i + 1).padStart(2, "0")}</span>
+              <h4 className="truncate text-xl font-medium transition-transform duration-500 group-hover:translate-x-1.5">{p.title}</h4>
+              <span className="label shrink-0 text-ink/50">{String(i + 1).padStart(2, "0")}</span>
             </div>
-            <p className="mt-0.5 text-sm text-paper/55">{p.tools.join(" · ")}</p>
+            <p className="mt-0.5 text-sm text-ink/55">{p.tools.join(" · ")}</p>
           </button>
         ))}
       </div>
 
       <div className="wrap mt-8 flex items-center gap-4">
-        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-paper/15">
-          <motion.div className="absolute inset-0 origin-left bg-lime" style={{ scaleX }} />
+        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10">
+          <motion.div className="absolute inset-0 origin-left bg-ink" style={{ scaleX }} />
         </div>
-        <span className="label hidden text-paper/50 sm:inline">Drag · Swipe · Scroll</span>
+        <span className="label hidden text-ink/50 sm:inline">Drag · Swipe · Scroll</span>
       </div>
     </div>
   );
