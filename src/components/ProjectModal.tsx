@@ -52,7 +52,8 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
       {project && (
         <motion.div
           key="overlay"
-          className="fixed inset-0 z-[70] bg-ink/40"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/45 p-3 backdrop-blur-sm sm:p-6"
+          onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -64,10 +65,11 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
             aria-modal="true"
             aria-labelledby="project-title"
             data-lenis-prevent
-            className="absolute inset-0 overflow-y-auto overscroll-contain bg-bone md:inset-x-4 md:top-4 md:rounded-t-[2rem]"
-            initial={{ y: "6%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "4%", opacity: 0 }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[86vh] w-full max-w-[880px] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.55)]"
+            initial={{ y: 40, scale: 0.94, opacity: 0 }}
+            animate={{ y: 0, scale: 1, opacity: 1 }}
+            exit={{ y: 24, scale: 0.96, opacity: 0 }}
             transition={{ duration: 0.55, ease }}
           >
             <AnimatePresence mode="wait">
@@ -79,7 +81,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 transition={{ duration: 0.45, ease }}
               >
                 {/* Top bar */}
-                <div className="mx-auto max-w-[1600px] bg-bone">
+                <div className="bg-bone">
                 <div className="sticky top-0 z-10 border-b border-ink/15 bg-bone/90 backdrop-blur-md">
                   <div className="flex h-14 items-center justify-between pl-5 sm:pl-8 lg:pl-10">
                     <span className="label flex items-center gap-3">
@@ -103,7 +105,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <div className="eyebrow">
                     {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}{project.year ? ` — ${project.year}` : ""}{project.client ? ` — ${project.client}` : ""}
                   </div>
-                  <h2 id="project-title" className="wide mt-3 text-3xl md:text-5xl">
+                  <h2 id="project-title" className="wide mt-3 text-2xl md:text-4xl">
                     {project.title}
                   </h2>
                   <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75 md:text-lg">{project.description}</p>
@@ -206,7 +208,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     <div className="relative flex items-center justify-between gap-6 pad group-hover:text-ink">
                       <div>
                         <div className="label opacity-60">Next project</div>
-                        <div className="wide mt-2 text-2xl transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-3 md:text-4xl">
+                        <div className="wide mt-2 text-xl transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-3 md:text-2xl">
                           {next.title}
                         </div>
                       </div>

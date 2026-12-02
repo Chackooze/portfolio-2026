@@ -89,7 +89,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         </div>
 
         {/* 3-up showcase — middle column raised, like the reference */}
-        <motion.div layout className="mx-auto mt-16 grid max-w-[1040px] gap-x-10 gap-y-16 md:mt-24 md:grid-cols-3 lg:gap-x-14">
+        <motion.div layout className="mx-auto mt-16 grid max-w-[1280px] gap-x-8 gap-y-16 md:mt-24 md:grid-cols-3 lg:gap-x-14">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
               <motion.div
@@ -131,7 +131,7 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
         </span>
       </div>
       <div className="mt-4 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-1.5">
-        <div className="text-lg font-medium tracking-tight md:text-xl">
+        <div className="text-xl font-medium tracking-tight md:text-2xl">
           {String(index + 1).padStart(2, "0")} / {p.title}
         </div>
         <div className="mt-1 text-sm text-ink/55 md:text-base">
