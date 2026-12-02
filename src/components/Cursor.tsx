@@ -7,7 +7,7 @@ type Mode = "default" | "link" | "label";
 /**
  * Custom cursor · a small dot that follows the mouse with a spring.
  * Elements with data-cursor="VIEW" (or any label) turn it into a
- * labelled lime circle. Disabled on touch screens.
+ * semi-transparent lime circle (no text). Disabled on touch screens.
  */
 export default function Cursor() {
   const fine = useFinePointer();
@@ -17,7 +17,6 @@ export default function Cursor() {
   const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
   const [mode, setMode] = useState<Mode>("default");
-  const [label, setLabel] = useState("");
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
@@ -33,7 +32,6 @@ export default function Cursor() {
       const labelled = t.closest<HTMLElement>("[data-cursor]");
       if (labelled) {
         setMode("label");
-        setLabel(labelled.dataset.cursor || "VIEW");
         return;
       }
       if (t.closest("a,button,[role=button],input,textarea,label")) setMode("link");
@@ -53,7 +51,7 @@ export default function Cursor() {
 
   if (!fine) return null;
 
-  const size = mode === "label" ? 92 : mode === "link" ? 44 : 12;
+  const size = mode === "label" ? 48 : mode === "link" ? 36 : 12;
 
   return (
     <motion.div
@@ -63,20 +61,11 @@ export default function Cursor() {
     >
       <motion.div
         className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ${
-          mode === "label" ? "border border-ink bg-lime" : mode === "link" ? "border-2 border-ink bg-lime/30" : "bg-ink"
+          mode === "default" ? "bg-ink" : "bg-lime ring-1 ring-ink/40"
         }`}
-        animate={{ width: size, height: size, opacity: hidden ? 0 : 1 }}
+        animate={{ width: size, height: size, opacity: hidden ? 0 : mode === "default" ? 1 : 0.5 }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
       >
-        {mode === "label" && (
-          <motion.span
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="font-wide text-[11px] font-extrabold tracking-[0.04em] text-ink"
-          >
-            {label}
-          </motion.span>
-        )}
       </motion.div>
     </motion.div>
   );
