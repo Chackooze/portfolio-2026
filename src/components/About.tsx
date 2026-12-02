@@ -94,19 +94,31 @@ export default function About() {
             </Reveal>
           </div>
 
-          <div ref={imgRef} className="relative aspect-[4/5] overflow-hidden border-t border-ink bg-ink md:aspect-[5/4]">
-            {site.photo ? (
-              <motion.img style={{ y }} src={site.photo} alt={`Portrait of ${site.fullName}`} loading="lazy" className="absolute inset-x-0 top-[-6%] h-[112%] w-full object-cover object-top" />
-            ) : (
-              <Sky className="absolute inset-0">
+          <div ref={imgRef} className="relative aspect-[4/5] overflow-hidden border-t border-ink md:aspect-[5/4]">
+            <Sky className="absolute inset-0">
+              {/* giant initial + chain sit behind the cut-out portrait */}
+              <span aria-hidden className="anton absolute -left-4 top-2 select-none text-[48vw] leading-none text-paper/70 md:text-[20vw]">
+                {site.name[0]}
+              </span>
+              <div className="absolute -right-10 top-[18%] w-[85%]">
+                <Chain links={8} rotate={-20} />
+              </div>
+              {site.photo ? (
+                <motion.div style={{ y }} className="absolute inset-x-0 bottom-[-4%] top-[4%] flex justify-center">
+                  <img
+                    src={site.photo}
+                    alt={`Portrait of ${site.fullName}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-auto max-w-none object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]"
+                  />
+                </motion.div>
+              ) : (
                 <motion.div style={{ y }} className="absolute inset-0 flex items-center justify-center">
                   <span className="anton text-[42vw] leading-none md:text-[18vw]">{site.name[0]}</span>
                 </motion.div>
-                <div className="absolute -right-10 top-6 w-[80%]">
-                  <Chain links={8} rotate={-24} />
-                </div>
-              </Sky>
-            )}
+              )}
+            </Sky>
             <span className="label absolute bottom-0 left-0 border-r border-t border-ink bg-lime px-3 py-2">
               {site.fullName} · {site.title}
             </span>
