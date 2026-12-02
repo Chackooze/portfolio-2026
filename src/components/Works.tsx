@@ -108,7 +108,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         </motion.div>
       </div>
 
-      <Spotlight />
+      <Spotlight onOpen={onOpen} />
       <Archive onOpen={onOpen} />
     </section>
   );
@@ -144,7 +144,8 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
 }
 
 /* ─── "Full archive" spotlight: covers sticking out of a striped folder ─── */
-function Spotlight() {
+function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
+  const [hot, setHot] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
@@ -168,28 +169,71 @@ function Spotlight() {
             <div className="mt-1 text-right text-xl text-ink/70 md:pr-[12%] md:text-2xl">Every format, one folder</div>
           </Reveal>
 
-          {/* Folder */}
-          <div className="relative mt-10 h-[340px] sm:h-[420px] md:h-[460px]">
-            <div className="absolute inset-x-[6%] bottom-[18%] top-0 flex items-end justify-center">
-              {picks.map((p, i) => (
-                <motion.div
-                  key={p.slug}
-                  style={{ y: ys[i], rotate: rots[i] }}
-                  className="relative -mx-3 w-[27%] shrink-0 overflow-hidden rounded-lg shadow-[0_20px_40px_-15px_rgba(17,17,17,0.5)] ring-1 ring-ink/10 sm:-mx-4"
-                >
-                  <div className="aspect-[3/4]">
-                    <ProjectArt project={p} className="absolute inset-0" reveal={false} hoverZoom={false} />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-            {/* folder front */}
-            <div className="absolute inset-x-0 bottom-0 h-[44%]">
-              <div className="absolute -top-6 left-[4%] h-8 w-[22%] rounded-t-xl bg-skyd" />
-              <div
-                className="absolute inset-0 overflow-hidden rounded-xl rounded-tl-none ring-1 ring-ink/20"
-                style={{ background: "repeating-linear-gradient(90deg,#D7F55A 0 44px,#7CC3EE 44px 88px)" }}
+          {/* Folder (flat blue file-folder icon) */}
+          <div className="relative mt-10 h-[360px] sm:h-[440px] md:h-[480px]" onPointerLeave={() => setHot(null)}>
+            {/* back panel with tab */}
+            <svg aria-hidden viewBox="0 0 1000 560" preserveAspectRatio="none" className="absolute inset-x-[3%] bottom-0 top-[8%] h-[92%] w-[94%]">
+              <path
+                d="M0 70 Q0 20 50 20 H250 Q275 20 295 34 L330 58 Q345 68 365 68 H950 Q1000 68 1000 118 V510 Q1000 560 950 560 H50 Q0 560 0 510 Z"
+                fill="#12AACD"
               />
+            </svg>
+            {/* white sheet */}
+            <div aria-hidden className="absolute inset-x-[8%] top-[24%] h-[16%] rounded-2xl bg-paper shadow-[0_2px_0_rgba(0,0,0,0.04)]" />
+
+            {/* items */}
+            <div className="absolute inset-x-[7%] bottom-[16%] top-0 flex items-end justify-center">
+              {picks.map((p, i) => {
+                const active = hot === i;
+                const dim = hot !== null && !active;
+                return (
+                  <motion.div key={p.slug} style={{ y: ys[i], zIndex: active ? 5 : 1 }} className="relative -mx-3 w-[27%] shrink-0 sm:-mx-4">
+                    <motion.button
+                      type="button"
+                      data-cursor="VIEW"
+                      aria-label={`View project details: ${p.title}`}
+                      onPointerEnter={() => setHot(i)}
+                      onFocus={() => setHot(i)}
+                      onBlur={() => setHot(null)}
+                      onClick={() => onOpen(p)}
+                      animate={{
+                        y: active ? -90 : 0,
+                        rotate: active ? 0 : rots[i],
+                        scale: active ? 1.08 : 1,
+                        filter: dim ? "brightness(0.8) saturate(0.6)" : "brightness(1) saturate(1)",
+                      }}
+                      transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                      className={`relative block w-full overflow-hidden rounded-xl bg-paper text-left shadow-[0_20px_40px_-15px_rgba(17,17,17,0.5)] transition-shadow ${
+                        active ? "ring-4 ring-lime shadow-[0_30px_60px_-15px_rgba(17,17,17,0.6)]" : "ring-1 ring-ink/10"
+                      }`}
+                    >
+                      <div className="relative aspect-[3/4]">
+                        <ProjectArt project={p} className="absolute inset-0" reveal={false} hoverZoom={false} />
+                      </div>
+                      <AnimatePresence>
+                        {active && (
+                          <motion.span
+                            className="absolute inset-x-2 top-2 rounded-lg bg-ink/90 px-2.5 py-1.5 text-xs font-semibold text-paper backdrop-blur"
+                            initial={{ opacity: 0, y: -8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                          >
+                            {p.title}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </motion.button>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* front panel */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-[3%] bottom-0 z-10 h-[46%] overflow-hidden rounded-[28px] bg-[#29BFE3] shadow-[0_-6px_20px_-10px_rgba(17,17,17,0.25)]">
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-white/40" />
+              <div className="absolute bottom-6 left-8 font-wide text-sm font-extrabold uppercase tracking-[-0.01em] text-white/85 md:text-base">
+                Archive / {projects.length} files
+              </div>
             </div>
           </div>
         </div>
