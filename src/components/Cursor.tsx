@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useFinePointer } from "../lib/hooks";
 
@@ -11,7 +11,6 @@ type Mode = "default" | "link" | "label";
  */
 export default function Cursor() {
   const fine = useFinePointer();
-  const reduced = useReducedMotion();
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const [mode, setMode] = useState<Mode>("default");
