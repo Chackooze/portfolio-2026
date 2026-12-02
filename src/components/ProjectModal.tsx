@@ -99,14 +99,14 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 </div>
 
                 {/* Title */}
-                <header className="pad pb-10 pt-12 md:pb-14 md:pt-16">
+                <header className="pad pb-8 pt-8 md:pb-10 md:pt-12">
                   <div className="eyebrow">
                     {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}{project.year ? ` — ${project.year}` : ""}{project.client ? ` — ${project.client}` : ""}
                   </div>
-                  <h2 id="project-title" className="wide mt-4 text-[12vw] md:text-[6vw]">
+                  <h2 id="project-title" className="wide mt-3 text-3xl md:text-5xl">
                     {project.title}
                   </h2>
-                  <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75 md:text-xl">{project.description}</p>
+                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75 md:text-lg">{project.description}</p>
 
                   </header>
                 <dl className="grid grid-cols-2 border-y border-ink md:grid-cols-3">
