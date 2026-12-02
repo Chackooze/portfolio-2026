@@ -19,7 +19,7 @@ export default function Skills() {
         </p>
       </div>
 
-      <ul className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-5">
         {toolGroups.map((g, i) => (
           <motion.li
             key={g.group}

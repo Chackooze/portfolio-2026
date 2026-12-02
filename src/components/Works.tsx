@@ -16,6 +16,14 @@ const pattern = [
   "md:col-span-1 md:row-span-1",
 ];
 
+// Few items (filtered view): use simpler spans so the grid has no holes
+function spanFor(i: number, n: number) {
+  if (n === 1) return "md:col-span-4 md:row-span-2";
+  if (n === 2) return "md:col-span-2 md:row-span-2";
+  if (n === 3) return i === 0 ? "md:col-span-2 md:row-span-2" : "md:col-span-2 md:row-span-1";
+  return pattern[i % pattern.length];
+}
+
 export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
   const [filter, setFilter] = useState<Category | "All">("All");
   const list = useMemo(
@@ -65,7 +73,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
       {/* Product-grid style project wall */}
       <motion.div
         layout
-        className="grid auto-rows-[400px] grid-cols-1 sm:grid-cols-2 sm:auto-rows-[360px] md:grid-flow-row-dense md:grid-cols-4 md:auto-rows-[300px] xl:auto-rows-[340px]"
+        className="grid auto-rows-[320px] grid-cols-1 sm:grid-cols-2 sm:auto-rows-[360px] md:grid-flow-row-dense md:grid-cols-4 md:auto-rows-[300px] xl:auto-rows-[340px]"
       >
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
@@ -76,9 +84,9 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, ease }}
-              className={`-mb-px -mr-px border-b border-r border-ink ${pattern[i % pattern.length]}`}
+              className={`-mb-px -mr-px border-b border-r border-ink ${spanFor(i, list.length)}`}
             >
-              <WorkCell project={p} index={i} big={i % pattern.length === 0} onOpen={onOpen} />
+              <WorkCell project={p} index={i} big={i % pattern.length === 0 || list.length <= 2} onOpen={onOpen} />
             </motion.div>
           ))}
         </AnimatePresence>
@@ -122,7 +130,8 @@ function WorkCell({ project: p, index, big, onOpen }: { project: Project; index:
               {p.title}
             </h3>
             <div className="mt-1.5 text-[13px] text-ink/60">
-              {p.type} · {p.year}
+              {p.type}
+              {p.year ? ` · ${p.year}` : ""}
             </div>
           </div>
           <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
@@ -233,7 +242,8 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
               <div className="relative flex items-baseline justify-between gap-3">
                 <h4 className="anton truncate text-xl uppercase">{p.title}</h4>
                 <span className="label shrink-0 text-mute">
-                  {String(i + 1).padStart(2, "0")}/{p.year}
+                  {String(i + 1).padStart(2, "0")}
+                  {p.year ? `/${p.year}` : ""}
                 </span>
               </div>
               <p className="relative mt-1 text-[13px] text-ink/60">{p.tools.join(" · ")}</p>

@@ -1,11 +1,11 @@
 import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useRef, useState } from "react";
-import { experiences } from "../data/experience";
-import { projects, type Project } from "../data/projects";
+import { education, experiences, organisations } from "../data/experience";
+import { certificates, projects, type Project } from "../data/projects";
 import { Chain, Sky } from "./Decor";
 import ProjectArt from "./ProjectArt";
-import { SectionHead, SplitLines, ease } from "./ui";
+import { Reveal, SectionHead, SplitLines, ease } from "./ui";
 
 export default function Experience({ onOpen }: { onOpen: (p: Project) => void }) {
   const [active, setActive] = useState(0);
@@ -143,6 +143,46 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
             );
           })}
         </ol>
+      </div>
+
+      {/* Education · Organisation · Certificates */}
+      <div className="grid border-t border-ink md:grid-cols-12">
+        <div className="md:col-span-5 md:border-r md:border-ink">
+          <div className="pad flex h-10 items-center border-b border-ink">
+            <span className="eyebrow">Education</span>
+          </div>
+          {education.map((e) => (
+            <Reveal key={e.school} className="border-b border-ink pad py-6" y={16}>
+              <div className="label text-mute">{e.period}</div>
+              <div className="anton mt-2 text-2xl uppercase md:text-3xl">{e.school}</div>
+              <div className="mt-1 text-sm text-ink/70">{e.program}</div>
+            </Reveal>
+          ))}
+          <div className="pad flex h-10 items-center border-b border-ink">
+            <span className="eyebrow">Organisation</span>
+          </div>
+          {organisations.map((o, i) => (
+            <Reveal key={o.org} className={`pad py-5 ${i < organisations.length - 1 ? "border-b border-ink" : "border-b border-ink md:border-b-0"}`} y={16}>
+              <div className="anton text-xl uppercase md:text-2xl">{o.role}</div>
+              <div className="mt-1 text-sm text-ink/70">{o.org}</div>
+            </Reveal>
+          ))}
+        </div>
+        <div className="flex flex-col md:col-span-7">
+          <div className="pad flex h-10 items-center justify-between border-b border-ink">
+            <span className="eyebrow">Certificates</span>
+            <span className="label text-mute">{certificates.count} certificates</span>
+          </div>
+          <Reveal className="group relative flex-1 overflow-hidden bg-[#EDEBE6]" y={24}>
+            <img
+              src={certificates.image}
+              alt="Certificates received by Fabian Ahmad Revindra"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
+            />
+          </Reveal>
+        </div>
       </div>
     </section>
   );

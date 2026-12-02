@@ -8,10 +8,10 @@ import { Badge, Chain, Sky } from "./Decor";
 import { Button, SplitLines, Strip, ease } from "./ui";
 
 const stickers = [
-  { t: "Branding", s: "Identity · Logo", x: "8%", y: "16%", r: -8, depth: 1.2, bg: "bg-paper" },
-  { t: "Motion", s: "Video · Animation", x: "70%", y: "10%", r: 6, depth: 0.8, bg: "bg-lime" },
-  { t: "Game & 3D", s: "Unity · Blender", x: "76%", y: "52%", r: -4, depth: 1.5, bg: "bg-paper" },
-  { t: "UI/UX", s: "Web · App", x: "14%", y: "56%", r: 5, depth: 1, bg: "bg-ink text-paper" },
+  { t: "Graphic Design", s: "Poster · Brand", x: "8%", y: "16%", r: -8, depth: 1.2, bg: "bg-paper" },
+  { t: "Videography", s: "Film · Edit", x: "68%", y: "10%", r: 6, depth: 0.8, bg: "bg-lime" },
+  { t: "3D", s: "Blender · Render", x: "76%", y: "52%", r: -4, depth: 1.5, bg: "bg-paper" },
+  { t: "UI/UX", s: "App · AR · Web", x: "14%", y: "56%", r: 5, depth: 1, bg: "bg-ink text-paper" },
 ];
 
 export default function Hero({ ready }: { ready: boolean }) {

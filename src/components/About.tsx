@@ -67,6 +67,14 @@ export default function About() {
               </div>
             ))}
           </Reveal>
+
+          <Reveal className="mt-8 flex flex-wrap gap-2" delay={0.15}>
+            {["Graphic Designer", "Illustrator", "3D", "UI/UX", "Videography"].map((t) => (
+              <span key={t} className="label border border-ink px-3 py-2 transition-colors hover:bg-lime">
+                {t}
+              </span>
+            ))}
+          </Reveal>
         </div>
 
         {/* Right: story */}
@@ -75,20 +83,20 @@ export default function About() {
             <h3 className="anton text-2xl uppercase tracking-[0.04em]">The story since {site.since}</h3>
             <Reveal className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/80">
               <p>
-                I&apos;m {site.fullName}, a multidisciplinary designer who loves developing ideas into visual identities, digital
-                design, motion, and interactive experiences.
+                I&apos;m {site.fullName} — a creative graphic designer with more than five years of experience developing visual
+                design concepts, audio, video, and digital media.
               </p>
               <p>
-                Since starting as a freelancer in 2020, I&apos;ve moved comfortably between mediums — from small-business logos to
-                national campaigns, from posters to games. The common thread is always the same:{" "}
-                <span className="serif-i text-lg text-ink">clear stories, told visually.</span>
+                I studied Multimedia at State Vocational High School 50 Jakarta and now study Multimedia Engineering Technology at
+                Politeknik Negeri Media Kreatif. Along the way I&apos;ve moved between posters, characters, apps, 3D, and film — the
+                common thread is always the same: <span className="serif-i text-lg text-ink">clear stories, told visually.</span>
               </p>
             </Reveal>
           </div>
 
-          <div ref={imgRef} className="relative aspect-[4/3] overflow-hidden border-t border-ink">
+          <div ref={imgRef} className="relative aspect-[4/5] overflow-hidden border-t border-ink bg-ink md:aspect-[5/4]">
             {site.photo ? (
-              <motion.img style={{ y }} src={site.photo} alt={`Portrait of ${site.fullName}`} loading="lazy" className="absolute inset-[-12%] h-[124%] w-[124%] object-cover" />
+              <motion.img style={{ y }} src={site.photo} alt={`Portrait of ${site.fullName}`} loading="lazy" className="absolute inset-x-0 top-[-6%] h-[112%] w-full object-cover object-top" />
             ) : (
               <Sky className="absolute inset-0">
                 <motion.div style={{ y }} className="absolute inset-0 flex items-center justify-center">

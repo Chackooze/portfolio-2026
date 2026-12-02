@@ -94,7 +94,7 @@ export default function Contact() {
           </div>
           <ul className="grid grid-cols-2">
             {site.socials.map((s, i) => (
-              <li key={s.label} className={`-mb-px border-b border-ink ${i % 2 ? "border-l" : ""}`}>
+              <li key={s.label} className={`-mb-px border-b border-ink ${i % 2 ? "border-l" : ""} ${i === site.socials.length - 1 && i % 2 === 0 ? "col-span-2" : ""}`}>
                 <a href={s.href} target="_blank" rel="noreferrer" className="group relative flex items-center justify-between overflow-hidden pad py-5">
                   <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
                   <span className="anton relative text-xl uppercase transition-transform duration-500 group-hover:translate-x-1 md:text-2xl">{s.label}</span>

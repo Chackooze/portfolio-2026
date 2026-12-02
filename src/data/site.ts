@@ -8,7 +8,7 @@
 export const site = {
   name: "Revindra",
   // Full name (optional) — shown in About & footer
-  fullName: "Revindra",
+  fullName: "Fabian Ahmad Revindra",
   title: "Multidisciplinary Designer",
   location: "Jakarta, Indonesia",
   timezone: "Asia/Jakarta",
@@ -22,23 +22,22 @@ export const site = {
   headline: ["I turn ideas", "into visual", "experiences."],
 
   intro:
-    "Since 2020 I've worked on creative projects across mediums — from logos and brand identities for small businesses to national campaign content, games, motion, and 3D. I love turning unformed ideas into visuals that are clear, felt, and that work.",
+    "A creative graphic designer with more than 5 years of experience developing visual design concepts, audio, video, and digital media — from posters and brand identities to UI/UX, 3D, and film.",
 
-  // REPLACE with your real contact details
-  email: "hello@revindra.design",
+  // REPLACE the social links below with your real profiles
+  email: "ahmadrevindra@gmail.com",
   socials: [
     { label: "Instagram", href: "https://instagram.com/username" },
     { label: "LinkedIn", href: "https://linkedin.com/in/username" },
-    { label: "Behance", href: "https://behance.net/username" },
-    // Remove the line below if you don't have Dribbble
-    { label: "Dribbble", href: "https://dribbble.com/username" },
+    { label: "Behance", href: "https://www.behance.net/gallery/241622353/Portfolio" },
+    // Add more, e.g. { label: "Dribbble", href: "https://dribbble.com/username" },
   ],
 
   // CV path (put the file in /public, e.g. "/cv-revindra.pdf"). Leave empty to hide the button.
   cvUrl: "",
 
   // Profile photo (put it in /public, e.g. "/profile.jpg"). Leave empty for a placeholder.
-  photo: "",
+  photo: "/profile.webp",
 };
 
 export const disciplines = [

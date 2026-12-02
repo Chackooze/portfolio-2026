@@ -101,7 +101,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 {/* Title */}
                 <header className="pad pb-10 pt-12 md:pb-14 md:pt-16">
                   <div className="eyebrow">
-                    {String(idx + 1).padStart(2, "0")} — {project.year}
+                    {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}{project.year ? ` — ${project.year}` : ""}{project.client ? ` — ${project.client}` : ""}
                   </div>
                   <h2 id="project-title" className="anton mt-4 text-[16vw] uppercase md:text-[9vw]">
                     {project.title}
@@ -109,83 +109,90 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75 md:text-xl">{project.description}</p>
 
                   </header>
-                <dl className="grid grid-cols-2 border-y border-ink md:grid-cols-4">
-                    <Meta k="Client" v={project.client ?? "Personal / Independent"} />
-                    <Meta k="Role" v={project.role} />
-                    <Meta k="Year" v={String(project.year)} />
-                    <Meta k="Tools" v={project.tools.join(", ")} />
-                  </dl>
+                <dl className="grid grid-cols-2 border-y border-ink md:grid-cols-3">
+                  <Meta k="Category" v={project.category} />
+                  <Meta k="Type" v={project.type} />
+                  <Meta k="Tools" v={project.tools.join(", ")} />
+                </dl>
 
                 {/* Hero visual */}
-                <ProjectArt project={project} className="aspect-[16/9] w-full border-b border-ink" hoverZoom={false} eager />
-
-                {/* Story */}
-                <section className="grid border-b border-ink md:grid-cols-12">
-                  <div className="pad py-10 md:col-span-5 md:py-14">
-                    <div className="eyebrow">(A) Challenge</div>
-                    <p className="anton mt-4 text-3xl uppercase md:text-4xl">{project.challenge}</p>
+                {project.cover ? (
+                  <div className="border-b border-ink bg-paper">
+                    <img src={project.cover} alt={`${project.title} — ${project.type}`} className="mx-auto block w-full" decoding="async" />
                   </div>
-                  <div className="border-t border-ink pad py-10 md:col-span-7 md:border-l md:border-t-0 md:py-14">
-                    <div className="eyebrow">(B) Process</div>
-                    <ol className="mt-4">
-                      {project.process.map((s, i) => (
-                        <li key={i} className="flex gap-6 border-t border-ink py-4 text-base leading-relaxed">
-                          <span className="label pt-1 text-mute">{String(i + 1).padStart(2, "0")}</span>
-                          <span>{s}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </section>
+                ) : (
+                  <ProjectArt project={project} className="aspect-[16/9] w-full border-b border-ink" hoverZoom={false} eager />
+                )}
 
-                {/* Gallery / documentation */}
-                <section className="grid md:grid-cols-2">
-                  {project.video && (
-                    <div className="relative aspect-video md:col-span-2">
-                      <iframe
-                        src={project.video}
-                        title={`${project.title} video`}
-                        className="absolute inset-0 h-full w-full"
-                        allow="autoplay; fullscreen; picture-in-picture"
-                        allowFullScreen
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-                  {project.gallery?.length ? (
-                    project.gallery.map((src, i) => (
+                {/* Story (optional) */}
+                {(project.challenge || project.process?.length) && (
+                  <section className="grid border-b border-ink md:grid-cols-12">
+                    {project.challenge && (
+                      <div className="pad py-10 md:col-span-5 md:py-14">
+                        <div className="eyebrow">(A) Challenge</div>
+                        <p className="anton mt-4 text-3xl uppercase md:text-4xl">{project.challenge}</p>
+                      </div>
+                    )}
+                    {project.process?.length ? (
+                      <div className="border-t border-ink pad py-10 md:col-span-7 md:border-l md:border-t-0 md:py-14">
+                        <div className="eyebrow">(B) Process</div>
+                        <ol className="mt-4">
+                          {project.process.map((s, i) => (
+                            <li key={i} className="flex gap-6 border-t border-ink py-4 text-base leading-relaxed">
+                              <span className="label pt-1 text-mute">{String(i + 1).padStart(2, "0")}</span>
+                              <span>{s}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    ) : null}
+                  </section>
+                )}
+
+                {/* Video / gallery (optional) */}
+                {(project.video || project.gallery?.length) && (
+                  <section className="grid gap-px bg-ink md:grid-cols-2">
+                    {project.video && (
+                      <div className="relative aspect-video bg-ink md:col-span-2">
+                        <iframe
+                          src={project.video}
+                          title={`${project.title} video`}
+                          className="absolute inset-0 h-full w-full"
+                          allow="autoplay; fullscreen; picture-in-picture"
+                          allowFullScreen
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                    {project.gallery?.map((src, i) => (
                       <img
                         key={src}
                         src={src}
                         alt={`${project.title} — documentation ${i + 1}`}
                         loading="lazy"
                         decoding="async"
-                        className={`w-full object-cover ${i % 3 === 0 ? "md:col-span-2" : ""}`}
+                        className={`w-full bg-paper object-cover ${i % 3 === 0 ? "md:col-span-2" : ""}`}
                       />
-                    ))
-                  ) : (
-                    <>
-                      <ProjectArt project={{ ...project, art: { ...project.art, bg: project.art.fg, fg: project.art.bg } }} className="aspect-[4/5] border-b border-ink md:border-r" hoverZoom={false} />
-                      <div className="sky-bg flex aspect-[4/5] items-end border-b border-ink p-8">
-                        <p className="label leading-relaxed">
-                          Documentation space — add process and final images via the <code className="text-ink">gallery</code> field in
-                          projects.ts
-                        </p>
-                      </div>
-                    </>
-                  )}
-                </section>
+                    ))}
+                  </section>
+                )}
 
-                {/* Outcome */}
-                <section className="bg-paper pad py-14 md:py-20">
-                  <div className="eyebrow">(C) Outcome</div>
-                  <p className="anton mt-5 max-w-5xl text-4xl uppercase md:text-6xl">{project.outcome}</p>
-                  {project.link && (
-                    <a href={project.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 border border-ink bg-lime px-5 py-3 font-display uppercase tracking-[0.06em]">
-                      View full project <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
-                </section>
+                {/* Outcome / link (optional) */}
+                {(project.outcome || project.link) && (
+                  <section className="border-t border-ink bg-paper pad py-14 md:py-20">
+                    {project.outcome && (
+                      <>
+                        <div className="eyebrow">(C) Outcome</div>
+                        <p className="anton mt-5 max-w-5xl text-4xl uppercase md:text-6xl">{project.outcome}</p>
+                      </>
+                    )}
+                    {project.link && (
+                      <a href={project.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 border border-ink bg-lime px-5 py-3 font-display uppercase tracking-[0.06em]">
+                        View full project <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    )}
+                  </section>
+                )}
 
                 {/* Next project */}
                 {next && (
@@ -221,7 +228,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
 
 function Meta({ k, v }: { k: string; v: string }) {
   return (
-    <div className="border-ink px-5 py-4 even:border-l sm:px-8 md:border-l md:first:border-l-0 lg:px-10 [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:border-t-0">
+    <div className="border-ink px-5 py-4 even:border-l sm:px-8 md:border-l md:first:border-l-0 lg:px-10 [&:nth-child(n+3)]:col-span-2 [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:col-span-1 md:[&:nth-child(n+3)]:border-t-0">
       <dt className="eyebrow">{k}</dt>
       <dd className="mt-1.5 text-sm font-semibold">{v}</dd>
     </div>

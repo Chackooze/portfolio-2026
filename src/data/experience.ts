@@ -28,7 +28,6 @@ export const experiences: Experience[] = [
       "Publication Design",
       "Promotional Materials",
     ],
-    related: ["ramadan-campaign", "annual-report"],
   },
   {
     index: "02",
@@ -39,7 +38,6 @@ export const experiences: Experience[] = [
     summary: "Supported the rebranding of small businesses (MSMEs) that came to the company needing visual design.",
     scope: ["Logo Design", "Poster Design", "Flyer Design", "Short Promotional Videos"],
     note: "Every business had different visual needs, so each design process was tailored to the client's character and goals.",
-    related: ["kopi-teras-rebrand", "promo-video-umkm"],
   },
   {
     index: "01",
@@ -47,15 +45,26 @@ export const experiences: Experience[] = [
     company: "Independent",
     employment: "Freelance",
     period: "2020 — Present",
-    summary: "Handling a wide range of creative projects independently and collaborating with clients from different fields.",
-    scope: ["Logo & Branding", "Character Design", "Graphic Design", "Video Editing", "Visual Content"],
-    related: ["mascot-character", "motion-identity"],
+    summary: "Handling creative projects independently for a range of clients.",
+    scope: ["Character Design", "Poster Design", "Logo Design", "Audio & Video", "Animation", "Mockup"],
+    related: ["poster-series", "character-drawings"],
   },
 ];
 
+export const education = [
+  { school: "Politeknik Negeri Media Kreatif", program: "Multimedia Engineering Technology", period: "2023 — Present" },
+  { school: "State Vocational High School 50 Jakarta", program: "Multimedia", period: "2020 — 2023" },
+];
+
+export const organisations = [
+  { role: "Chief Executive", org: "MAX 11 — Media Art Exhibition" },
+  { role: "Staff, Research & Development", org: "Student Association" },
+];
+
 export const toolGroups: { group: string; tools: string[]; use: string }[] = [
-  { group: "Design", tools: ["Photoshop", "Illustrator", "InDesign", "Figma"], use: "Identity, layout, publication, UI" },
-  { group: "Video & Motion", tools: ["Premiere Pro", "After Effects"], use: "Editing, motion graphics, promos" },
-  { group: "3D & Game", tools: ["Blender", "Unity", "Unreal Engine"], use: "Modeling, rigging, game prototypes" },
+  { group: "Design", tools: ["Photoshop", "Illustrator", "InDesign", "Figma", "Canva"], use: "Branding, posters, layout, UI" },
+  { group: "Illustration", tools: ["Clip Studio Paint"], use: "Character design & drawing" },
+  { group: "Video & Motion", tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"], use: "Editing, motion, color grading" },
+  { group: "3D & Game", tools: ["Blender", "Unity", "Unreal Engine"], use: "Modeling, rendering, animation" },
   { group: "Development", tools: ["HTML", "CSS", "JavaScript", "PHP", "Laravel"], use: "Web design & build" },
 ];
