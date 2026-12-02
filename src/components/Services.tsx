@@ -10,9 +10,9 @@ const services = [
   {
     title: "Graphic Design",
     desc: "Campaign key visuals, brand identities, posters, event materials and social content that stay on-brand in every format.",
-    apps: [tools.photoshop, tools.illustrator, tools.canva],
+    apps: [tools.photoshop, tools.illustrator, tools.figma, tools.canva],
     rows: [
-      ["Tools", "Ps · Ai · Canva"],
+      ["Tools", "Ps · Ai · Figma · Canva"],
       ["Output", "Print & digital"],
     ],
   },
@@ -167,16 +167,16 @@ function AppsPopup({ apps, id, reduced }: { apps: Tool[]; id: string; reduced: b
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
     >
       <div className="label mb-3 text-paper/60">Apps I use</div>
-      <ul className="flex flex-wrap gap-3">
+      <ul className="flex flex-wrap gap-2.5">
         {apps.map((a, k) => (
           <motion.li
             key={a.key}
-            className="flex w-[64px] flex-col items-center gap-1.5 text-center"
+            className="flex w-[58px] flex-col items-center gap-1.5 text-center"
             initial={reduced ? false : { y: 40, scale: 0.4, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.12 + k * 0.07 }}
           >
-            <img src={a.icon} alt="" className="h-14 w-14 object-contain" />
+            <img src={a.icon} alt="" className="h-12 w-12 object-contain" />
             <span className="text-[10px] leading-tight text-paper/80">{a.name}</span>
           </motion.li>
         ))}

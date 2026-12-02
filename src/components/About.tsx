@@ -138,7 +138,7 @@ export default function About() {
                   alt={`Portrait of ${site.fullName}`}
                   loading="lazy"
                   decoding="async"
-                  className="w-full drop-shadow-[0_24px_30px_rgba(17,17,17,0.28)]"
+                  className="w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_62%,transparent_96%)] [mask-image:linear-gradient(to_bottom,#000_62%,transparent_96%)]"
                 />
               )}
             </motion.div>

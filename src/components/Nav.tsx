@@ -84,7 +84,7 @@ export default function Nav() {
             className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper"
           >
             <span className="absolute inset-0 translate-y-full rounded-full bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
-            <span className="relative transition-colors group-hover:text-ink">Hire me</span>
+            <span className="relative transition-colors group-hover:text-ink">Connect with me</span>
             <ArrowUpRight className="relative h-4 w-4 transition-all group-hover:rotate-45 group-hover:text-ink" />
           </a>
         </div>

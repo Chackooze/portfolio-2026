@@ -200,18 +200,18 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     type="button"
                     onClick={() => onNavigate(next)}
                     data-cursor="NEXT"
-                    className="group relative block w-full overflow-hidden border-t border-ink bg-ink py-14 text-left text-paper md:py-20"
+                    className="group relative block w-full overflow-hidden border-t border-ink bg-ink py-8 text-left text-paper md:py-10"
                   >
                     <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
-                    <div className="relative flex items-end justify-between gap-6 pad group-hover:text-ink">
+                    <div className="relative flex items-center justify-between gap-6 pad group-hover:text-ink">
                       <div>
                         <div className="label opacity-60">Next project</div>
-                        <div className="wide mt-3 text-[11vw] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-4 md:text-[7vw]">
+                        <div className="wide mt-2 text-2xl transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-3 md:text-4xl">
                           {next.title}
                         </div>
                       </div>
-                      <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-paper bg-lime text-ink transition-transform duration-500 group-hover:-rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-lime md:h-24 md:w-24">
-                        <ArrowRight className="h-7 w-7" />
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-ink transition-transform duration-500 group-hover:-rotate-45 group-hover:bg-ink group-hover:text-lime md:h-14 md:w-14">
+                        <ArrowRight className="h-5 w-5" />
                       </span>
                     </div>
                   </button>
