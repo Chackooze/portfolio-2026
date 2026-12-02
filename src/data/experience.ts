@@ -28,6 +28,7 @@ export const experiences: Experience[] = [
       "Publication Design",
       "Promotional Materials",
     ],
+    related: ["baznas-rakornas-grand-awards", "baznas-iconz"],
   },
   {
     index: "02",

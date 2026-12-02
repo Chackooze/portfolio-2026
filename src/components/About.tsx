@@ -17,7 +17,7 @@ const directionTarget: Record<string, Category> = {
   "Video Editing & Motion Graphics": "Video & Motion",
   "UI/UX Design": "UI/UX Design",
   "Web & App Development": "UI/UX Design",
-  "Event Branding": "Graphic Design",
+  "Event Branding": "BAZNAS RI",
   "2D & 3D Game Development": "UI/UX Design",
   "3D Animation & Rigging": "3D",
   "Visual Storytelling": "Video & Motion",
