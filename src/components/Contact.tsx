@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { site } from "../data/site";
 import { useClock } from "../lib/hooks";
 import { scrollToId } from "../lib/scroll";
-import { BgWords, Flower, Scribble, Splatter } from "./Decor";
+import { BgWords, Splatter } from "./Decor";
 import { Button, Eyebrow, Marquee, Reveal, ease } from "./ui";
 
 export default function Contact() {
@@ -35,25 +35,38 @@ export default function Contact() {
       <div className="wrap relative">
         <Eyebrow index="05">Contact</Eyebrow>
 
-        <div className="relative mt-8 inline-block">
-          <Scribble className="absolute -left-[6%] -top-[30%] h-[160%] w-[108%]" />
-          <Flower className="absolute -right-[14%] -top-[46%] h-40 w-40 animate-spin-slower md:h-56 md:w-56" />
-          <h2 className="wide relative text-[15vw] md:text-[10vw] xl:text-[9.6rem]" aria-label="Contacts">
-            {"Contacts".split("").map((ch, i) => (
-              <span key={i} className="inline-block overflow-hidden align-bottom" aria-hidden>
-                <motion.span
-                  className={`inline-block ${i === 1 ? "text-lime [-webkit-text-stroke:2px_#111]" : ""}`}
-                  initial={reduced ? false : { y: "110%" }}
-                  whileInView={{ y: "0%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, ease, delay: i * 0.04 }}
-                >
-                  {ch}
-                </motion.span>
-              </span>
-            ))}
-          </h2>
-        </div>
+        <h2 className="mt-8" aria-label="Contact and connect">
+          <motion.span
+            aria-hidden
+            className="wide block text-[15vw] md:text-[9vw] xl:text-[8.6rem]"
+            initial={reduced ? false : { opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease }}
+          >
+            Contact
+          </motion.span>
+          <span aria-hidden className="mt-2 flex items-center gap-3 md:gap-5">
+            <motion.span
+              className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[14vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
+              initial={reduced ? false : { scale: 0, rotate: -30 }}
+              whileInView={{ scale: 1, rotate: -6 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 140, damping: 12, delay: 0.3 }}
+            >
+              &amp;
+            </motion.span>
+            <motion.span
+              className="wide text-[15vw] md:text-[9vw] xl:text-[8.6rem]"
+              initial={reduced ? false : { opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease, delay: 0.15 }}
+            >
+              connect
+            </motion.span>
+          </span>
+        </h2>
 
         <Reveal className="mt-10 max-w-2xl text-2xl leading-snug text-ink/80 md:text-3xl">
           Have a project or a role in mind?

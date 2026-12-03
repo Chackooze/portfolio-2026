@@ -211,6 +211,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
                       <div className="mt-1.5 font-semibold leading-snug">{c.title}</div>
                       <div className="mt-1 inline-block rounded-full bg-sky px-2 py-0.5 text-xs">{c.role}</div>
                       <div className="mt-1.5 text-xs leading-snug text-ink/55">{c.issuer}</div>
+                      <p className="mt-2 line-clamp-3 text-xs leading-snug text-ink/70">{c.desc}</p>
                     </div>
                   </button>
                 </motion.li>
@@ -234,13 +235,15 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
               aria-modal="true"
               aria-label={cert.title}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[640px] overflow-hidden rounded-3xl bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.6)]"
+              className="w-full max-w-[720px] overflow-hidden rounded-3xl bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.6)]"
               initial={{ y: 30, scale: 0.94 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: 20, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
             >
-              <img src={cert.image} alt={`${cert.title} certificate`} className="w-full bg-paper" />
+              <div className="flex justify-center bg-paper p-4 md:p-6">
+                <img src={cert.image} alt={`${cert.title} certificate`} className="w-full max-w-[560px] rounded-lg shadow-md" />
+              </div>
               <figcaption className="flex items-start justify-between gap-4 p-5">
                 <div>
                   <div className="label text-ink/50">{cert.date}</div>
@@ -248,6 +251,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
                   <div className="text-sm text-ink/65">
                     {cert.role} · {cert.issuer}
                   </div>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-ink/80">{cert.desc}</p>
                 </div>
                 <button type="button" onClick={() => setCert(null)} className="shrink-0 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-lime hover:text-ink">
                   Close
