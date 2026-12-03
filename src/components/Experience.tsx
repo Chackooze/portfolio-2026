@@ -1,11 +1,11 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { experiences, organisations } from "../data/experience";
+import { experiences } from "../data/experience";
 import { certificates, projects, type Certificate, type Project } from "../data/projects";
 import { BgWords, Scribble, Splatter, StarBurst } from "./Decor";
 import ProjectArt from "./ProjectArt";
-import { Eyebrow, Reveal, ease } from "./ui";
+import { Eyebrow, ease } from "./ui";
 
 export default function Experience({ onOpen }: { onOpen: (p: Project) => void }) {
   const [active, setActive] = useState(0);
@@ -171,24 +171,13 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
 
         {/* Organisation + certificates */}
         <div className="mt-20 grid gap-6 md:grid-cols-12">
-          <Reveal className="md:col-span-4">
-            <h3 className="wide text-2xl tracking-[-0.02em]">Organisation</h3>
-            <ul className="mt-5 space-y-3">
-              {organisations.map((o) => (
-                <li key={o.org} className="rounded-2xl bg-sky p-5">
-                  <div className="text-xl font-semibold">{o.role}</div>
-                  <div className="mt-1 text-ink/65">{o.org}</div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <div className="relative md:col-span-8">
+          <div className="relative md:col-span-12">
             <div className="flex items-baseline justify-between">
               <h3 className="wide text-2xl tracking-[-0.02em]">Certificates</h3>
               <span className="label text-ink/50">{certificates.length} certificates</span>
             </div>
             <Splatter className="-right-10 -top-10 h-56 w-56" seed={41} density={14} />
-            <ul className="relative mt-5 grid gap-4 sm:grid-cols-2">
+            <ul className="relative mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {certificates.map((c, i) => (
                 <motion.li
                   key={c.slug}
