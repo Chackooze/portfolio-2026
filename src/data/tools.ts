@@ -12,6 +12,8 @@ export const tools = {
   aftereffects: t("aftereffects", "After Effects"),
   davinci: t("davinci", "DaVinci Resolve"),
   blender: t("blender", "Blender"),
+  unity: t("unity", "Unity"),
+  vscode: t("vscode", "VS Code"),
 };
 
 export const allTools: Tool[] = Object.values(tools);

@@ -1,5 +1,4 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Plus } from "lucide-react";
 import { useState } from "react";
 import { tools, type Tool } from "../data/tools";
 import { toolGroups } from "../data/experience";
@@ -19,18 +18,18 @@ const services = [
   {
     title: "UI/UX Design",
     desc: "App and web interfaces from user flow to clickable prototype, clear, consistent and ready for developers.",
-    apps: [tools.figma],
+    apps: [tools.figma, tools.vscode],
     rows: [
-      ["Tools", "Figma"],
+      ["Tools", "Figma · VS Code"],
       ["Output", "Wireframes · Prototypes"],
     ],
   },
   {
     title: "3D & Illustration",
     desc: "Product renders, interiors, 3D animation and original characters that make an idea feel real.",
-    apps: [tools.blender, tools.clipstudio],
+    apps: [tools.blender, tools.unity, tools.clipstudio],
     rows: [
-      ["Tools", "Blender · Clip Studio"],
+      ["Tools", "Blender · Unity · Clip Studio"],
       ["Output", "Renders · Characters"],
     ],
   },
@@ -104,29 +103,23 @@ export default function Services() {
                 whileHover={reduced ? undefined : { y: -8 }}
                 className="relative"
               >
-                <button
-                  type="button"
+                <div
+                  role="group"
+                  aria-label={`${s.title}: apps I use`}
+                  tabIndex={0}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)}
+                  onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={`svc-${i}`}
-                  data-cursor={isOpen ? "CLOSE" : "TOOLS"}
-                  className="group relative flex min-h-[380px] w-full flex-col overflow-hidden rounded-[2rem] bg-sky p-6 text-left md:p-7"
+                  onFocus={() => setOpen(i)}
+                  onBlur={() => setOpen(null)}
+                  className="group relative flex min-h-[380px] w-full flex-col overflow-hidden rounded-[2rem] bg-sky p-6 text-left outline-none md:p-7"
                 >
                   <span
                     className={`absolute inset-0 rounded-[2rem] bg-lime transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
                       isOpen ? "translate-y-0" : "translate-y-full group-hover:translate-y-0"
                     }`}
                   />
-                  <span className="relative flex items-center justify-between text-xl">
-                    0{i + 1} /
-                    <motion.span
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ duration: 0.4, ease }}
-                      className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-ink"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </motion.span>
-                  </span>
+                  <span className="relative text-xl">0{i + 1} /</span>
                   <h3 className="relative mt-10 text-3xl font-bold tracking-tight">{s.title}</h3>
                   <p className="relative mt-3 text-lg leading-snug text-ink/75">{s.desc}</p>
                   <div className="relative mt-auto border-t border-ink pt-5">
@@ -136,11 +129,11 @@ export default function Services() {
                         <span className="text-right font-bold">{v}</span>
                       </div>
                     ))}
-                    <div className="label mt-2 text-ink/50">{isOpen ? "Tap to close" : "Tap to see the apps ↑"}</div>
+                    <div className="label mt-2 text-ink/50 [@media(hover:hover)]:hidden">{isOpen ? "Tap to close" : "Tap to see the apps ↑"}</div>
                   </div>
 
                   <AnimatePresence>{isOpen && <AppsPopup id={`svc-${i}`} apps={s.apps} reduced={!!reduced} />}</AnimatePresence>
-                </button>
+                </div>
               </motion.li>
             );
           })}
