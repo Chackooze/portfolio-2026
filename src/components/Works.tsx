@@ -328,7 +328,7 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
         onPointerUp={onUp}
         onPointerLeave={onUp}
         data-cursor="DRAG"
-        className={`no-scrollbar mt-10 flex scroll-px-5 gap-4 overflow-x-auto px-5 sm:scroll-px-8 sm:px-8 md:gap-6 lg:scroll-px-12 lg:px-12 ${dragging ? "select-none" : "snap-x snap-mandatory"}`}
+        className={`no-scrollbar mt-10 grid grid-flow-col grid-rows-2 auto-cols-[70vw] gap-x-4 gap-y-8 scroll-px-5 overflow-x-auto sm:auto-cols-[40vw] md:grid-rows-3 lg:auto-cols-[23vw] px-5 sm:scroll-px-8 sm:px-8 md:gap-x-6 lg:scroll-px-12 lg:px-12 ${dragging ? "select-none" : "snap-x snap-mandatory"}`}
         tabIndex={0}
         aria-label="All projects, scroll horizontally"
       >
@@ -344,14 +344,14 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
               }
               onOpen(p);
             }}
-            className="group w-[78vw] shrink-0 snap-start text-left sm:w-[44vw] lg:w-[26vw]"
+            className="group min-w-0 snap-start text-left"
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10">
               <ProjectArt project={p} className="pointer-events-none absolute inset-0" reveal={false} />
               <span className="label absolute left-3 top-3 rounded-full bg-paper px-2.5 py-1 text-ink">{shortOf(p.category)}</span>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-3">
-              <h4 className="truncate text-xl font-medium transition-transform duration-500 group-hover:translate-x-1.5">{p.title}</h4>
+              <h4 className="truncate text-lg font-medium transition-transform duration-500 group-hover:translate-x-1.5">{p.title}</h4>
               <span className="label shrink-0 text-ink/50">{String(i + 1).padStart(2, "0")}</span>
             </div>
             <p className="mt-0.5 text-sm text-ink/55">{p.tools.join(" · ")}</p>
