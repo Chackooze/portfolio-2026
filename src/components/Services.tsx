@@ -7,8 +7,8 @@ import { Eyebrow, Marquee, ease } from "./ui";
 
 const services = [
   {
-    title: "Graphic Design",
-    desc: "Campaign key visuals, brand identities, posters, event materials and social content that stay on-brand in every format.",
+    title: "Campaign & Brand Design",
+    desc: "Key visuals, ad and social variants, event materials and brand identities, built to guidelines and adapted to every format and channel.",
     apps: [tools.photoshop, tools.illustrator, tools.figma, tools.canva],
     rows: [
       ["Tools", "Ps · Ai · Figma · Canva"],
@@ -16,8 +16,8 @@ const services = [
     ],
   },
   {
-    title: "UI/UX Design",
-    desc: "App and web interfaces from user flow to clickable prototype, clear, consistent and ready for developers.",
+    title: "Product Design (UI/UX)",
+    desc: "Mobile and web apps from user flow and wireframe to high-fidelity Figma prototype, with consistent components and screens developers can build from.",
     apps: [tools.figma, tools.vscode],
     rows: [
       ["Tools", "Figma · VS Code"],
@@ -26,7 +26,7 @@ const services = [
   },
   {
     title: "3D & Illustration",
-    desc: "Product renders, interiors, 3D animation and original characters that make an idea feel real.",
+    desc: "Product renders and 3D animation for launches and ads, plus interiors and original characters that make an idea feel real.",
     apps: [tools.blender, tools.unity, tools.clipstudio],
     rows: [
       ["Tools", "Blender · Unity · Clip Studio"],
@@ -35,7 +35,7 @@ const services = [
   },
   {
     title: "Video & Motion",
-    desc: "Cinematic edits, short films and promo videos, paced for social feeds and big screens alike.",
+    desc: "Motion graphics, promo and social videos and short films, paced for feeds, apps and big screens alike.",
     apps: [tools.premiere, tools.aftereffects, tools.davinci],
     rows: [
       ["Tools", "Pr · Ae · DaVinci"],

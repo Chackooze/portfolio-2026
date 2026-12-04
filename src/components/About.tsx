@@ -11,16 +11,16 @@ import { Eyebrow, Reveal, ease } from "./ui";
 
 // Directions → which works category to show when clicked
 const directionTarget: Record<string, Category> = {
-  "Graphic Design": "Graphic Design",
+  "Product Design (UI/UX)": "UI/UX Design",
+  "Mobile & Web App Design": "UI/UX Design",
+  "Figma Prototyping": "UI/UX Design",
+  "Campaign & Key Visual Design": "Graphic Design",
   "Branding & Logo Design": "Graphic Design",
-  "Character Design": "Drawing & Illustration",
-  "Video Editing & Motion Graphics": "Video & Motion",
-  "UI/UX Design": "UI/UX Design",
-  "Web & App Development": "UI/UX Design",
   "Event Branding": "BAZNAS RI",
-  "2D & 3D Game Development": "UI/UX Design",
-  "3D Animation & Rigging": "3D",
-  "Visual Storytelling": "Video & Motion",
+  "Motion Graphics & Video Editing": "Video & Motion",
+  "3D Product Rendering & Animation": "3D",
+  "Character Design & Illustration": "Drawing & Illustration",
+  "Web & App Development": "UI/UX Design",
 };
 
 const goToWorks = (c: Category) => {
@@ -96,16 +96,17 @@ export default function About() {
 
             <Reveal className="mt-16 md:mt-20">
               <p className="text-2xl font-semibold tracking-tight md:text-[1.7rem]">
-                I&apos;m {site.fullName}, multimedia designer
+                I&apos;m {site.fullName}, product &amp; multimedia designer
               </p>
               <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
                 <p>
-                  <strong className="font-semibold text-ink">One designer, the whole pipeline.</strong> I can brand it, design the screens, model it in 3D,
-                  cut the video and help build the app. That means fewer hand-offs, and visuals that stay consistent from poster to prototype.
+                  <strong className="font-semibold text-ink">Users first, then pixels.</strong> I map the user flow, design the screens in Figma and turn them
+                  into a clickable prototype. Then I carry the same system into campaign visuals, motion, 3D and video, so the product and its
+                  launch look like one brand.
                 </p>
                 <p>
-                  At BAZNAS RI I create campaign, event and publication visuals for a national audience on real deadlines. Before that I helped
-                  small businesses rebrand, so I&apos;m used to listening first and designing for what the brief actually needs.
+                  At BAZNAS RI I ship campaign and event visuals for a national audience, from LED stage screens to social feeds, on fixed deadlines
+                  with stakeholders reviewing every round. It taught me to work from a brief, take feedback fast and keep brand guidelines tight.
                 </p>
               </div>
             </Reveal>

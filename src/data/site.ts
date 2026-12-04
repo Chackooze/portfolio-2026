@@ -22,7 +22,7 @@ export const site = {
   headline: ["I turn ideas", "into visual", "experiences."],
 
   intro:
-    "A product and multimedia designer who takes an idea from first sketch to finished product: app interfaces, brand visuals, motion, 3D renders and video. Designing since 2020 for freelance clients, small businesses and, in-house, for BAZNAS RI, Indonesia's national zakat agency.",
+    "A product and multimedia designer who designs app flows and screens in Figma, then carries the same idea into campaign visuals, motion, 3D and video. Designing since 2020, now in-house at BAZNAS RI, Indonesia's national zakat agency, shipping campaign and event visuals for a national audience.",
 
   // REPLACE the social links below with your real profiles
   email: "ahmadrevindra@gmail.com",
@@ -40,17 +40,17 @@ export const site = {
 };
 
 export const disciplines = [
-  "Graphic Design",
+  "Product Design (UI/UX)",
+  "Mobile & Web App Design",
+  "Figma Prototyping",
+  "Campaign & Key Visual Design",
   "Branding & Logo Design",
-  "Character Design",
-  "Video Editing & Motion Graphics",
-  "UI/UX Design",
-  "Web & App Development",
   "Event Branding",
-  "2D & 3D Game Development",
-  "3D Animation & Rigging",
-  "Visual Storytelling",
+  "Motion Graphics & Video Editing",
+  "3D Product Rendering & Animation",
+  "Character Design & Illustration",
+  "Web & App Development",
 ];
 
 // Rotating words in the About headline (Dynamic Typography)
-export const rotatingWords = ["identities", "motion", "interfaces", "worlds", "characters", "stories"];
+export const rotatingWords = ["products", "interfaces", "campaigns", "identities", "motion", "3D worlds"];

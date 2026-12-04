@@ -128,6 +128,7 @@ export const projects: Project[] = [
     slug: "campus-ride-food-app",
     title: "Campus Ride & Food App",
     category: "UI/UX Design",
+    role: "UI/UX Designer",
     type: "Mobile App",
     description:
       "Mobile app concept for ordering rides and food around the Polimedia campus: home and quick access, live route map, driver chat and calls, order status, and ratings.",
@@ -140,6 +141,7 @@ export const projects: Project[] = [
     slug: "aura-ar-art-assistant",
     title: "AURA: AR Art Assistant",
     category: "UI/UX Design",
+    role: "UI/UX Designer",
     type: "AR App",
     description:
       "Augmented-reality art assistant for museum exhibitions: browse current exhibitions, scan an artwork, and view its details in AR.",
@@ -151,6 +153,7 @@ export const projects: Project[] = [
     slug: "visual-novel-lms",
     title: "Visual Novel LMS",
     category: "UI/UX Design",
+    role: "UI/UX Designer",
     type: "Interactive Learning",
     description:
       "Pixel-art visual novel learning platform that teaches color theory through dialogue with a teacher character, multiple-choice questions, and assignment uploads.",
@@ -162,6 +165,7 @@ export const projects: Project[] = [
     slug: "wattpad-redesign",
     title: "Wattpad Redesign",
     category: "UI/UX Design",
+    role: "UI/UX Designer",
     type: "Redesign",
     description: "Dark-mode redesign concept for the Wattpad reading app: onboarding, home, discovery, library, and premium screens.",
     tools: ["Figma"],
