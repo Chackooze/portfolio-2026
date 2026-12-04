@@ -83,7 +83,6 @@ export const projects: Project[] = [
     description:
       "Product and pop-culture posters: Daredevil, Iced Matcha Latte, Puma Speedcat, Fresh Nipis, Pocari Sweat, a Mr. Buns bakery menu, a wireless headphone ad, and a batik pattern study.",
     tools: ["Photoshop", "Illustrator"],
-    featured: true,
     cover: img("poster-series"),
     art: { bg: "#CFEAF9", fg: "#111111", shape: "arch" },
   },
@@ -145,7 +144,6 @@ export const projects: Project[] = [
     description:
       "Augmented-reality art assistant for museum exhibitions: browse current exhibitions, scan an artwork, and view its details in AR.",
     tools: ["Figma"],
-    featured: true,
     cover: img("aura"),
     art: { bg: "#111111", fg: "#FFFFFF", shape: "arch" },
   },
@@ -264,7 +262,6 @@ export const projects: Project[] = [
     description: "Music video clip with green-screen compositing, produced for an Audio Video course.",
     tools: ["Premiere Pro", "After Effects"],
     year: 2025,
-    featured: true,
     ...yt("QCOujBVI4D0"),
     art: { bg: "#EDEDED", fg: "#111111", shape: "type", glyph: "▶" },
   },
