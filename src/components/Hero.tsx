@@ -71,7 +71,7 @@ function IdCard() {
           ].map(([k, v]) => (
             <div key={k} className="border-b border-dashed border-ink/30 pb-1">
               <dt className="text-[8px] uppercase tracking-wider text-ink/50 sm:text-[9px]">{k}</dt>
-              <dd className="truncate text-[11px] font-medium sm:text-[13px]">{v}</dd>
+              <dd className="text-[11px] font-medium leading-snug sm:text-[13px]">{v}</dd>
             </div>
           ))}
           <div>
@@ -104,7 +104,7 @@ function StickerCard() {
           visuals
         </div>
         <div className="flex flex-col items-end gap-1.5">
-          {["Graphic Designer", "UI/UX Designer", "3D Artist", "Video Editor", "3D Animation", "App Developer", "Event Branding"].map((t, i) => (
+          {["Product Designer", "UI/UX Designer", "Graphic Designer", "Motion Designer", "Video Editor", "3D Artist", "Event Branding"].map((t, i) => (
             <span key={t} className="whitespace-nowrap bg-ink px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-paper sm:text-xs" style={{ transform: `rotate(${i % 2 ? 2 : -2}deg)` }}>
               {t}
             </span>
