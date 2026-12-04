@@ -17,11 +17,11 @@ export type Category = "BAZNAS RI" | "Graphic Design" | "Drawing & Illustration"
 
 export const categories: { name: Category; short: string; items: string[] }[] = [
   { name: "BAZNAS RI", short: "BAZNAS", items: ["Event Branding", "Program Branding", "Office Branding", "Website UI/UX", "Daily Design"] },
-  { name: "Graphic Design", short: "Design", items: ["Branding", "Poster", "Packaging", "Brochure"] },
+  { name: "Graphic Design", short: "Design", items: ["Branding", "Poster", "Packaging", "Brochure", "Event Campaign"] },
   { name: "Drawing & Illustration", short: "Drawing", items: ["Character Design", "Illustration", "Sketch"] },
-  { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Redesign", "Interactive Learning", "AR App"] },
+  { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Redesign", "Interactive Learning", "AR App", "Web App"] },
   { name: "3D", short: "3D", items: ["Product Render", "3D Modeling", "3D Animation"] },
-  { name: "Video & Motion", short: "Video", items: ["Cinematic", "Short Movie", "Video Clip", "Clip Edit"] },
+  { name: "Video & Motion", short: "Video", items: ["Cinematic", "Short Movie", "Video Clip", "Clip Edit", "2D Animation"] },
 ];
 
 /** Placeholder art for projects without images. */
@@ -86,6 +86,34 @@ export const projects: Project[] = [
     featured: true,
     cover: img("poster-series"),
     art: { bg: "#CFEAF9", fg: "#111111", shape: "arch" },
+  },
+
+  {
+    slug: "tumiss-teaser-campaign",
+    title: "TUMISS Teaser Campaign",
+    category: "Graphic Design",
+    type: "Poster · Event Campaign",
+    year: 2024,
+    description:
+      "Teaser poster campaign for TUMISS, a campus sports championship covering futsal, volleyball, badminton and Mobile Legends. The poster was photographed with committee members across campus, then crumpled and unfolded frame by frame for a stop-motion reveal.",
+    tools: ["Photoshop", "Illustrator"],
+    cover: "/projects/tumiss/cover.webp",
+    video: "/videos/tumiss-unfold.mp4",
+    gallery: [
+      "/projects/tumiss/IMG_2904.webp",
+      "/projects/tumiss/IMG_2911.webp",
+      "/projects/tumiss/IMG_2915.webp",
+      "/projects/tumiss/IMG_2962.webp",
+      "/projects/tumiss/IMG_2966.webp",
+      "/projects/tumiss/IMG_2970.webp",
+      "/projects/tumiss/IMG_2976.webp",
+      "/projects/tumiss/IMG_2982.webp",
+      "/projects/tumiss/IMG_2986.webp",
+      "/projects/tumiss/IMG_2987.webp",
+      "/projects/tumiss/IMG_3021.webp",
+      "/projects/tumiss/IMG_3028.webp",
+    ],
+    art: { bg: "#111111", fg: "#D7F55A", shape: "circle" },
   },
 
   /* ─── Drawing ─── */
@@ -169,6 +197,28 @@ export const projects: Project[] = [
     art: { bg: "#111111", fg: "#D7F55A", shape: "grid" },
   },
 
+  {
+    slug: "notetasky-app",
+    title: "NoteTasky App",
+    category: "UI/UX Design",
+    type: "Web App",
+    year: 2025,
+    description:
+      "A productivity app for tasks and notes: login and sign-up, a home dashboard with progress statistics and quick actions, plus screens to add, view, edit and delete tasks and notes by category.",
+    tools: ["Figma", "VS Code"],
+    cover: "/projects/notetasky/cover.webp",
+    gallery: [
+      "/projects/notetasky/01-login.webp",
+      "/projects/notetasky/02-signup.webp",
+      "/projects/notetasky/03-home.webp",
+      "/projects/notetasky/04-addtask.webp",
+      "/projects/notetasky/05-viewtask.webp",
+      "/projects/notetasky/06-addnote.webp",
+      "/projects/notetasky/07-viewnote.webp",
+    ],
+    art: { bg: "#D7F55A", fg: "#111111", shape: "grid" },
+  },
+
   /* ─── 3D ─── */
   {
     slug: "cplus-serum-render",
@@ -210,6 +260,24 @@ export const projects: Project[] = [
     tools: ["Blender"],
     cover: img("anim-bottles"),
     art: { bg: "#111111", fg: "#FFFFFF", shape: "stripes" },
+  },
+
+  {
+    slug: "pijar-bottle-animation",
+    title: "PIJAR Bottle 3D Animation",
+    category: "3D",
+    type: "3D Animation",
+    description:
+      "Product animation for a PIJAR drink bottle with a gold cap and batik-style wrap. The bottle hops along the PIJAR letters and drops into place as the J, rendered in Blender as a 250-frame sequence.",
+    tools: ["Blender"],
+    cover: "/projects/pijar/cover.webp",
+    video: "/videos/pijar-bottle.mp4",
+    gallery: [
+      "/projects/pijar/frame-0060.webp",
+      "/projects/pijar/frame-0120.webp",
+      "/projects/pijar/frame-0200.webp",
+    ],
+    art: { bg: "#EDEDED", fg: "#111111", shape: "cube" },
   },
 
   /* ─── Video ─── */
@@ -279,6 +347,20 @@ export const projects: Project[] = [
     ...yt("z-Byi1B2SuI"),
     art: { bg: "#CFEAF9", fg: "#111111", shape: "cube" },
   },
+  {
+    slug: "uas-2d-animation",
+    title: "2D Action Animation",
+    category: "Video & Motion",
+    type: "2D Animation",
+    year: 2024,
+    description:
+      "Frame-by-frame 2D action animation made as a final project: original characters, an aura power-up, energy slashes and dramatic close-ups, drawn in Clip Studio Paint, animated in Animate and finished in Premiere Pro.",
+    tools: ["Clip Studio Paint", "Animate", "Premiere Pro"],
+    cover: "/projects/uas-animation/cover.webp",
+    video: "/videos/uas-2d-animation.mp4",
+    art: { bg: "#FFFFFF", fg: "#111111", shape: "blob" },
+  },
+
   {
     slug: "baznas-rakornas-grand-awards",
     title: "Rakornas & Grand BAZNAS Awards 2026",

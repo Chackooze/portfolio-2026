@@ -156,14 +156,25 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <section className="grid gap-px bg-ink md:grid-cols-2">
                     {project.video && (
                       <div className="relative aspect-video bg-ink md:col-span-2">
-                        <iframe
-                          src={project.video}
-                          title={`${project.title} video`}
-                          className="absolute inset-0 h-full w-full"
-                          allow="autoplay; fullscreen; picture-in-picture"
-                          allowFullScreen
-                          loading="lazy"
-                        />
+                        {project.video.endsWith(".mp4") ? (
+                          <video
+                            src={project.video}
+                            poster={project.cover}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            className="absolute inset-0 h-full w-full bg-ink object-contain"
+                          />
+                        ) : (
+                          <iframe
+                            src={project.video}
+                            title={`${project.title} video`}
+                            className="absolute inset-0 h-full w-full"
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            allowFullScreen
+                            loading="lazy"
+                          />
+                        )}
                       </div>
                     )}
                     {project.gallery?.map((src, i) => (
@@ -173,6 +184,10 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                         alt={`${project.title} · documentation ${i + 1}`}
                         loading="lazy"
                         decoding="async"
+                        onLoad={(e) => {
+                          const im = e.currentTarget;
+                          if (im.naturalHeight > im.naturalWidth) im.classList.remove("md:col-span-2");
+                        }}
                         className={`w-full bg-paper object-cover ${i % 3 === 0 ? "md:col-span-2" : ""}`}
                       />
                     ))}
