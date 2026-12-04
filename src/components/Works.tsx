@@ -63,7 +63,9 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               <p>People should get the message in seconds and know exactly where to go next. Pick a discipline below, or open any project for the details.</p>
             </Reveal>
 
-            <div role="tablist" aria-label="Project categories" className="no-scrollbar -mx-5 mt-8 flex gap-1 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
+          </div>
+        </div>
+        <div role="tablist" aria-label="Project categories" className="no-scrollbar -mx-5 mt-10 flex flex-nowrap gap-0.5 overflow-x-auto px-5 md:mx-0 md:px-0 md:justify-start">
               {(["All", ...categories.map((c) => c.name)] as const).map((c) => {
                 const active = filter === c;
                 const label = c === "All" ? "Featured" : shortOf(c);
@@ -75,7 +77,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
                     aria-selected={active}
                     onClick={() => setFilter(c)}
                     title={c}
-                    className="relative shrink-0 rounded-full px-4 py-2 text-lg text-ink/70 transition-colors hover:text-ink"
+                    className="relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-lg text-ink/70 transition-colors hover:text-ink"
                   >
                     {active && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-lime ring-1 ring-ink" transition={{ duration: 0.45, ease }} />}
                     <span className={`relative ${active ? "text-ink" : ""}`}>
@@ -85,8 +87,6 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
                 );
               })}
             </div>
-          </div>
-        </div>
 
         {/* 3-up showcase · middle column raised, like the reference */}
         <motion.div layout className="mx-auto mt-16 grid max-w-[1280px] gap-x-8 gap-y-16 md:mt-24 md:grid-cols-3 lg:gap-x-14">

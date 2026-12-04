@@ -17,9 +17,9 @@ export type Category = "BAZNAS RI" | "Graphic Design" | "Drawing & Illustration"
 
 export const categories: { name: Category; short: string; items: string[] }[] = [
   { name: "BAZNAS RI", short: "BAZNAS", items: ["Event Branding", "Program Branding", "Office Branding", "Website UI/UX", "Daily Design"] },
-  { name: "Graphic Design", short: "Design", items: ["Branding", "Poster", "Packaging", "Brochure", "Event Campaign"] },
+  { name: "Graphic Design", short: "Design", items: ["Branding", "Poster", "Packaging", "Brochure"] },
   { name: "Drawing & Illustration", short: "Drawing", items: ["Character Design", "Illustration", "Sketch"] },
-  { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Redesign", "Interactive Learning", "AR App", "Web App"] },
+  { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Redesign", "Interactive Learning", "AR App"] },
   { name: "3D", short: "3D", items: ["Product Render", "3D Modeling", "3D Animation"] },
   { name: "Video & Motion", short: "Video", items: ["Cinematic", "Short Movie", "Video Clip", "Clip Edit", "2D Animation"] },
 ];
@@ -88,33 +88,7 @@ export const projects: Project[] = [
     art: { bg: "#CFEAF9", fg: "#111111", shape: "arch" },
   },
 
-  {
-    slug: "tumiss-teaser-campaign",
-    title: "TUMISS Teaser Campaign",
-    category: "Graphic Design",
-    type: "Poster · Event Campaign",
-    year: 2024,
-    description:
-      "Teaser poster campaign for TUMISS, a campus sports championship covering futsal, volleyball, badminton and Mobile Legends. The poster was photographed with committee members across campus, then crumpled and unfolded frame by frame for a stop-motion reveal.",
-    tools: ["Photoshop", "Illustrator"],
-    cover: "/projects/tumiss/cover.webp",
-    video: "/videos/tumiss-unfold.mp4",
-    gallery: [
-      "/projects/tumiss/IMG_2904.webp",
-      "/projects/tumiss/IMG_2911.webp",
-      "/projects/tumiss/IMG_2915.webp",
-      "/projects/tumiss/IMG_2962.webp",
-      "/projects/tumiss/IMG_2966.webp",
-      "/projects/tumiss/IMG_2970.webp",
-      "/projects/tumiss/IMG_2976.webp",
-      "/projects/tumiss/IMG_2982.webp",
-      "/projects/tumiss/IMG_2986.webp",
-      "/projects/tumiss/IMG_2987.webp",
-      "/projects/tumiss/IMG_3021.webp",
-      "/projects/tumiss/IMG_3028.webp",
-    ],
-    art: { bg: "#111111", fg: "#D7F55A", shape: "circle" },
-  },
+
 
   /* ─── Drawing ─── */
   {
@@ -197,27 +171,7 @@ export const projects: Project[] = [
     art: { bg: "#111111", fg: "#D7F55A", shape: "grid" },
   },
 
-  {
-    slug: "notetasky-app",
-    title: "NoteTasky App",
-    category: "UI/UX Design",
-    type: "Web App",
-    year: 2025,
-    description:
-      "A productivity app for tasks and notes: login and sign-up, a home dashboard with progress statistics and quick actions, plus screens to add, view, edit and delete tasks and notes by category.",
-    tools: ["Figma", "VS Code"],
-    cover: "/projects/notetasky/cover.webp",
-    gallery: [
-      "/projects/notetasky/01-login.webp",
-      "/projects/notetasky/02-signup.webp",
-      "/projects/notetasky/03-home.webp",
-      "/projects/notetasky/04-addtask.webp",
-      "/projects/notetasky/05-viewtask.webp",
-      "/projects/notetasky/06-addnote.webp",
-      "/projects/notetasky/07-viewnote.webp",
-    ],
-    art: { bg: "#D7F55A", fg: "#111111", shape: "grid" },
-  },
+
 
   /* ─── 3D ─── */
   {
