@@ -7,6 +7,9 @@ import { BgWords, Flower, Splatter } from "./Decor";
 import ProjectArt from "./ProjectArt";
 import { Button, Eyebrow, Reveal, ease } from "./ui";
 
+// Featured order in "Selected Works" (All tab)
+const FEATURED = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "framerent-camera-rental", "bottle-3d-animation"];
+
 const shortOf = (c: Category) => categories.find((x) => x.name === c)?.short ?? c;
 
 export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
@@ -19,7 +22,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
     return () => window.removeEventListener("works:filter", on);
   }, []);
   const list = useMemo(
-    () => (filter === "All" ? projects.filter((p) => p.featured).sort((a, b) => categories.findIndex((c) => c.name === a.category) - categories.findIndex((c) => c.name === b.category)) : projects.filter((p) => p.category === filter)),
+    () => (filter === "All" ? FEATURED.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => !!p) : projects.filter((p) => p.category === filter)),
     [filter],
   );
 
@@ -67,7 +70,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               {(["All", ...categories.map((c) => c.name)] as const).map((c) => {
                 const active = filter === c;
                 const label = c === "All" ? "Featured" : shortOf(c);
-                const count = c === "All" ? projects.filter((p) => p.featured).length : projects.filter((p) => p.category === c).length;
+                const count = c === "All" ? FEATURED.length : projects.filter((p) => p.category === c).length;
                 return (
                   <button
                     key={c}
@@ -88,8 +91,12 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
           </div>
         </div>
 
-        {/* 3-up showcase · middle column raised, like the reference */}
-        <motion.div layout className="mx-auto mt-16 grid max-w-[1280px] gap-x-8 gap-y-16 md:mt-24 md:grid-cols-3 lg:gap-x-14">
+        {/* 3-up showcase on a liquid-glass stage · middle column raised */}
+        <div className="liquid-stage relative mx-auto mt-16 max-w-[1360px] overflow-hidden rounded-[2.5rem] px-4 pb-14 pt-16 sm:px-8 md:mt-24 md:px-12 md:pb-20 md:pt-24">
+          <span aria-hidden className="liquid-ribbon liquid-ribbon-a" />
+          <span aria-hidden className="liquid-ribbon liquid-ribbon-b" />
+          <span aria-hidden className="liquid-ribbon liquid-ribbon-c" />
+        <motion.div layout className="relative grid gap-x-8 gap-y-12 md:grid-cols-3 lg:gap-x-10">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
               <motion.div
@@ -106,6 +113,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
             ))}
           </AnimatePresence>
         </motion.div>
+        </div>
       </div>
 
       <Spotlight onOpen={onOpen} />
@@ -116,8 +124,8 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
 
 function WorkCard({ project: p, index, big, onOpen }: { project: Project; index: number; big: boolean; onOpen: (p: Project) => void }) {
   return (
-    <button type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className="group block w-full text-left" aria-label={`View project details: ${p.title}`}>
-      <div className={`relative overflow-hidden rounded-2xl bg-paper shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10 ${big ? "aspect-[4/3.3]" : "aspect-[4/3]"}`}>
+    <button type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className="glass group block w-full rounded-[1.75rem] p-2.5 text-left transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5" aria-label={`View project details: ${p.title}`}>
+      <div className={`relative overflow-hidden rounded-[1.25rem] bg-paper ring-1 ring-white/40 ${big ? "aspect-[4/3.3]" : "aspect-[4/3]"}`}>
         <ProjectArt project={p} className="absolute inset-0" />
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5 opacity-0 transition-all duration-500 group-hover:opacity-100 md:translate-y-2 md:group-hover:translate-y-0">
           {p.tools.map((t) => (
@@ -130,11 +138,11 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
           <ArrowUpRight className="h-5 w-5" />
         </span>
       </div>
-      <div className="mt-4 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-1.5">
-        <div className="text-xl font-medium tracking-tight md:text-2xl">
+      <div className="px-2.5 pb-2 pt-4 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-1">
+        <div className="text-lg font-medium leading-snug tracking-tight md:text-xl">
           {String(index + 1).padStart(2, "0")} / {p.title}
         </div>
-        <div className="mt-1 text-sm text-ink/55 md:text-base">
+        <div className="mt-1 text-sm text-ink/60">
           {p.type} · {shortOf(p.category)}
           {p.year ? ` · ${p.year}` : ""}
         </div>
