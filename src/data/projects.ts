@@ -404,14 +404,24 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-website-uiux",
-    title: "BAZNAS Website Redesign",
+    title: "BAZNAS Website 2.0 Redesign",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
-    role: "Graphic Designer",
-    type: "Website UI/UX",
-    description: "UI/UX design for the latest BAZNAS website, focused on making it easy to pay zakat and explore programs.",
+    role: "UI/UX & Graphic Designer",
+    type: "Website UI/UX · Rebrand",
+    description:
+      "Rebranding and UI/UX redesign of the official BAZNAS RI website, designed in Figma: 91 desktop pages covering the homepage, zakat payments, zakat education, programs and their reach, news and public information.",
     tools: ["Figma"],
     year: 2026,
+    challenge: "Make paying zakat and finding programs the first thing anyone can do.",
+    process: [
+      "Restructured the content into clear sections: Zakat, Programs, News & Information, About BAZNAS and the BAZNAS network.",
+      "Designed a homepage that leads with paying zakat and exploring programs.",
+      "Built payment flows for zakat, infak, sedekah, fidyah and online kurban, with a zakat calculator, payment methods, virtual accounts, bank transfer info and payment confirmation.",
+      "Designed 14 program pages and 13 distribution-map pages that show where each program reaches.",
+      "Created reusable components (navbar, footer, 26 button variants, dropdowns and pop-ups) to keep every page consistent.",
+    ],
+    outcome: "91 desktop pages for the new BAZNAS website.",
     art: { bg: "#111111", fg: "#D7F55A", shape: "grid", glyph: "UX" },
   },
   {
