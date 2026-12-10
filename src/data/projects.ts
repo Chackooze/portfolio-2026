@@ -19,7 +19,7 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
   { name: "BAZNAS RI", short: "BAZNAS", items: ["Event Branding", "Program Branding", "Office Branding", "Website UI/UX", "Daily Design"] },
   { name: "Graphic Design", short: "Design", items: ["Branding", "Poster", "Packaging", "Brochure"] },
   { name: "Drawing & Illustration", short: "Drawing", items: ["Character Design", "Illustration", "Sketch"] },
-  { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Redesign", "Interactive Learning", "AR App"] },
+  { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Web App", "Redesign", "Interactive Learning", "AR App"] },
   { name: "3D", short: "3D", items: ["Product Render", "3D Modeling", "3D Animation"] },
   { name: "Video & Motion", short: "Video", items: ["Cinematic", "Short Movie", "Video Clip", "Clip Edit", "2D Animation"] },
 ];
@@ -174,6 +174,33 @@ export const projects: Project[] = [
   },
 
 
+
+  {
+    slug: "framerent-camera-rental",
+    title: "FrameRent: Camera Rental Web App",
+    category: "UI/UX Design",
+    type: "Web App",
+    client: "Group project",
+    year: 2026,
+    description:
+      "A PHP web app for renting cameras and film gear: browse the catalog with live stock per date, pick rental dates, pay online in real time through DOKU (QRIS, e-wallet or virtual account), then pick up the gear with an order code once an admin approves it.",
+    tools: ["PHP", "DOKU Payment", "Auth0"],
+    link: "https://kelompok2rj23b.online/",
+    cover: "/projects/framerent/cover.webp",
+    gallery: [
+      "/projects/framerent/01-landing.webp",
+      "/projects/framerent/02-how-it-works.webp",
+      "/projects/framerent/03-faq.webp",
+      "/projects/framerent/04-login.webp",
+    ],
+    process: [
+      "Pick gear: search the catalog of cameras, lenses, lighting, tripods and grip, with remaining stock shown per item.",
+      "Set dates: choose start and end dates, and stock is calculated for exactly those days.",
+      "Pay online: checkout runs through DOKU with QRIS, e-wallets or virtual accounts, and the order updates as soon as payment lands.",
+      "Pick up: an admin approves the order and the customer shows the order code at pickup.",
+    ],
+    art: { bg: "#111111", fg: "#D7F55A", shape: "circle" },
+  },
 
   /* ─── 3D ─── */
   {

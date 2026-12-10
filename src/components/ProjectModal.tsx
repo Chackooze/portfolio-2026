@@ -205,7 +205,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     )}
                     {project.link && (
                       <a href={project.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink bg-lime px-6 py-3 font-semibold">
-                        {project.link.includes("youtube.com") ? "Watch on YouTube" : "View full project"} <ArrowUpRight className="h-4 w-4" />
+                        {project.link.includes("youtube.com") ? "Watch on YouTube" : project.link.includes("behance.net") ? "View full project" : "Visit live site"} <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
                   </section>
