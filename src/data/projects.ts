@@ -495,35 +495,3 @@ export const projects: Project[] = [
     art: { bg: "#EDEDED", fg: "#111111", shape: "type", glyph: "LED" },
   },
 ];
-
-/** Certificates (newest first) — images live in /public/certs/ */
-export type Certificate = { slug: string; title: string; role: string; issuer: string; date: string; desc: string; image: string };
-
-const cert = (slug: string, title: string, role: string, issuer: string, date: string, desc: string): Certificate => ({
-  slug,
-  title,
-  role,
-  issuer,
-  date,
-  desc,
-  image: `/certs/${slug}.webp`,
-});
-
-export const certificates: Certificate[] = [
-  cert("max-11-2025", "Media Art Exhibition 11", "Event Chair (Ketua Pelaksana)", "HIMA Multimedia, Politeknik Negeri Media Kreatif", "13–14 Nov 2025",
-    "Led the organising committee of the Multimedia department's annual media art exhibition, from planning to the two-day show."),
-  cert("imedia-2025", "Introduction of Multimedia (IMEDIA) 2025", "Field Coordinator Division", "Multimedia Student Association", "23–26 Aug 2025",
-    "Coordinated on-the-ground activities during the four-day orientation for new Multimedia students."),
-  cert("max-1-2024", "Media Art Exhibition 1.0", "Security Division", "HIMA Multimedia", "13–14 Dec 2024",
-    "Kept the first Media Art Exhibition running safely and smoothly as part of the security team."),
-  cert("igdx-2024", "IGDX Career Webinar: Crack the Code", "Participant", "Ministry of Communication & Informatics × Politeknik Negeri Jakarta", "16 Nov 2024",
-    "Career webinar on proven strategies to push a game's store page to the top, part of the Indonesia Game Developer Exchange."),
-  cert("sekolah-eksekutif-2024", "Sekolah Eksekutif 2024", "Participant", "BEM PoliMedia Jakarta", "25–26 Oct 2024",
-    "Two-day leadership and organisational training run by the student executive board."),
-  cert("imedia-2024", "Introduction of Multimedia (IMEDIA) 2024", "Event Division", "Multimedia Student Association", "26–29 Aug 2024",
-    "Helped plan and run the programme of the Multimedia department's new-student orientation."),
-  cert("amuba-2024", "Aksi Multimedia Berbagi (AMUBA) 2024", "Committee", "Himpunan Multimedia", "18 May 2024",
-    "Committee member for the Multimedia association's community charity event."),
-  cert("pkl-urus-izin-2022", "Internship Certificate (PKL)", "Graphic Design Intern · Grade A (90–95)", "PT Urus Izin Indonesia", "8 Apr – 8 Oct 2022",
-    "Six-month vocational internship from SMK Negeri 50 Jakarta, completed with an A grade."),
-];
