@@ -150,14 +150,25 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
 function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
   const [hot, setHot] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const folderRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  // Track the folder itself (not the whole section) so the cards finish rising while the folder is on screen, on phones too
+  const { scrollYProgress } = useScroll({ target: folderRef, offset: ["start end", "end 85%"] });
+  const [small, setSmall] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const set = () => setSmall(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+  const k = reduced ? 0 : small ? 0.45 : 1;
   const picks = [projects[1], projects[3], projects[7], projects[0]].filter(Boolean);
   const ys = [
-    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [200, 0]),
-    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [260, -20]),
-    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [240, -10]),
-    useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [300, 10]),
+    useTransform(scrollYProgress, [0, 1], [200 * k, 0]),
+    useTransform(scrollYProgress, [0, 1], [260 * k, -20 * k]),
+    useTransform(scrollYProgress, [0, 1], [240 * k, -10 * k]),
+    useTransform(scrollYProgress, [0, 1], [300 * k, 10 * k]),
   ];
   const rots = [-9, -3, 4, 10];
 
@@ -168,12 +179,12 @@ function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
         <div className="md:col-span-8">
           <Reveal>
             <span className="inline-block bg-sky px-3 pb-1 text-4xl font-bold tracking-tight md:text-6xl">full</span>
-            <div className="mt-1 font-serif text-[22vw] uppercase leading-[0.8] tracking-[-0.04em] md:text-[11vw] xl:text-[10rem]">Archive</div>
+            <div className="mt-1 font-serif text-[21vw] uppercase leading-[0.8] tracking-[-0.04em] md:text-[11vw] xl:text-[10rem]">Archive</div>
             <div className="mt-1 text-right text-xl text-ink/70 md:pr-[12%] md:text-2xl">Every format, one folder</div>
           </Reveal>
 
           {/* Folder (flat blue file-folder icon) */}
-          <div className="relative mt-10 h-[360px] sm:h-[440px] md:h-[480px]" onPointerLeave={() => setHot(null)}>
+          <div ref={folderRef} className="relative mt-8 h-[280px] sm:h-[420px] md:mt-10 md:h-[480px]" onPointerLeave={() => setHot(null)}>
             {/* back panel with tab */}
             <svg aria-hidden viewBox="0 0 1000 560" preserveAspectRatio="none" className="absolute inset-x-[3%] bottom-0 top-[8%] h-[92%] w-[94%]">
               <path
@@ -185,12 +196,12 @@ function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
             <div aria-hidden className="absolute inset-x-[8%] top-[24%] h-[16%] rounded-2xl bg-paper shadow-[0_2px_0_rgba(0,0,0,0.04)]" />
 
             {/* items */}
-            <div className="absolute inset-x-[7%] bottom-[16%] top-0 flex items-end justify-center">
+            <div className="absolute inset-x-[7%] bottom-[22%] top-0 flex items-end justify-center sm:bottom-[16%]">
               {picks.map((p, i) => {
                 const active = hot === i;
                 const dim = hot !== null && !active;
                 return (
-                  <motion.div key={p.slug} style={{ y: ys[i], zIndex: active ? 5 : 1 }} className="relative -mx-3 w-[27%] shrink-0 sm:-mx-4">
+                  <motion.div key={p.slug} style={{ y: ys[i], zIndex: active ? 5 : 1 }} className="relative -mx-2 w-[29%] shrink-0 sm:-mx-4 sm:w-[27%]">
                     <motion.button
                       type="button"
                       data-cursor="VIEW"
@@ -232,9 +243,9 @@ function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
             </div>
 
             {/* front panel */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-[3%] bottom-0 z-10 h-[46%] overflow-hidden rounded-[28px] bg-[#29BFE3] shadow-[0_-6px_20px_-10px_rgba(17,17,17,0.25)]">
+            <div aria-hidden className="pointer-events-none absolute inset-x-[3%] bottom-0 z-10 h-[40%] overflow-hidden rounded-[20px] sm:h-[46%] sm:rounded-[28px] bg-[#29BFE3] shadow-[0_-6px_20px_-10px_rgba(17,17,17,0.25)]">
               <div className="absolute inset-x-0 top-0 h-[2px] bg-white/40" />
-              <div className="absolute bottom-6 left-8 font-wide text-sm font-extrabold uppercase tracking-[-0.01em] text-white/85 md:text-base">
+              <div className="absolute bottom-4 left-5 font-wide text-xs font-extrabold sm:bottom-6 sm:left-8 sm:text-sm uppercase tracking-[-0.01em] text-white/85 md:text-base">
                 Archive / {projects.length} files
               </div>
             </div>
@@ -243,7 +254,7 @@ function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
 
         <div className="relative z-10 flex flex-col justify-end gap-8 pb-4 md:col-span-4">
           <Reveal>
-            <p className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{projects.length} projects across {categories.length} disciplines: posters, apps, characters, 3D renders and films.</p>
+            <p className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl md:text-4xl">{projects.length} projects across {categories.length} disciplines: posters, apps, characters, 3D renders and films.</p>
             <p className="mt-6 text-lg leading-relaxed text-ink/70">Different formats, one standard: every piece has a job to do, and the design is there to get it done, not just to decorate.</p>
           </Reveal>
           <Button variant="light" onClick={() => scrollToId("archive")} icon={<ArrowUpRight className="h-5 w-5" />} className="self-start px-10 py-5 text-xl">
