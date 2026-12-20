@@ -8,7 +8,7 @@ import ProjectArt from "./ProjectArt";
 import { Button, Eyebrow, Reveal, ease } from "./ui";
 
 // Featured order in "Selected Works" (All tab)
-const FEATURED = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "framerent-camera-rental", "bottle-3d-animation"];
+const FEATURED = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina"];
 
 const shortOf = (c: Category) => categories.find((x) => x.name === c)?.short ?? c;
 
@@ -25,6 +25,9 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
     () => (filter === "All" ? FEATURED.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => !!p) : projects.filter((p) => p.category === filter)),
     [filter],
   );
+
+  // 2-up grid when the count would leave a lone card in a 3-up row
+  const two = list.length % 3 === 1 && list.length <= 4;
 
   return (
     <section id="work" className="relative overflow-hidden pt-20 md:pt-28">
@@ -92,7 +95,10 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         </div>
 
         {/* 3-up showcase · middle column raised, like the reference */}
-        <motion.div layout className="mx-auto mt-16 grid max-w-[1280px] gap-x-8 gap-y-16 md:mt-24 md:grid-cols-3 lg:gap-x-14">
+        <motion.div
+          layout
+          className={`mx-auto mt-16 grid gap-x-8 gap-y-16 md:mt-24 lg:gap-x-14 ${two ? "max-w-[1080px] md:grid-cols-2" : "max-w-[1280px] md:grid-cols-3"}`}
+        >
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
               <motion.div
@@ -102,9 +108,9 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.6, ease }}
-                className={i % 3 === 1 ? "md:-mt-8" : "md:mt-8"}
+                className={two ? (i % 2 === 1 ? "md:mt-16" : "") : i % 3 === 1 ? "md:-mt-8" : "md:mt-8"}
               >
-                <WorkCard project={p} index={projects.indexOf(p)} big={i % 3 === 1} onOpen={onOpen} />
+                <WorkCard project={p} index={projects.indexOf(p)} big={two ? false : i % 3 === 1} onOpen={onOpen} />
               </motion.div>
             ))}
           </AnimatePresence>
