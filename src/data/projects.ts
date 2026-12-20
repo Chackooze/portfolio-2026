@@ -431,18 +431,7 @@ export const projects: Project[] = [
     outcome: "Panen Raya Lumbung Pangan BAZNAS, East Lombok (23 April 2026): 50 hectares of corn, 32 farmers in the program and Rp941 million in zakat-funded support.",
     art: { bg: "#D7F55A", fg: "#111111", shape: "grid", glyph: "LP" },
   },
-  {
-    slug: "baznas-balai-ternak",
-    title: "Balai Ternak BAZNAS",
-    category: "BAZNAS RI",
-    client: "BAZNAS RI",
-    role: "Graphic Designer",
-    type: "Program Branding",
-    description: "Program branding for Balai Ternak BAZNAS, BAZNAS's livestock empowerment program: visual identity and communication materials.",
-    tools: ["Photoshop", "Illustrator"],
-    year: 2026,
-    art: { bg: "#EDEDED", fg: "#111111", shape: "blob", glyph: "BT" },
-  },
+
   {
     slug: "baznas-beasiswa-cendekia",
     title: "Beasiswa Cendekia BAZNAS",
