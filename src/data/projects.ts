@@ -389,6 +389,13 @@ export const projects: Project[] = [
       "/projects/iconz/02-background.webp",
       "/projects/iconz/03-conference.webp",
       "/projects/iconz/04-paper-submission.webp",
+      "/projects/iconz/09-event-stage.webp",
+      "/projects/iconz/12-registration.webp",
+      "/projects/iconz/11-room-sign.webp",
+      "/projects/iconz/13-press.webp",
+      "/projects/iconz/14-journal-launch.webp",
+      "/projects/iconz/15-outlook-signing.webp",
+      "/projects/iconz/10-team.webp",
     ],
     challenge: "One clear mark for a long, layered theme.",
     process: [
