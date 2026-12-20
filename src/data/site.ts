@@ -30,6 +30,7 @@ export const site = {
     { label: "Instagram", href: "https://www.instagram.com/raden.vindra/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/fabianahmadrevindra/" },
     { label: "Behance", href: "https://www.behance.net/fabianrevindra" },
+    { label: "GitHub", href: "https://github.com/Chackooze" },
   ],
 
   // CV path (put the file in /public, e.g. "/cv-revindra.pdf"). Leave empty to hide the button.

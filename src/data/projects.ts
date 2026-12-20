@@ -182,7 +182,7 @@ export const projects: Project[] = [
     year: 2026,
     description:
       "A PHP web app for renting cameras and film gear: browse the catalog with live stock per date, pick rental dates, pay online in real time through DOKU (QRIS, e-wallet or virtual account), then pick up the gear with an order code once an admin approves it.",
-    tools: ["PHP", "DOKU Payment", "Auth0"],
+    tools: ["PHP", "Laravel", "Rust", "DOKU Payment", "Auth0"],
     link: "https://kelompok2rj23b.online/",
     cover: "/projects/framerent/cover.webp",
     gallery: [

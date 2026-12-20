@@ -9,6 +9,7 @@ import { ease } from "./ui";
 const links = [
   { id: "about", label: "About" },
   { id: "work", label: "Works" },
+  { id: "code", label: "Code" },
   { id: "experience", label: "Experience" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },

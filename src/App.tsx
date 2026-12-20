@@ -1,6 +1,7 @@
 import { AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import About from "./components/About";
+import Code from "./components/Code";
 import Contact from "./components/Contact";
 import Cursor from "./components/Cursor";
 import Experience from "./components/Experience";
@@ -70,6 +71,7 @@ export default function App() {
           <Hero ready={!intro} />
           <About />
           <Works onOpen={open} />
+          <Code />
           <Experience onOpen={open} />
           <Services />
           <Contact />
