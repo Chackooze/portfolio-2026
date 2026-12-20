@@ -60,7 +60,7 @@ export default function Services() {
         <h2 className="mt-8 text-center" aria-label="Services and tools">
           <motion.span
             aria-hidden
-            className="wide block text-[15vw] md:text-[9vw] xl:text-[8.6rem]"
+            className="wide block text-[12.5vw] md:text-[9vw] xl:text-[8.6rem]"
             initial={reduced ? false : { opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -70,7 +70,7 @@ export default function Services() {
           </motion.span>
           <span aria-hidden className="mt-2 flex items-center justify-center gap-3 md:gap-5">
             <motion.span
-              className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[14vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
+              className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[10vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
               initial={reduced ? false : { scale: 0, rotate: -30 }}
               whileInView={{ scale: 1, rotate: -6 }}
               viewport={{ once: true }}
@@ -79,7 +79,7 @@ export default function Services() {
               &amp;
             </motion.span>
             <motion.span
-              className="wide text-[15vw] md:text-[9vw] xl:text-[8.6rem]"
+              className="wide text-[11vw] md:text-[9vw] xl:text-[8.6rem]"
               initial={reduced ? false : { opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}

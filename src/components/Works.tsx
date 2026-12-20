@@ -39,10 +39,10 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         <Eyebrow index="02">Selected works</Eyebrow>
 
         {/* Header: script headline + text + filter */}
-        <div className="mt-8 grid gap-10 md:grid-cols-12">
-          <div className="relative md:col-span-5">
+        <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="relative min-w-0 md:col-span-5">
             <motion.h2
-              className="script text-[18vw] leading-[0.82] md:text-[8vw] xl:text-[7.5rem]"
+              className="script text-[18vw] leading-[0.82] md:text-[6.4vw] lg:text-[7.4vw] xl:text-[7.5rem]"
               initial={reduced ? false : { opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -63,7 +63,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
             </motion.span>
           </div>
 
-          <div className="md:col-span-6 md:col-start-7">
+          <div className="min-w-0 md:col-span-6 md:col-start-7">
             <Reveal className="space-y-4 text-lg leading-relaxed text-ink/80 md:text-xl">
               <p>Every project here started from a real brief: a campaign, a product, a classroom, a client. I design to be noticed, but never at the cost of clarity.</p>
               <p>People should get the message in seconds and know exactly where to go next. Pick a discipline below, or open any project for the details.</p>

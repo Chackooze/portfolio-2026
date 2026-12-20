@@ -38,7 +38,7 @@ export default function Contact() {
         <h2 className="mt-8" aria-label="Contact and connect">
           <motion.span
             aria-hidden
-            className="wide block text-[15vw] md:text-[9vw] xl:text-[8.6rem]"
+            className="wide block text-[12.5vw] md:text-[9vw] xl:text-[8.6rem]"
             initial={reduced ? false : { opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -48,7 +48,7 @@ export default function Contact() {
           </motion.span>
           <span aria-hidden className="mt-2 flex items-center gap-3 md:gap-5">
             <motion.span
-              className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[14vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
+              className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[10vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
               initial={reduced ? false : { scale: 0, rotate: -30 }}
               whileInView={{ scale: 1, rotate: -6 }}
               viewport={{ once: true }}
@@ -57,7 +57,7 @@ export default function Contact() {
               &amp;
             </motion.span>
             <motion.span
-              className="wide text-[15vw] md:text-[9vw] xl:text-[8.6rem]"
+              className="wide text-[11vw] md:text-[9vw] xl:text-[8.6rem]"
               initial={reduced ? false : { opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -83,9 +83,9 @@ export default function Contact() {
 
         {/* Rows */}
         <ul className="mt-14 max-w-4xl">
-          <li className="grid grid-cols-[110px_1fr_auto] items-center gap-4 border-b border-ink py-6 md:grid-cols-[220px_1fr_auto]">
-            <span className="text-lg uppercase tracking-wide text-ink/70 md:text-2xl">Email</span>
-            <a href={`mailto:${site.email}`} className="truncate text-xl font-semibold tracking-tight hover:underline md:text-4xl">
+          <li className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-b border-ink py-5 md:grid-cols-[220px_1fr_auto] md:py-6">
+            <span className="col-span-2 text-sm uppercase tracking-wide text-ink/60 md:col-span-1 md:text-2xl md:text-ink/70">Email</span>
+            <a href={`mailto:${site.email}`} className="min-w-0 truncate text-base sm:text-xl font-semibold tracking-tight hover:underline md:text-2xl lg:text-4xl">
               {site.email}
             </a>
             <button
@@ -102,9 +102,9 @@ export default function Contact() {
           </li>
           {site.socials.map((s) => (
             <li key={s.label} className="border-b border-ink">
-              <a href={s.href} target="_blank" rel="noreferrer" className="group grid grid-cols-[110px_1fr_auto] items-center gap-4 py-6 md:grid-cols-[220px_1fr_auto]">
-                <span className="text-lg uppercase tracking-wide text-ink/70 md:text-2xl">{s.label}</span>
-                <span className="truncate text-xl font-semibold tracking-tight underline decoration-1 underline-offset-[6px] transition-transform duration-500 group-hover:translate-x-2 group-hover:decoration-lime group-hover:decoration-4 md:text-4xl">
+              <a href={s.href} target="_blank" rel="noreferrer" className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-5 md:grid-cols-[220px_1fr_auto] md:py-6">
+                <span className="col-span-2 text-sm uppercase tracking-wide text-ink/60 md:col-span-1 md:text-2xl md:text-ink/70">{s.label}</span>
+                <span className="min-w-0 truncate text-base sm:text-xl font-semibold tracking-tight underline decoration-1 underline-offset-[6px] transition-transform duration-500 group-hover:translate-x-2 group-hover:decoration-lime group-hover:decoration-4 md:text-2xl lg:text-4xl">
                   {handle(s.href)}
                 </span>
                 <ArrowUpRight className="h-6 w-6 transition-transform duration-500 group-hover:rotate-45" />

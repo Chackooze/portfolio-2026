@@ -52,7 +52,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
         <span aria-hidden className="mt-6 block overflow-hidden px-[0.1em] md:mt-10">
           <motion.span
-            className="script block pb-[0.08em] text-[10vw] leading-[1] md:text-[min(5.2vw,4.75rem)]"
+            className="script block whitespace-nowrap pb-[0.08em] text-[9vw] leading-[1] md:text-[min(5.2vw,4.75rem)]"
             {...line(0.35)}
           >
             {site.fullName}
