@@ -433,16 +433,28 @@ export const projects: Project[] = [
   },
 
   {
-    slug: "baznas-beasiswa-cendekia",
-    title: "Beasiswa Cendekia BAZNAS",
+    slug: "baznas-membasuh-luka-palestina",
+    title: "Membasuh Luka Palestina",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
     role: "Graphic Designer",
     type: "Program Branding",
-    description: "Program branding for Beasiswa Cendekia BAZNAS, BAZNAS's scholarship program: visual identity and campaign materials.",
+    description:
+      "Program branding for Membasuh Luka Palestina, BAZNAS's humanitarian aid for Palestine: the BAZNAS for Palestine Qurbani can label, roll-up banners, donor cards and Ramadan food-package labels, used on the ground in Gaza.",
     tools: ["Photoshop", "Illustrator"],
     year: 2026,
-    art: { bg: "#111111", fg: "#FFFFFF", shape: "stripes", glyph: "BC" },
+    cover: "/projects/palestine/01-can-distribution.webp",
+    gallery: [
+      "/projects/palestine/00-can-label.webp",
+      "/projects/palestine/01-can-distribution.webp",
+      "/projects/palestine/02-can-handover.webp",
+      "/projects/palestine/03-beneficiary-cans.webp",
+      "/projects/palestine/04-banner-family.webp",
+      "/projects/palestine/05-banner-handover.webp",
+      "/projects/palestine/06-banner-portrait.webp",
+      "/projects/palestine/07-ramadan-food-packages.webp",
+    ],
+    art: { bg: "#111111", fg: "#FFFFFF", shape: "stripes", glyph: "MLP" },
   },
   {
     slug: "baznas-office-branding",
