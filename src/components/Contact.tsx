@@ -33,7 +33,7 @@ export default function Contact() {
       <Splatter className="-right-20 bottom-40 h-[28rem] w-[28rem] md:h-[40rem] md:w-[40rem]" seed={61} density={40} />
 
       <div className="wrap relative">
-        <Eyebrow index="05">Contact</Eyebrow>
+        <Eyebrow index="04">Contact</Eyebrow>
 
         <h2 className="mt-8" aria-label="Contact and connect">
           <motion.span

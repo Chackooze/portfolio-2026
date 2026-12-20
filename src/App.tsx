@@ -4,7 +4,6 @@ import About from "./components/About";
 import Code from "./components/Code";
 import Contact from "./components/Contact";
 import Cursor from "./components/Cursor";
-import Experience from "./components/Experience";
 import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Nav from "./components/Nav";
@@ -72,7 +71,6 @@ export default function App() {
           <About />
           <Works onOpen={open} />
           <Code />
-          <Experience onOpen={open} />
           <Services />
           <Contact />
         </main>

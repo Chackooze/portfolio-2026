@@ -56,7 +56,7 @@ export default function Services() {
       <Splatter className="left-[8%] top-[18%] h-60 w-60" seed={51} density={16} />
 
       <div className="wrap relative">
-        <Eyebrow index="04">Services</Eyebrow>
+        <Eyebrow index="03">Services</Eyebrow>
         <h2 className="mt-8 text-center" aria-label="Services and tools">
           <motion.span
             aria-hidden
