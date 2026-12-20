@@ -37,7 +37,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       </h1>
 
       {/* Full-width PORTFOLIO wordmark */}
-      <motion.div style={{ y: textY }} className="wrap relative flex min-h-[60svh] items-center justify-center py-12 md:min-h-[calc(100svh-6rem)]">
+      <motion.div style={{ y: textY }} className="wrap relative flex min-h-[60svh] flex-col items-center justify-center py-12 md:min-h-[calc(100svh-6rem)]">
         <div className="relative w-full">
           <Scribble className="absolute -left-[2%] top-[-12%] h-[124%] w-[104%]" delay={0.9} />
           <div aria-hidden className="wide relative whitespace-nowrap text-center text-[22vw] leading-[0.9] md:text-[min(12.3vw,11rem)]">
@@ -50,6 +50,14 @@ export default function Hero({ ready }: { ready: boolean }) {
             </span>
           </div>
         </div>
+        <span aria-hidden className="mt-6 block overflow-hidden px-[0.1em] md:mt-10">
+          <motion.span
+            className="wide block pr-[0.06em] text-[16vw] leading-[0.9] text-transparent [-webkit-text-stroke:2px_#111] md:text-[min(7vw,6.25rem)]"
+            {...line(0.35)}
+          >
+            {site.year}
+          </motion.span>
+        </span>
       </motion.div>
 
       {/* Bottom row */}
