@@ -138,7 +138,6 @@ export default function Services() {
             );
           })}
         </ul>
-        <p className="mt-6 text-ink/60">*Need one person who can move between disciplines in the same project? That&apos;s exactly where I&apos;m most useful.</p>
       </div>
 
       <div className="relative mt-20 rotate-1 bg-lime py-3">

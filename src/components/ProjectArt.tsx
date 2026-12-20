@@ -42,9 +42,13 @@ export default function ProjectArt({
             src={project.cover}
             alt={`${project.title} · ${project.type}`}
             loading={eager ? "eager" : "lazy"}
-            onError={(e) => {
+            onLoad={(e) => {
+              // YouTube serves a 120x90 grey placeholder when maxres is missing
               const el = e.currentTarget;
-              if (el.src.includes("maxresdefault")) el.src = el.src.replace("maxresdefault", "hqdefault");
+              if (el.src.includes("maxresdefault") && el.naturalWidth <= 120) ytFallback(el);
+            }}
+            onError={(e) => {
+              if (e.currentTarget.src.includes("maxresdefault")) ytFallback(e.currentTarget);
             }}
             decoding="async"
             className="h-full w-full object-cover"
@@ -118,4 +122,10 @@ function Placeholder({ project }: { project: Project }) {
       )}
     </svg>
   );
+}
+
+/* sddefault is 4:3 with black bars around 16:9 video: zoom in to crop them */
+function ytFallback(el: HTMLImageElement) {
+  el.src = el.src.replace("maxresdefault", "sddefault");
+  el.style.transform = "scale(1.34)";
 }
