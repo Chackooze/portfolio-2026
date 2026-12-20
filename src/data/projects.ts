@@ -414,9 +414,21 @@ export const projects: Project[] = [
     client: "BAZNAS RI",
     role: "Graphic Designer",
     type: "Program Branding",
-    description: "Program branding for Lumbung Pangan BAZNAS, BAZNAS's food security program: visual identity and communication materials.",
+    description:
+      "Program branding for Lumbung Pangan BAZNAS, BAZNAS's food security program, shown here at the Panen Raya corn harvest in East Lombok: event backdrop, roll-up banners, farmer shirts and the symbolic aid board, all in one green identity.",
     tools: ["Photoshop", "Illustrator"],
     year: 2026,
+    cover: "/projects/lumbung/02-farmers-group.webp",
+    gallery: [
+      "/projects/lumbung/01-harvest-officials.webp",
+      "/projects/lumbung/02-farmers-group.webp",
+      "/projects/lumbung/03-farmers-corn.webp",
+      "/projects/lumbung/04-field-talk.webp",
+      "/projects/lumbung/05-harvest.webp",
+      "/projects/lumbung/06-handover.webp",
+      "/projects/lumbung/07-speech.webp",
+    ],
+    outcome: "Panen Raya Lumbung Pangan BAZNAS, East Lombok (23 April 2026): 50 hectares of corn, 32 farmers in the program and Rp941 million in zakat-funded support.",
     art: { bg: "#D7F55A", fg: "#111111", shape: "grid", glyph: "LP" },
   },
   {
