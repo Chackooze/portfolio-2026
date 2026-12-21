@@ -57,6 +57,24 @@ def img(path: str, width: int = 1500) -> str | None:
     return dst.as_uri()
 
 
+def faded_photo() -> str:
+    """Profile cutout with the bottom fade baked into its alpha (CSS masks leave a hairline in print)."""
+    dst = TMP / "profile_fade.png"
+    im = Image.open(PUB / site["photo"].lstrip("/")).convert("RGBA")
+    w, h = im.size
+    a = im.getchannel("A")
+    grad = Image.new("L", (1, h))
+    for y in range(h):
+        t = (y / h - 0.55) / (0.92 - 0.55)
+        grad.putpixel((0, y), int(255 * max(0.0, min(1.0, 1 - t))))
+    from PIL import ImageChops
+    im.putalpha(ImageChops.multiply(a, grad.resize((w, h))))
+    im = im.crop((0, 0, w, int(h * 0.93)))
+    im.thumbnail((1100, 1600))
+    im.save(dst)
+    return dst.as_uri()
+
+
 def font(family: str, file: str, weight: int, style: str = "normal") -> str:
     p = FONTS / family / "files" / file
     return f"@font-face{{font-family:'{family}';src:url('{p.as_uri()}') format('woff2');font-weight:{weight};font-style:{style}}}"
@@ -94,7 +112,7 @@ a{color:inherit}
 .cover .blob{position:absolute;border-radius:50%;filter:blur(60px);background:#CFEAF9}
 
 /* about */
-.about .photo{position:absolute;left:96px;top:110px;width:580px;height:860px;object-fit:contain;object-position:center top;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
+.about .photo{position:absolute;left:110px;top:100px;width:560px;height:auto}
 .about .txt{position:absolute;left:740px;top:120px;right:96px}
 .about h2{font-size:110px;line-height:.95}
 .about h2 .script{text-transform:none;font-size:1.05em;letter-spacing:0}
@@ -181,7 +199,7 @@ exp_html = "".join(
 )
 edu_html = "".join(f'<div class="exp"><b>{e(x["school"])}</b><div>{e(x["program"])} · {e(x["period"])}</div></div>' for x in education)
 add(f"""<section class="page about">
-<img class="photo" src="{img(site["photo"], 1100)}">
+<img class="photo" src="{faded_photo()}">
 <div class="txt">
 <div class="label"><span class="dot"></span>About</div>
 <h2 class="wide" style="margin-top:28px">Hello, I'm <span class="script">Revindra.</span></h2>
