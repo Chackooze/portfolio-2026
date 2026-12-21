@@ -14,10 +14,10 @@ export default {
         bone: "#F4F5F1",
       },
       fontFamily: {
-        display: ['"Unbounded"', "Arial Black", "sans-serif"],
-        wide: ['"Unbounded"', "Arial Black", "sans-serif"],
+        display: ['"Geist"', "Arial", "sans-serif"],
+        wide: ['"Geist"', "Arial", "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", "serif"],
-        sans: ['"Inter Tight"', "system-ui", "sans-serif"],
+        sans: ['"Geist"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       letterSpacing: { tightest: "-0.06em" },

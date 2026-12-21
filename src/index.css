@@ -5,7 +5,7 @@
 @layer base {
   html {
     @apply bg-bone text-ink antialiased;
-    font-family: "Inter Tight", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
   html.lenis, html.lenis body { height: auto; }
@@ -32,7 +32,7 @@
   .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-mute; }
   .mono { @apply font-mono; }
   /* heavy, wide display face (like the reference "PORTFOLIO") */
-  .wide { @apply font-wide font-black uppercase leading-[0.86] tracking-[-0.04em]; }
+  .wide { @apply font-wide font-extrabold uppercase leading-[0.86] tracking-[-0.055em]; }
   .script { @apply font-serif italic font-normal normal-case tracking-[-0.01em]; }
   .serif-i { @apply font-serif italic font-normal normal-case tracking-normal; }
   .anton { @apply font-wide font-extrabold leading-[0.95] tracking-[-0.03em]; }

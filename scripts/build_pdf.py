@@ -63,20 +63,20 @@ def font(family: str, file: str, weight: int, style: str = "normal") -> str:
 
 
 CSS = (
-    font("unbounded", "unbounded-latin-800-normal.woff2", 800)
-    + font("unbounded", "unbounded-latin-500-normal.woff2", 500)
-    + font("inter-tight", "inter-tight-latin-400-normal.woff2", 400)
-    + font("inter-tight", "inter-tight-latin-600-normal.woff2", 600)
+    font("geist", "geist-latin-800-normal.woff2", 800)
+    + font("geist", "geist-latin-500-normal.woff2", 500)
+    + font("geist", "geist-latin-400-normal.woff2", 400)
+    + font("geist", "geist-latin-600-normal.woff2", 600)
     + font("instrument-serif", "instrument-serif-latin-400-italic.woff2", 400, "italic")
     + """
 @page{size:1920px 1080px;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#F4F5F1;color:#111;font-family:'inter-tight',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#F4F5F1;color:#111;font-family:'geist',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;background:#F4F5F1}
 .page:last-child{page-break-after:auto}
-.wide{font-family:'unbounded',sans-serif;font-weight:800;letter-spacing:-0.03em;text-transform:uppercase}
+.wide{font-family:'geist',sans-serif;font-weight:800;letter-spacing:-0.055em;text-transform:uppercase}
 .script{font-family:'instrument-serif',serif;font-style:italic;font-weight:400}
-.label{font-family:'unbounded',sans-serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.label{font-family:'geist',sans-serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#D7F55A;box-shadow:0 0 0 1.5px #111;margin-right:12px;vertical-align:1px}
 .chip{display:inline-block;border:1.5px solid #111;border-radius:999px;padding:8px 18px;font-size:19px;margin:0 8px 10px 0}
 .foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;justify-content:space-between;color:#111a;font-size:16px}
@@ -85,8 +85,8 @@ a{color:inherit}
 
 /* cover */
 .cover .marq{position:absolute;top:0;left:0;right:0;height:56px;background:#D7F55A;display:flex;align-items:center;gap:34px;padding-left:40px;white-space:nowrap}
-.cover .marq span{font-family:'unbounded';font-weight:500;font-size:16px;letter-spacing:.1em}
-.cover .word{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:232px;line-height:.9}
+.cover .marq span{font-family:'geist';font-weight:500;font-size:16px;letter-spacing:.1em}
+.cover .word{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:300px;line-height:.88}
 .cover .o{color:#D7F55A;-webkit-text-stroke:5px #111}
 .cover .ring{position:absolute;left:210px;top:262px;width:1500px;height:300px;border:9px solid #7CC3EE;border-radius:50%;transform:rotate(-4deg)}
 .cover .name{position:absolute;left:0;right:0;top:610px;text-align:center;font-size:118px}
@@ -118,8 +118,8 @@ a{color:inherit}
 .proj .media.contain img{object-fit:contain}
 .proj .side{position:absolute;left:96px;top:96px;width:600px;bottom:96px;display:flex;flex-direction:column}
 .proj .tag{display:inline-block;background:#111;color:#F4F5F1;border-radius:999px;padding:8px 18px;margin-bottom:28px;font-size:13px}
-.proj .idx{font-family:'unbounded';font-weight:500;font-size:16px;color:#1118;margin-bottom:10px}
-.proj h2{font-family:'unbounded';font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-0.03em}
+.proj .idx{font-family:'geist';font-weight:500;font-size:16px;color:#1118;margin-bottom:10px}
+.proj h2{font-family:'geist';font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-0.03em}
 .proj .type{font-size:22px;color:#111a;margin-top:12px}
 .proj .desc{font-size:23px;line-height:1.45;margin-top:30px}
 .proj dl{margin-top:auto;display:grid;grid-template-columns:120px 1fr;gap:10px 18px;font-size:19px;border-top:1.5px solid #111;padding-top:22px}
@@ -129,7 +129,7 @@ a{color:inherit}
 
 /* gallery */
 .gal .hd{position:absolute;left:96px;top:70px;right:96px;display:flex;justify-content:space-between;align-items:baseline}
-.gal .hd h3{font-family:'unbounded';font-weight:800;font-size:34px;letter-spacing:-0.03em}
+.gal .hd h3{font-family:'geist';font-weight:800;font-size:34px;letter-spacing:-0.03em}
 .gal .grid{position:absolute;left:96px;right:96px;top:150px;bottom:96px;display:grid;gap:20px}
 .gal .grid div{border-radius:22px;overflow:hidden;background:#E9EBE4}
 .gal .grid img{width:100%;height:100%;object-fit:cover;display:block}

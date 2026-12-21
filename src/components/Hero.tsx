@@ -40,7 +40,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       <motion.div style={{ y: textY }} className="wrap relative flex min-h-[60svh] flex-col items-center justify-center py-12 md:min-h-[calc(100svh-6rem)]">
         <div className="relative w-full">
           <Scribble className="absolute -left-[2%] top-[-12%] h-[124%] w-[104%]" delay={0.9} />
-          <div aria-hidden className="wide relative whitespace-nowrap text-center text-[22vw] leading-[0.9] md:text-[min(12.3vw,11rem)]">
+          <div aria-hidden className="wide relative whitespace-nowrap text-center text-[26vw] leading-[0.88] md:text-[min(15.5vw,14rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
               <motion.span className="block" {...line(0.15)}>
                 P<span className="text-lime [-webkit-text-stroke:2px_#111]">O</span>RT

@@ -53,7 +53,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               <span className="pl-[0.4em]">remembered</span>
             </motion.h2>
             <motion.span
-              className="wide absolute -bottom-4 right-0 bg-ink px-3 py-2 text-lg text-paper md:right-[-4%] md:text-2xl"
+              className="wide relative mt-5 inline-block bg-ink px-3 py-2 text-lg text-paper md:absolute md:-bottom-4 md:right-[-4%] md:mt-0 md:text-2xl"
               initial={reduced ? false : { opacity: 0, rotate: 8, scale: 0.8 }}
               whileInView={{ opacity: 1, rotate: -3, scale: 1 }}
               viewport={{ once: true }}
