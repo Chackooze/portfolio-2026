@@ -4,14 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#111111",
-        paper: "#FFFFFF",
-        mute: "#6F6F6F",
-        line: "#E6E6E6",
+        // themed (light/dark) via CSS variables in index.css
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        mute: "rgb(var(--mute) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        sky: "rgb(var(--sky) / <alpha-value>)",
+        bone: "rgb(var(--bone) / <alpha-value>)",
+        night: "rgb(var(--night) / <alpha-value>)",
+        // fixed
         lime: "#D7F55A",
-        sky: "#CFEAF9",
         skyd: "#7CC3EE",
-        bone: "#F4F5F1",
+        chalk: "#F4F5F1",
+        coal: "#111111",
       },
       fontFamily: {
         display: ['"Geist"', "Arial", "sans-serif"],

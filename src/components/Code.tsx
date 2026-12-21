@@ -5,15 +5,15 @@ import { ease } from "./ui";
 export default function Code() {
   const reduced = useReducedMotion();
   return (
-    <section id="code" className="relative bg-ink py-20 text-paper md:py-28">
+    <section id="code" className="layer relative bg-night py-20 text-chalk md:py-28">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="label text-paper/50">Code / GitHub</div>
+            <div className="label text-chalk/50">Code / GitHub</div>
             <h2 className="wide mt-4 text-[12vw] leading-[0.9] md:text-[6.5vw] xl:text-[6rem]">
               I also <span className="script text-lime">build</span> it.
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-paper/70">
+            <p className="mt-5 max-w-xl text-lg text-chalk/70">
               Designs that ship as working code: web apps, payment flows, automations and mobile apps.
             </p>
           </div>
@@ -21,7 +21,7 @@ export default function Code() {
             href={githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-semibold transition-colors hover:bg-lime hover:text-ink"
+            className="inline-flex items-center gap-3 rounded-full border border-chalk/40 px-6 py-3 font-semibold transition-colors hover:bg-lime hover:text-coal"
           >
             <GitHubIcon /> github.com/Chackooze ↗
           </a>
@@ -36,15 +36,15 @@ export default function Code() {
               viewport={{ once: true, margin: "-10% 0px" }}
               transition={{ duration: 0.6, ease, delay: (i % 3) * 0.08 }}
             >
-              <div className="group flex h-full flex-col rounded-[1.75rem] border border-paper/15 bg-paper/[0.04] p-6 transition-colors hover:border-lime">
-                <div className="label flex items-center gap-2 text-paper/50">
+              <div className="group flex h-full flex-col rounded-[1.75rem] border border-chalk/15 bg-chalk/[0.04] p-6 transition-colors hover:border-lime">
+                <div className="label flex items-center gap-2 text-chalk/50">
                   <GitHubIcon size={14} /> Chackooze/{r.name}
                 </div>
                 <h3 className="mt-5 text-2xl font-bold tracking-tight">{r.title}</h3>
-                <p className="mt-2 leading-snug text-paper/70">{r.desc}</p>
+                <p className="mt-2 leading-snug text-chalk/70">{r.desc}</p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {r.stack.map((s) => (
-                    <li key={s} className="rounded-full bg-paper/10 px-3 py-1 text-sm">{s}</li>
+                    <li key={s} className="rounded-full bg-chalk/10 px-3 py-1 text-sm">{s}</li>
                   ))}
                 </ul>
                 <div className="mt-auto flex gap-5 pt-6 font-semibold">

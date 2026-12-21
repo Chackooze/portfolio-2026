@@ -49,7 +49,7 @@ export default function Services() {
   const all = toolGroups.flatMap((g) => g.tools);
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="services" className="relative overflow-hidden pt-20 md:pt-28">
+    <section id="services" className="layer relative overflow-hidden bg-bone pt-20 md:pt-28">
       <BgWords rows={3} />
       <StarBurst className="absolute -left-24 top-10 h-80 w-80 opacity-70" color="#CFEAF9" />
       <StarBurst className="absolute -right-24 top-1/3 h-96 w-96 opacity-70" color="#CFEAF9" />

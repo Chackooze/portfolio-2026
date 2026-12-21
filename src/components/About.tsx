@@ -63,7 +63,7 @@ export default function About() {
   const years = new Date().getFullYear() - site.since;
 
   return (
-    <section id="about" className="relative overflow-hidden py-20 md:py-28">
+    <section id="about" className="relative overflow-hidden bg-bone py-20 md:py-28">
       <BgWords rows={4} />
       <div className="wrap relative">
         <Eyebrow index="01">About</Eyebrow>

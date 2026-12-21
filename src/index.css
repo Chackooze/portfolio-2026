@@ -3,11 +3,32 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --ink: 17 17 17;
+    --paper: 255 255 255;
+    --bone: 244 245 241;
+    --mute: 111 111 111;
+    --line: 230 230 230;
+    --sky: 207 234 249;
+    --night: 17 17 17;
+    color-scheme: light;
+  }
+  :root.dark {
+    --ink: 240 239 233;
+    --paper: 24 24 22;
+    --bone: 13 13 12;
+    --mute: 150 150 144;
+    --line: 44 44 41;
+    --sky: 28 48 62;
+    --night: 26 26 24;
+    color-scheme: dark;
+  }
   html {
     @apply bg-bone text-ink antialiased;
     font-family: "Geist", system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
+  html { transition: background-color .4s ease, color .4s ease; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
@@ -15,7 +36,7 @@
   ::selection { background: #d7f55a; color: #111; }
 
   :focus-visible {
-    outline: 2px solid #111;
+    outline: 2px solid rgb(var(--ink));
     outline-offset: 2px;
     box-shadow: 0 0 0 5px #d7f55a;
   }
@@ -76,3 +97,29 @@
   }
 }
 
+
+/* ---------- dark mode: anything sitting on lime keeps dark text ---------- */
+.dark .bg-lime,
+.dark .bg-lime :where(*:not(.bg-ink):not(.bg-paper)),
+.dark [class*="hover:bg-lime"]:hover,
+.dark [class*="hover:bg-lime"]:hover * { color: #111 !important; }
+.dark img { filter: none; }
+
+/* ---------- theme switch: circular reveal ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 9999; }
+
+/* ---------- layered sections: next section slides over, this one sinks ---------- */
+.layer { position: sticky; z-index: 1; --p: 0; transform: scale(calc(1 - var(--p) * .07)); will-change: transform; }
+.layer.lifted { border-radius: 40px; overflow: hidden; }
+.layer > .veil { position: absolute; inset: 0; z-index: 30; border-radius: inherit; background: #000; opacity: calc(var(--p) * .45); pointer-events: none; }
+.layer.covered { visibility: hidden; }
+.layer-over { position: relative; z-index: 2; }
+@media (max-width: 767px) {
+  .layer { transform: none; }
+  .layer.lifted { border-radius: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer { position: relative; transform: none; }
+  .layer > .veil { display: none; }
+}

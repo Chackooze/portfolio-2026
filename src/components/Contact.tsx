@@ -28,7 +28,7 @@ export default function Contact() {
   const handle = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
   return (
-    <section id="contact" className="relative overflow-hidden pt-20 md:pt-28">
+    <section id="contact" className="relative overflow-hidden bg-bone pt-20 md:pt-28">
       <BgWords rows={4} />
       <Splatter className="-right-20 bottom-40 h-[28rem] w-[28rem] md:h-[40rem] md:w-[40rem]" seed={61} density={40} />
 

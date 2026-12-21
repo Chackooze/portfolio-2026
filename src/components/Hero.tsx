@@ -27,7 +27,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   });
 
   return (
-    <section ref={ref} id="top" className="relative overflow-hidden">
+    <section ref={ref} id="top" className="layer relative overflow-hidden bg-bone">
       <BgWords rows={3} />
       <Splatter className="left-[-4%] top-[6%] h-72 w-72 md:h-[26rem] md:w-[26rem]" seed={7} />
       <Splatter className="bottom-[22%] right-[-6%] h-80 w-80 md:h-[30rem] md:w-[30rem]" seed={11} />
@@ -61,7 +61,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         <motion.a
           href={site.pdfUrl}
           download
-          className="label mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-paper transition-colors hover:bg-lime hover:text-ink md:mt-8"
+          className="label mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-paper transition-colors hover:bg-lime hover:text-coal md:mt-8"
           initial={reduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.6 }}

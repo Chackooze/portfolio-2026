@@ -92,7 +92,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                       ref={closeRef}
                       type="button"
                       onClick={onClose}
-                      className="group mr-3 flex items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-lime hover:text-ink"
+                      className="group mr-3 flex items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-lime hover:text-coal"
                     >
                       <span className="hidden sm:inline">Close</span>
                       <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" />
@@ -220,7 +220,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     className="group sticky bottom-0 z-10 block w-full overflow-hidden border-t border-ink bg-ink py-4 text-left text-paper shadow-[0_-12px_30px_-12px_rgba(17,17,17,0.45)] md:py-5"
                   >
                     <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
-                    <div className="relative flex items-center justify-between gap-6 pad group-hover:text-ink">
+                    <div className="relative flex items-center justify-between gap-6 pad group-hover:text-coal">
                       <div>
                         <div className="label opacity-60">Next project</div>
                         <div className="wide mt-1 text-lg transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-3 md:text-xl">

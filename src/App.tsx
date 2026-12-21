@@ -14,6 +14,7 @@ import { projects, type Project } from "./data/projects";
 import { site } from "./data/site";
 import { Marquee } from "./components/ui";
 import { initSmoothScroll, lockScroll } from "./lib/scroll";
+import { initLayers } from "./lib/layers";
 
 const HASH = "#/work/";
 const fromHash = () =>
@@ -25,6 +26,8 @@ export default function App() {
   const [active, setActive] = useState<Project | null>(fromHash);
 
   useEffect(() => initSmoothScroll(!!reduced), [reduced]);
+  // stacked-section overlay effect (after the intro, once layout is final)
+  useEffect(() => (intro ? undefined : initLayers()), [intro]);
 
   // Deep link: #/work/<slug> · bisa dibagikan & tombol back menutup modal
   useEffect(() => {
