@@ -94,7 +94,7 @@ a{color:inherit}
 .cover .blob{position:absolute;border-radius:50%;filter:blur(60px);background:#CFEAF9}
 
 /* about */
-.about .photo{position:absolute;left:96px;top:120px;width:560px;height:700px;object-fit:cover;border-radius:36px;background:#CFEAF9}
+.about .photo{position:absolute;left:96px;top:110px;width:580px;height:860px;object-fit:contain;object-position:center top;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
 .about .txt{position:absolute;left:740px;top:120px;right:96px}
 .about h2{font-size:110px;line-height:.95}
 .about h2 .script{text-transform:none;font-size:1.05em;letter-spacing:0}
