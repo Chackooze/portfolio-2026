@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
 import { scrollToId, lockScroll } from "../lib/scroll";
@@ -76,6 +76,15 @@ export default function Nav() {
             {site.statusShort}
           </span>
           <a
+            href={site.pdfUrl}
+            download
+            aria-label="Download portfolio PDF"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold ring-1 ring-ink transition-colors hover:bg-lime lg:px-4"
+          >
+            <Download className="h-4 w-4" />
+            <span className="hidden lg:inline">PDF</span>
+          </a>
+          <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
@@ -132,7 +141,10 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <div className="mt-auto flex items-center justify-between bg-lime px-5 py-4">
+            <a href={site.pdfUrl} download className="mx-5 mb-5 mt-auto flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-4 font-semibold text-paper">
+              <Download className="h-4 w-4" /> Download portfolio PDF
+            </a>
+            <div className="flex items-center justify-between bg-lime px-5 py-4">
               <span className="label">{site.statusShort}</span>
               <a href={`mailto:${site.email}`} className="label">
                 {site.email}

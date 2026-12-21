@@ -35,6 +35,8 @@ export const site = {
 
   // CV path (put the file in /public, e.g. "/cv-revindra.pdf"). Leave empty to hide the button.
   cvUrl: "",
+  /** Built by scripts/build_pdf.py */
+  pdfUrl: "/Fabian-Ahmad-Revindra-Portfolio-2027.pdf",
 
   // Profile photo (put it in /public, e.g. "/profile.jpg"). Leave empty for a placeholder.
   photo: "/profile.webp",

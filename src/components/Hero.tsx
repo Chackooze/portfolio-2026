@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { useRef } from "react";
 import { disciplines, site } from "../data/site";
 import { useClock } from "../lib/hooks";
@@ -58,6 +58,16 @@ export default function Hero({ ready }: { ready: boolean }) {
             {site.fullName}
           </motion.span>
         </span>
+        <motion.a
+          href={site.pdfUrl}
+          download
+          className="label mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-paper transition-colors hover:bg-lime hover:text-ink md:mt-8"
+          initial={reduced ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease, delay: 0.6 }}
+        >
+          <Download className="h-4 w-4" /> Download portfolio PDF
+        </motion.a>
       </motion.div>
 
       {/* Bottom row */}

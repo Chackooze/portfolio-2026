@@ -117,6 +117,9 @@ export default function Contact() {
           <Button variant="dark" href={`mailto:${site.email}?subject=${subject}`} icon={<ArrowUpRight className="h-4 w-4" />}>
             Start a project
           </Button>
+          <Button variant="light" href={site.pdfUrl} download icon={<Download className="h-4 w-4" />}>
+            Portfolio PDF
+          </Button>
           {site.cvUrl && (
             <Button variant="light" href={site.cvUrl} download icon={<Download className="h-4 w-4" />}>
               Download CV

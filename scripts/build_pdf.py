@@ -1,0 +1,280 @@
+"""
+Build public/Fabian-Ahmad-Revindra-Portfolio-2027.pdf from the site data.
+
+    npx esbuild src/data/projects.ts src/data/site.ts src/data/experience.ts \
+        --outdir=/tmp/pdf/data --format=esm
+    node scripts/dump_data.mjs          # -> /tmp/pdf/data.json
+    python3 scripts/build_pdf.py        # needs Pillow + Playwright (chromium)
+
+Pages are 16:9 landscape (1920x1080 CSS px) so the PDF reads like a deck.
+"""
+import html
+import json
+import os
+from pathlib import Path
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+PUB = ROOT / "public"
+TMP = Path("/tmp/pdf")
+IMG = TMP / "img"
+OUT = PUB / "Fabian-Ahmad-Revindra-Portfolio-2027.pdf"
+FONTS = ROOT / "node_modules/@fontsource"
+
+data = json.loads((TMP / "data.json").read_text())
+site, projects = data["site"], data["projects"]
+experiences, education = data["experiences"], data["education"]
+
+ORDER = ["BAZNAS RI", "UI/UX Design", "3D", "Graphic Design", "Drawing & Illustration", "Video & Motion"]
+FEATURED = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina"]
+MAX_GALLERY = 6
+
+e = html.escape
+
+
+def img(path: str, width: int = 1500) -> str | None:
+    """Local /public image -> compressed JPEG file URL (None for remote/missing)."""
+    if not path or not path.startswith("/"):
+        return None
+    src = PUB / path.lstrip("/")
+    if not src.exists():
+        return None
+    IMG.mkdir(parents=True, exist_ok=True)
+    dst = IMG / (path.strip("/").replace("/", "__").rsplit(".", 1)[0] + f"_{width}.jpg")
+    if not dst.exists():
+        im = Image.open(src)
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            bg = Image.new("RGB", im.size, (244, 245, 241))
+            bg.paste(im, mask=im.split()[-1])
+            im = bg
+        else:
+            im = im.convert("RGB")
+        im.thumbnail((width, width))
+        im.save(dst, "JPEG", quality=74, optimize=False, progressive=True)
+    return dst.as_uri()
+
+
+def font(family: str, file: str, weight: int, style: str = "normal") -> str:
+    p = FONTS / family / "files" / file
+    return f"@font-face{{font-family:'{family}';src:url('{p.as_uri()}') format('woff2');font-weight:{weight};font-style:{style}}}"
+
+
+CSS = (
+    font("unbounded", "unbounded-latin-800-normal.woff2", 800)
+    + font("unbounded", "unbounded-latin-500-normal.woff2", 500)
+    + font("inter-tight", "inter-tight-latin-400-normal.woff2", 400)
+    + font("inter-tight", "inter-tight-latin-600-normal.woff2", 600)
+    + font("instrument-serif", "instrument-serif-latin-400-italic.woff2", 400, "italic")
+    + """
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#F4F5F1;color:#111;font-family:'inter-tight',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;background:#F4F5F1}
+.page:last-child{page-break-after:auto}
+.wide{font-family:'unbounded',sans-serif;font-weight:800;letter-spacing:-0.03em;text-transform:uppercase}
+.script{font-family:'instrument-serif',serif;font-style:italic;font-weight:400}
+.label{font-family:'unbounded',sans-serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#D7F55A;box-shadow:0 0 0 1.5px #111;margin-right:12px;vertical-align:1px}
+.chip{display:inline-block;border:1.5px solid #111;border-radius:999px;padding:8px 18px;font-size:19px;margin:0 8px 10px 0}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;justify-content:space-between;color:#111a;font-size:16px}
+.foot .label{font-size:13px}
+a{color:inherit}
+
+/* cover */
+.cover .marq{position:absolute;top:0;left:0;right:0;height:56px;background:#D7F55A;display:flex;align-items:center;gap:34px;padding-left:40px;white-space:nowrap}
+.cover .marq span{font-family:'unbounded';font-weight:500;font-size:16px;letter-spacing:.1em}
+.cover .word{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:232px;line-height:.9}
+.cover .o{color:#D7F55A;-webkit-text-stroke:5px #111}
+.cover .ring{position:absolute;left:210px;top:262px;width:1500px;height:300px;border:9px solid #7CC3EE;border-radius:50%;transform:rotate(-4deg)}
+.cover .name{position:absolute;left:0;right:0;top:610px;text-align:center;font-size:118px}
+.cover .meta{position:absolute;left:0;right:0;top:800px;text-align:center}
+.cover .blob{position:absolute;border-radius:50%;filter:blur(60px);background:#CFEAF9}
+
+/* about */
+.about .photo{position:absolute;left:96px;top:120px;width:560px;height:700px;object-fit:cover;border-radius:36px;background:#CFEAF9}
+.about .txt{position:absolute;left:740px;top:120px;right:96px}
+.about h2{font-size:110px;line-height:.95}
+.about h2 .script{text-transform:none;font-size:1.05em;letter-spacing:0}
+.about p.intro{font-size:30px;line-height:1.4;margin-top:36px;max-width:1000px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:52px}
+.exp{border-top:1.5px solid #111;padding:16px 0}
+.exp b{font-size:24px;font-weight:600}
+.exp div{font-size:19px;color:#111b;margin-top:4px}
+
+/* section divider */
+.divider{background:#111;color:#F4F5F1}
+.divider .n{position:absolute;left:96px;top:96px}
+.divider h2{position:absolute;left:96px;right:96px;bottom:220px;font-size:170px;line-height:.9}
+.divider .count{position:absolute;left:96px;bottom:120px;font-size:30px;color:#F4F5F1aa}
+.divider .bar{position:absolute;right:96px;top:96px;width:180px;height:180px;border-radius:50%;background:#D7F55A}
+
+/* project */
+.proj .media{position:absolute;right:72px;top:72px;width:1130px;height:936px;border-radius:32px;overflow:hidden;background:#111}
+.proj .media img{width:100%;height:100%;object-fit:cover}
+.proj .media.contain{background:#E9EBE4}
+.proj .media.contain img{object-fit:contain}
+.proj .side{position:absolute;left:96px;top:96px;width:600px;bottom:96px;display:flex;flex-direction:column}
+.proj .tag{display:inline-block;background:#111;color:#F4F5F1;border-radius:999px;padding:8px 18px;margin-bottom:28px;font-size:13px}
+.proj .idx{font-family:'unbounded';font-weight:500;font-size:16px;color:#1118;margin-bottom:10px}
+.proj h2{font-family:'unbounded';font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-0.03em}
+.proj .type{font-size:22px;color:#111a;margin-top:12px}
+.proj .desc{font-size:23px;line-height:1.45;margin-top:30px}
+.proj dl{margin-top:auto;display:grid;grid-template-columns:120px 1fr;gap:10px 18px;font-size:19px;border-top:1.5px solid #111;padding-top:22px}
+.proj dt{color:#1119}
+.proj .link{margin-top:18px;font-size:19px;font-weight:600;word-break:break-all}
+.proj .feat{position:absolute;left:96px;top:44px;font-size:13px}
+
+/* gallery */
+.gal .hd{position:absolute;left:96px;top:70px;right:96px;display:flex;justify-content:space-between;align-items:baseline}
+.gal .hd h3{font-family:'unbounded';font-weight:800;font-size:34px;letter-spacing:-0.03em}
+.gal .grid{position:absolute;left:96px;right:96px;top:150px;bottom:96px;display:grid;gap:20px}
+.gal .grid div{border-radius:22px;overflow:hidden;background:#E9EBE4}
+.gal .grid img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* video placeholder */
+.vid{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#111;color:#F4F5F1}
+.vid .play{width:150px;height:150px;border-radius:50%;background:#D7F55A;position:relative}
+.vid .play:after{content:'';position:absolute;left:58px;top:42px;border-left:52px solid #111;border-top:33px solid transparent;border-bottom:33px solid transparent}
+.vid .t{font-size:24px}
+
+/* closing */
+.close h2{position:absolute;left:96px;top:150px;font-size:150px;line-height:.92}
+.close .list{position:absolute;left:96px;right:96px;top:560px}
+.close .row{display:grid;grid-template-columns:260px 1fr;border-bottom:1.5px solid #111;padding:20px 0;font-size:34px}
+.close .row span:first-child{font-size:20px;color:#1119;text-transform:uppercase;letter-spacing:.08em;align-self:center}
+"""
+)
+
+
+def foot(n: int, label: str) -> str:
+    return f'<div class="foot"><span class="label">{e(site["fullName"])} · {e(site["title"])}</span><span class="label">{e(label)} — {n:02d}</span></div>'
+
+
+pages: list[str] = []
+
+
+def add(html_: str):
+    pages.append(html_)
+
+
+# ---- cover
+marq = "".join(f"<span>{t}</span><span>✦</span>" for t in [site["fullName"], site["title"], "Portfolio 2027"] * 4)
+add(f"""<section class="page cover">
+<div class="blob" style="left:-200px;top:120px;width:700px;height:600px"></div>
+<div class="blob" style="right:-180px;bottom:-120px;width:760px;height:560px"></div>
+<div class="marq">{marq}</div>
+<div class="ring"></div>
+<div class="wide word">P<span class="o">O</span>RTFOLIO</div>
+<div class="script name">{e(site["fullName"])}</div>
+<div class="meta"><span class="chip label" style="font-size:16px"><span class="dot"></span>{e(site["title"])} · {e(site["location"])} · 2027</span></div>
+</section>""")
+
+# ---- about
+exp_html = "".join(
+    f'<div class="exp"><b>{e(x["role"])}</b> · {e(x["company"])}<div>{e(x["employment"])} · {e(x["period"])}</div></div>' for x in experiences
+)
+edu_html = "".join(f'<div class="exp"><b>{e(x["school"])}</b><div>{e(x["program"])} · {e(x["period"])}</div></div>' for x in education)
+add(f"""<section class="page about">
+<img class="photo" src="{img(site["photo"], 1100)}">
+<div class="txt">
+<div class="label"><span class="dot"></span>About</div>
+<h2 class="wide" style="margin-top:28px">Hello, I'm <span class="script">Revindra.</span></h2>
+<p class="intro">{e(site["intro"])}</p>
+<div class="cols"><div><div class="label" style="margin-bottom:14px">Experience</div>{exp_html}</div>
+<div><div class="label" style="margin-bottom:14px">Education</div>{edu_html}
+<div class="label" style="margin:34px 0 14px">Contact</div><div style="font-size:24px;line-height:1.6">{e(site["email"])}<br>linkedin.com/in/fabianahmadrevindra<br>behance.net/fabianrevindra</div></div></div>
+</div>{foot(2, "About")}</section>""")
+
+
+def project_page(p: dict, idx: int, featured: bool):
+    cover = img(p.get("cover", ""))
+    contain = p["category"] in ("UI/UX Design",) and "framerent" not in p["slug"] and "baznas" not in p["slug"]
+    if cover:
+        media = f'<img src="{cover}">'
+    else:
+        media = f'<div class="vid"><div class="play"></div><div class="t">Watch the video</div></div>'
+    is_video = bool(p.get("video"))
+    url = p.get("link") or ""
+    if is_video and not url:
+        v = p["video"]
+        url = ("https://youtu.be/" + v.split("/embed/")[1].split("?")[0]) if "/embed/" in v else "https://portoflio2026.netlify.app/#work"
+    rows = []
+    for k, lbl in (("client", "Client"), ("role", "Role"), ("year", "Year")):
+        if p.get(k):
+            rows.append(f"<dt>{lbl}</dt><dd>{e(str(p[k]))}</dd>")
+    rows.append(f"<dt>Tools</dt><dd>{e(' · '.join(p.get('tools', [])))}</dd>")
+    link = f'<div class="link">↗ <a href="{e(url)}">{e(url.replace("https://", ""))}</a></div>' if url else ""
+    feat = '<div class="label feat"><span class="dot"></span>Featured project</div>' if featured else ""
+    desc = p["description"]
+    if p.get("outcome"):
+        desc += " " + p["outcome"]
+    add(f"""<section class="page proj">{feat}
+<div class="side"><div><span class="tag label">{e(p["category"])}</span></div>
+<div class="idx">{idx:02d}</div><h2>{e(p["title"])}</h2><div class="type">{e(p["type"])}</div>
+<p class="desc">{e(desc)}</p><dl>{"".join(rows)}</dl>{link}</div>
+<div class="media{' contain' if contain else ''}">{media}</div>
+{foot(len(pages) + 1, p["category"])}</section>""")
+
+    gal = [g for g in p.get("gallery", []) if g != p.get("cover")][:MAX_GALLERY]
+    gal = [x for x in (img(g, 1100) for g in gal) if x]
+    if len(gal) >= 2:
+        n = len(gal)
+        cols = {2: "1fr 1fr", 3: "1fr 1fr 1fr", 4: "1fr 1fr", 5: "1fr 1fr 1fr", 6: "1fr 1fr 1fr"}[n]
+        rowsg = "1fr" if n <= 3 else "1fr 1fr"
+        cells = "".join(
+            f'<div style="{"grid-row:span 2" if (n == 5 and i == 0) else ""}"><img src="{s}"></div>' for i, s in enumerate(gal)
+        )
+        add(f"""<section class="page gal"><div class="hd"><h3>{e(p["title"])}</h3><span class="label">Gallery · {n} of {len(p.get("gallery", []))}</span></div>
+<div class="grid" style="grid-template-columns:{cols};grid-template-rows:{rowsg}">{cells}</div>{foot(len(pages) + 1, p["category"])}</section>""")
+
+
+# ---- featured first, then every category
+feat = [next(p for p in projects if p["slug"] == s) for s in FEATURED]
+add(f"""<section class="page divider"><div class="label n">Selected works</div><div class="bar"></div>
+<h2 class="wide">Featured<br>projects</h2><div class="count">{len(feat)} projects · BAZNAS RI, 2026</div></section>""")
+i = 0
+for p in feat:
+    i += 1
+    project_page(p, i, True)
+
+for cat in ORDER:
+    items = [p for p in projects if p["category"] == cat and p["slug"] not in FEATURED]
+    if not items:
+        continue
+    add(f"""<section class="page divider"><div class="label n">Category</div><div class="bar"></div>
+<h2 class="wide">{e(cat)}</h2><div class="count">{len(items)} project{'s' if len(items) > 1 else ''}</div></section>""")
+    for p in items:
+        i += 1
+        project_page(p, i, False)
+
+# ---- closing
+rows = "".join(
+    f'<div class="row"><span>{lbl}</span><span>{e(v)}</span></div>'
+    for lbl, v in [
+        ("Email", site["email"]),
+        ("LinkedIn", "linkedin.com/in/fabianahmadrevindra"),
+        ("Behance", "behance.net/fabianrevindra"),
+        ("GitHub", "github.com/Chackooze"),
+        ("Website", "portoflio2026.netlify.app"),
+    ]
+)
+add(f"""<section class="page close"><div class="label" style="position:absolute;left:96px;top:96px"><span class="dot"></span>Contact</div>
+<h2 class="wide">Let's build<br>something <span class="script" style="text-transform:none;letter-spacing:0">together.</span></h2>
+<div class="list">{rows}</div></section>""")
+
+doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(pages)}</body></html>"
+(TMP / "portfolio.html").write_text(doc)
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    pg = b.new_page(viewport={"width": 1920, "height": 1080})
+    pg.goto((TMP / "portfolio.html").as_uri(), wait_until="networkidle")
+    pg.evaluate("document.fonts.ready")
+    pg.wait_for_timeout(800)
+    pg.pdf(path=str(OUT), width="1920px", height="1080px", print_background=True, prefer_css_page_size=True)
+    b.close()
+
+print(f"{len(pages)} pages -> {OUT} ({os.path.getsize(OUT) / 1e6:.1f} MB)")
