@@ -135,6 +135,9 @@ a{color:inherit}
 .gal .grid img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* video placeholder */
+.badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.badge .play{width:150px;height:150px;border-radius:50%;background:#D7F55A;position:relative;box-shadow:0 10px 40px #0006}
+.badge .play:after{content:'';position:absolute;left:58px;top:42px;border-left:52px solid #111;border-top:33px solid transparent;border-bottom:33px solid transparent}
 .vid{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#111;color:#F4F5F1}
 .vid .play{width:150px;height:150px;border-radius:50%;background:#D7F55A;position:relative}
 .vid .play:after{content:'';position:absolute;left:58px;top:42px;border-left:52px solid #111;border-top:33px solid transparent;border-bottom:33px solid transparent}
@@ -190,10 +193,10 @@ add(f"""<section class="page about">
 
 
 def project_page(p: dict, idx: int, featured: bool):
-    cover = img(p.get("cover", ""))
+    cover = img(p.get("cover", "")) or img(f"/projects/video/{p['slug']}.webp")
     contain = p["category"] in ("UI/UX Design",) and "framerent" not in p["slug"] and "baznas" not in p["slug"]
     if cover:
-        media = f'<img src="{cover}">'
+        media = f'<img src="{cover}">' + ('<div class="badge"><div class="play"></div></div>' if p.get("video") else "")
     else:
         media = f'<div class="vid"><div class="play"></div><div class="t">Watch the video</div></div>'
     is_video = bool(p.get("video"))
