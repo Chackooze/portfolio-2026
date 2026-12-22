@@ -27,7 +27,7 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
 ];
 
 /** "Selected Works" on the site and the Featured chapter of the PDF, in this order. */
-export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina"];
+export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina", "framerent-camera-rental", "bottle-3d-animation"];
 
 /** Chapter order in the PDF. */
 export const pdfCategoryOrder: Category[] = ["BAZNAS RI", "UI/UX Design", "3D", "Graphic Design", "Drawing & Illustration", "Video & Motion"];

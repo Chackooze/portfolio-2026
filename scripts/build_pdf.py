@@ -254,7 +254,7 @@ def project_page(p: dict, idx: int, featured: bool):
 # ---- featured first, then every category
 feat = [next(p for p in projects if p["slug"] == s) for s in FEATURED]
 add(f"""<section class="page divider"><div class="label n">Selected works</div><div class="bar"></div>
-<h2 class="wide">Featured<br>projects</h2><div class="count">{len(feat)} projects · BAZNAS RI, 2026</div></section>""")
+<h2 class="wide">Featured<br>projects</h2><div class="count">{len(feat)} projects</div></section>""")
 i = 0
 for p in feat:
     i += 1
