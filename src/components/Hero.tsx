@@ -86,7 +86,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             Let&apos;s talk
           </Button>
         </motion.div>
-        <motion.div {...fade(0.8)} className="label flex flex-wrap gap-x-6 gap-y-1 text-ink/55 md:col-span-12">
+        <motion.div {...fade(0.8)} className="label flex flex-wrap gap-x-6 gap-y-1 text-ink/65 md:col-span-12">
           <span>Portfolio ©{site.year}</span>
           <span>
             {site.location} · {time} WIB

@@ -65,7 +65,7 @@ export default function App() {
       <Cursor />
       <AnimatePresence>{intro && <Intro onDone={doneIntro} />}</AnimatePresence>
       <div>
-        <div className="flex h-8 items-center overflow-hidden bg-lime">
+        <div aria-hidden className="flex h-8 items-center overflow-hidden bg-lime">
           <Marquee items={[`Portfolio ${site.year}`, site.fullName, site.title]} speed={40} separator="✦" className="label" />
         </div>
         <Nav />

@@ -128,27 +128,3 @@ export function Tag({ children, className = "", color = "bg-sky", rotate = -4 }:
     </span>
   );
 }
-
-/* ─── Circular rubber stamp ─── */
-export function Stamp({ text, className = "", color = "#7CC3EE", children }: { text: string; className?: string; color?: string; children?: ReactNode }) {
-  const id = useId().replace(/:/g, "");
-  return (
-    <div aria-hidden className={`pointer-events-none relative ${className}`}>
-      <svg viewBox="0 0 120 120" className="h-full w-full">
-        <defs>
-          <path id={`p${id}`} d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" />
-        </defs>
-        <circle cx="60" cy="60" r="56" fill="none" stroke={color} strokeWidth="3" />
-        <circle cx="60" cy="60" r="33" fill="none" stroke={color} strokeWidth="1.5" />
-        <text fontFamily="JetBrains Mono, monospace" fontWeight="600" fontSize="10" fill={color}>
-          <textPath href={`#p${id}`} textLength="270" lengthAdjust="spacing">
-            {text}
-          </textPath>
-        </text>
-      </svg>
-      <div className="absolute inset-0 flex items-center justify-center" style={{ color }}>
-        {children}
-      </div>
-    </div>
-  );
-}

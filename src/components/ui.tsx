@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useReducedMotion, useInView, type HTMLMotionProps } from "framer-motion";
+import { motion, useMotionValue, useSpring, useReducedMotion, type HTMLMotionProps } from "framer-motion";
 import { useRef, type ReactNode, type PointerEvent } from "react";
 import { useFinePointer } from "../lib/hooks";
 
@@ -50,9 +50,9 @@ export function Button({
 } & Record<string, unknown>) {
   const base = `group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full border border-ink px-7 py-4 text-base font-semibold transition-colors duration-300 ${className}`;
   const styles = {
-    dark: "bg-ink text-paper hover:text-ink",
-    light: "bg-transparent text-ink",
-    lime: "bg-lime text-ink hover:text-paper",
+    dark: "bg-ink text-paper hover:text-coal",
+    light: "bg-transparent text-ink hover:text-coal",
+    lime: "bg-lime text-coal hover:text-paper",
   }[variant];
   const fill = variant === "lime" ? "bg-ink" : "bg-lime";
   const inner = (
@@ -91,31 +91,6 @@ export function Reveal({ children, delay = 0, y = 32, className = "", ...rest }:
   );
 }
 
-/* ─── SplitLines: each line rises from behind a mask ─── */
-export function SplitLines({ lines, className = "", delay = 0, as: Tag = "h2", play }: { lines: ReactNode[]; className?: string; delay?: number; as?: "h1" | "h2" | "h3" | "p"; play?: boolean }) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const reduced = useReducedMotion();
-  const go = play ?? inView;
-  return (
-    <Tag ref={ref} className={className}>
-      {lines.map((l, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.05em]">
-          <motion.span
-            className="block"
-            initial={reduced ? false : { y: "110%", rotate: 3 }}
-            animate={go ? { y: "0%", rotate: 0 } : undefined}
-            transition={{ duration: 1, ease, delay: delay + i * 0.09 }}
-            style={{ transformOrigin: "0% 100%" }}
-          >
-            {l}
-          </motion.span>
-        </span>
-      ))}
-    </Tag>
-  );
-}
-
 /* ─── Marquee ─── */
 export function Marquee({ items, speed = 32, className = "", separator = "+++", reverse = false }: { items: string[]; speed?: number; className?: string; separator?: string; reverse?: boolean }) {
   const row = (hidden?: boolean) => (
@@ -140,33 +115,10 @@ export function Marquee({ items, speed = 32, className = "", separator = "+++", 
   );
 }
 
-/* ─── Lime strip label, like "SCROLL DOWN ↓" ─── */
-export function Strip({ left, right, className = "" }: { left: ReactNode; right?: ReactNode; className?: string }) {
-  return (
-    <div className={`strip pad h-8 justify-between ${className}`}>
-      <span className="label">{left}</span>
-      {right && <span className="label">{right}</span>}
-    </div>
-  );
-}
-
-/* ─── Section header row: index + title, bordered ─── */
-export function SectionHead({ index, label, children }: { index: string; label: string; children?: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between border-b border-ink pad h-10">
-      <span className="label flex items-center gap-3">
-        <span className="h-2 w-2 bg-lime ring-1 ring-ink" />
-        ({index}) {label}
-      </span>
-      {children && <span className="label text-mute">{children}</span>}
-    </div>
-  );
-}
-
 /* ─── Small section label: (01) About ─── */
 export function Eyebrow({ index, children, className = "" }: { index: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`label flex items-center gap-2 text-ink/60 ${className}`}>
+    <div className={`label flex items-center gap-2 text-ink/65 ${className}`}>
       <span className="h-2 w-2 rounded-full bg-lime ring-1 ring-ink" />({index}) {children}
     </div>
   );

@@ -11,6 +11,7 @@ export default {
         line: "rgb(var(--line) / <alpha-value>)",
         sky: "rgb(var(--sky) / <alpha-value>)",
         bone: "rgb(var(--bone) / <alpha-value>)",
+        azure: "rgb(var(--azure) / <alpha-value>)", // sky blue that stays readable as text
         night: "rgb(var(--night) / <alpha-value>)",
         // fixed
         lime: "#D7F55A",
@@ -23,7 +24,6 @@ export default {
         wide: ['"Geist"', "Arial", "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", "serif"],
         sans: ['"Geist"', "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       letterSpacing: { tightest: "-0.06em" },
     },

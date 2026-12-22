@@ -51,8 +51,8 @@ export default function Services() {
   return (
     <section id="services" className="layer relative overflow-hidden bg-bone pt-20 md:pt-28">
       <BgWords rows={3} />
-      <StarBurst className="absolute -left-24 top-10 h-80 w-80 opacity-70" color="#CFEAF9" />
-      <StarBurst className="absolute -right-24 top-1/3 h-96 w-96 opacity-70" color="#CFEAF9" />
+      <StarBurst className="absolute -left-24 top-10 h-80 w-80 opacity-70" color="rgb(var(--sky))" />
+      <StarBurst className="absolute -right-24 top-1/3 h-96 w-96 opacity-70" color="rgb(var(--sky))" />
       <Splatter className="left-[8%] top-[18%] h-60 w-60" seed={51} density={16} />
 
       <div className="wrap relative">
@@ -101,7 +101,7 @@ export default function Services() {
                 viewport={{ once: true, margin: "-10% 0px" }}
                 transition={{ duration: 0.7, ease, delay: i * 0.08 }}
                 whileHover={reduced ? undefined : { y: -8 }}
-                className="relative"
+                className="relative h-full"
               >
                 <div
                   role="group"
@@ -112,24 +112,27 @@ export default function Services() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   onFocus={() => setOpen(i)}
                   onBlur={() => setOpen(null)}
-                  className="group relative flex min-h-[380px] w-full flex-col overflow-hidden rounded-[2rem] bg-sky p-6 text-left outline-none md:p-7"
+                  className="group relative flex h-full min-h-[380px] w-full flex-col overflow-hidden rounded-[2rem] bg-sky p-6 text-left outline-none md:p-7"
                 >
                   <span
                     className={`absolute inset-0 rounded-[2rem] bg-lime transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
                       isOpen ? "translate-y-0" : "translate-y-full group-hover:translate-y-0"
                     }`}
                   />
+                  <div className={`relative flex flex-1 flex-col ${isOpen ? "on-lime" : ""}`}>
                   <span className="relative text-xl">0{i + 1} /</span>
                   <h3 className="relative mt-10 text-3xl font-bold tracking-tight">{s.title}</h3>
                   <p className="relative mt-3 text-lg leading-snug text-ink/75">{s.desc}</p>
-                  <div className="relative mt-auto border-t border-ink pt-5">
+                  <div className="min-h-6 flex-1" />
+                  <div className="relative border-t border-current pt-5">
                     {s.rows.map(([k, v]) => (
                       <div key={k} className="flex items-baseline justify-between gap-3 py-1.5">
                         <span className="text-ink/70">{k}</span>
                         <span className="text-right font-bold">{v}</span>
                       </div>
                     ))}
-                    <div className="label mt-2 text-ink/50 [@media(hover:hover)]:hidden">{isOpen ? "Tap to close" : "Tap to see the apps ↑"}</div>
+                    <div className="label mt-2 text-ink/65 [@media(hover:hover)]:hidden">{isOpen ? "Tap to close" : "Tap to see the apps ↑"}</div>
+                  </div>
                   </div>
 
                   <AnimatePresence>{isOpen && <AppsPopup id={`svc-${i}`} apps={s.apps} reduced={!!reduced} />}</AnimatePresence>
@@ -152,13 +155,13 @@ function AppsPopup({ apps, id, reduced }: { apps: Tool[]; id: string; reduced: b
   return (
     <motion.div
       id={id}
-      className="absolute inset-x-3 bottom-3 z-10 rounded-[1.5rem] bg-ink p-4 text-paper shadow-[0_20px_40px_-10px_rgba(17,17,17,0.5)]"
+      className="absolute inset-x-3 bottom-3 z-10 rounded-[1.5rem] bg-coal p-4 text-chalk shadow-[0_20px_40px_-10px_rgba(17,17,17,0.5)]"
       initial={reduced ? { opacity: 0 } : { y: "110%", opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={reduced ? { opacity: 0 } : { y: "110%", opacity: 0 }}
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
     >
-      <div className="label mb-3 text-paper/60">Apps I use</div>
+      <div className="label mb-3 text-chalk/70">Apps I use</div>
       <ul className="flex flex-wrap gap-2.5">
         {apps.map((a, k) => (
           <motion.li
@@ -169,7 +172,7 @@ function AppsPopup({ apps, id, reduced }: { apps: Tool[]; id: string; reduced: b
             transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.12 + k * 0.07 }}
           >
             <img src={a.icon} alt="" className="h-12 w-12 object-contain" />
-            <span className="text-[10px] leading-tight text-paper/80">{a.name}</span>
+            <span className="text-[10px] leading-tight text-chalk/80">{a.name}</span>
           </motion.li>
         ))}
       </ul>

@@ -11,6 +11,7 @@
     --line: 230 230 230;
     --sky: 207 234 249;
     --night: 17 17 17;
+    --azure: 31 133 190;
     color-scheme: light;
   }
   :root.dark {
@@ -21,6 +22,7 @@
     --line: 44 44 41;
     --sky: 28 48 62;
     --night: 26 26 24;
+    --azure: 124 195 238;
     color-scheme: dark;
   }
   html {
@@ -51,7 +53,6 @@
   .pad { @apply px-5 sm:px-8 lg:px-12; }
   .label { @apply text-[11px] font-medium uppercase tracking-[0.14em]; }
   .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-mute; }
-  .mono { @apply font-mono; }
   /* heavy, wide display face (like the reference "PORTFOLIO") */
   .wide { @apply font-wide font-extrabold uppercase leading-[0.86] tracking-[-0.055em]; }
   .script { @apply font-serif italic font-normal normal-case tracking-[-0.01em]; }
@@ -100,6 +101,8 @@
 
 /* ---------- dark mode: anything sitting on lime keeps dark text ---------- */
 .dark .bg-lime,
+.dark .on-lime,
+.dark .on-lime *,
 .dark .bg-lime :where(*:not(.bg-ink):not(.bg-paper)),
 .dark [class*="hover:bg-lime"]:hover,
 .dark [class*="hover:bg-lime"]:hover * { color: #111 !important; }
@@ -114,12 +117,14 @@
 .layer.lifted { border-radius: 40px; overflow: hidden; }
 .layer > .veil { position: absolute; inset: 0; z-index: 30; border-radius: inherit; background: #000; opacity: calc(var(--p) * .45); pointer-events: none; }
 .layer.covered { visibility: hidden; }
-.layer-over { position: relative; z-index: 2; }
+/* a section can be both (Services): it must stay sticky, or its `top` offset shifts it over the section before */
+.layer-over { z-index: 2; }
+.layer-over:not(.layer) { position: relative; }
 @media (max-width: 767px) {
   .layer { transform: none; }
   .layer.lifted { border-radius: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .layer { position: relative; transform: none; }
+  .layer { position: relative; top: 0 !important; transform: none; }
   .layer > .veil { display: none; }
 }

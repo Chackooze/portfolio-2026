@@ -1,0 +1,116 @@
+import { expect, test, type Page } from "@playwright/test";
+import { createRequire } from "node:module";
+import { projects } from "../src/data/projects";
+import { site } from "../src/data/site";
+
+const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+const top = (page: Page, id: string) => page.evaluate((i) => document.getElementById(i)!.getBoundingClientRect().top, id);
+
+/** Scroll through the page once so lazy images and reveal animations have run. */
+async function seeAll(page: Page) {
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < h; y += 600) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(50);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
+
+for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+  test(`no sideways scroll at ${width}px`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await seeAll(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("mobile menu opens over the page and jumps to a section", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.waitForTimeout(2500);
+  for (const id of ["contact", "code"]) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.locator("#mobile-menu");
+    await expect.poll(async () => (await menu.boundingBox())?.height ?? 0).toBeGreaterThan(600);
+    await menu.locator(`a[href="#${id}"]`).click();
+    await expect.poll(async () => Math.abs(await top(page, id)), { timeout: 6000 }).toBeLessThan(80);
+  }
+});
+
+test("menu links and Back to top work from the bottom of the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForTimeout(2500);
+  for (const id of ["contact", "services", "code", "work", "about"]) {
+    await page.locator(`nav ul a[href="#${id}"]`).click();
+    await page.waitForTimeout(1500);
+    await expect.poll(async () => Math.abs(await top(page, id)), { timeout: 6000 }).toBeLessThan(80);
+  }
+  await page.locator('nav ul a[href="#contact"]').click();
+  await page.waitForTimeout(1500);
+  await page.getByRole("button", { name: "Back to top" }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 6000 }).toBeLessThan(5);
+});
+
+test("every project link opens its page with working images", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route(/youtube/, (r) => r.abort());
+  for (const p of projects) {
+    await page.goto(`/?p=${p.slug}#/work/${p.slug}`);
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("heading", { level: 2 })).toHaveText(p.title);
+    const broken = await dialog.evaluate(async (d) => {
+      const imgs = [...d.querySelectorAll("img")];
+      imgs.forEach((i) => (i.loading = "eager"));
+      await Promise.all(imgs.map((i) => i.decode().catch(() => {})));
+      return imgs.filter((i) => !i.naturalWidth).map((i) => i.src);
+    });
+    expect(broken, p.slug).toEqual([]);
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("theme toggle switches and is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Switch to dark mode" }).first().click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+});
+
+test("PDF, share image, robots and sitemap are served", async ({ request }) => {
+  for (const [url, type] of [[site.pdfUrl, "application/pdf"], ["/og-image.png", "image/png"], ["/robots.txt", "text/plain"], ["/sitemap.xml", "xml"]]) {
+    const r = await request.get(url);
+    expect(r.status(), url).toBe(200);
+    expect(r.headers()["content-type"], url).toContain(type);
+  }
+});
+
+for (const colorScheme of ["light", "dark"] as const) {
+  for (const path of ["/", "/#/work/baznas-iconz"]) {
+    test(`accessibility (WCAG AA) ${colorScheme} ${path}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      if (path === "/") await seeAll(page);
+      await page.waitForTimeout(800);
+      await page.addScriptTag({ path: axePath });
+      const found = await page.evaluate(async (modal) => {
+        // text marked aria-hidden is decoration (background words, wordmarks)
+        const r = await (window as any).axe.run(
+          { include: [modal ? "[role=dialog]" : "body"], exclude: ["[aria-hidden=true]"] },
+          { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] },
+        );
+        return r.violations.flatMap((v: any) => v.nodes.map((n: any) => `${v.id}: ${n.html.slice(0, 120)} ${n.any[0]?.message ?? ""}`));
+      }, path !== "/");
+      expect(found).toEqual([]);
+    });
+  }
+}

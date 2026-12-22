@@ -1,59 +1,38 @@
-# Portfolio 2026 — Revindra
+# Portfolio 2027 · Fabian Ahmad Revindra
 
-React + TypeScript + Tailwind CSS + Framer Motion (Vite). Ready to deploy on Netlify.
+Product and multimedia design portfolio. React 19, TypeScript, Tailwind CSS and Framer Motion, built with Vite and deployed on Netlify (every push to `main` goes live).
 
-## Run locally
+## Run it
 
 ```bash
 npm install
-npm run dev      # open http://localhost:5173
-npm run build    # production build goes to dist/
+npm run dev
 ```
 
-## Deploy to Netlify
+Needs Node 22.18 or newer. `npm run pdf` also needs Python 3 with Pillow and Playwright.
 
-**Option 1 — via GitHub (recommended):** push this folder to a GitHub repo → Netlify → *Add new site → Import from Git* → pick the repo. Build settings are already in `netlify.toml` (command `npm run build`, publish `dist`).
+## Commands
 
-**Option 2 — drag & drop:** run `npm run build`, then drag the `dist/` folder onto https://app.netlify.com/drop
+| Command | What it does |
+|---|---|
+| `npm run release` | Everything before a push: images → PDF → build → tests |
+| `npm run images` | Measures the project images and makes small versions of the covers |
+| `npm run images -- import <project> <files or folder>` | Converts raw images to `public/projects/<project>/NN-name.webp` (max 1800px, quality 80) and prints the gallery lines |
+| `npm run pdf` | Rebuilds the portfolio PDF and the share image from the site data |
+| `npm run check` | Checks the content and lists what each project still misses |
+| `npm test` | Browser tests: layout at 6 widths, menus, all project links, theme, PDF, WCAG AA |
 
-## What to replace
+`npm run build` runs the content check first and stops if an image is missing. It warns when the PDF is older than the content.
+
+## Where to edit
 
 | File | Content |
 |---|---|
-| `src/data/site.ts` | email, Instagram/LinkedIn/Behance/Dribbble links, profile photo (`photo`), CV file (`cvUrl`) |
-| `src/data/projects.ts` | all projects — titles, descriptions, tools, images. Current projects are **examples** |
-| `src/data/experience.ts` | work experience & tools |
-| `index.html` | SEO title & description, `og-image.png` (put a 1200×630 image in `public/`) |
+| `src/data/projects.ts` | Projects, categories, Selected Works order (`featuredSlugs`), PDF chapter order |
+| `src/data/site.ts` | Name, contact, CV and PDF paths, and the site address (`url`) used by meta tags, sitemap and PDF |
+| `src/data/experience.ts` | Experience (PDF) and education |
+| `src/data/repos.ts` | Repositories in the Code section |
 
-### Adding a project
+Adding a project means adding one object to `projects` and running `npm run release`. Each project has its own link: `/#/work/<slug>`.
 
-1. Put images in `public/projects/project-name/` (`.webp` or `.jpg`, ~1600px wide to stay light).
-2. Add one object to the `projects` array in `src/data/projects.ts`:
-
-```ts
-{
-  slug: "project-name",
-  title: "Project Name",
-  category: "Branding & Visual Identity",
-  type: "Logo Design",
-  year: 2026,
-  role: "Logo & Brand Identity",
-  description: "One short sentence.",
-  tools: ["Illustrator"],
-  featured: true,                       // show in Selected Works
-  cover: "/projects/project-name/cover.webp",
-  gallery: ["/projects/project-name/1.webp", "/projects/project-name/2.webp"],
-  video: "https://www.youtube.com/embed/xxxx",   // optional
-  link: "https://behance.net/...",                // optional
-  art: { bg: "#0B0B0B", fg: "#C6FF3D", shape: "circle" }, // used when cover is empty
-  challenge: "...",
-  process: ["...", "..."],
-  outcome: "...",
-}
-```
-
-The asymmetric grid, category filter, slider, and detail view update automatically. Each project gets its own shareable link: `yoursite.netlify.app/#/work/project-name`.
-
-## Features
-
-2020→2026 intro counter · custom cursor (VIEW / DRAG / NEXT) · smooth scroll (Lenis) · light parallax · magnetic buttons · clip-path image reveal · marquee · rotating words · asymmetric project grid + filter · horizontal slider (drag, swipe, scroll, buttons, progress bar) · fullscreen project detail with fade/slide transitions · interactive timeline · tools index without percentage bars · `prefers-reduced-motion` support · keyboard navigation & modal focus trap.
+`src/data/images.json`, `public/projects/_sm/`, `public/og-image.png`, the PDF and `scripts/pdf.lock` are generated: don't edit them by hand.

@@ -1,11 +1,12 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  MAIN SITE DATA · edit this file to change your details.
- *  Everything marked "REPLACE" is still a placeholder.
  * ─────────────────────────────────────────────────────────────
  */
 
 export const site = {
+  /** Public address, no trailing slash. The ONLY place to change it: meta tags, sitemap and PDF read it from here. */
+  url: "https://portoflio2026.netlify.app",
   name: "Fabian Ahmad Revindra",
   // Full name (optional) · shown in About & footer
   fullName: "Fabian Ahmad Revindra",
@@ -24,7 +25,6 @@ export const site = {
   intro:
     "A product and multimedia designer who designs app flows and screens in Figma, then carries the same idea into campaign visuals, motion, 3D and video. Designing since 2020, now in-house at BAZNAS RI, Indonesia's national zakat agency, shipping campaign and event visuals for a national audience.",
 
-  // REPLACE the social links below with your real profiles
   email: "ahmadrevindra@gmail.com",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/raden.vindra/" },
@@ -35,7 +35,7 @@ export const site = {
 
   // CV path (put the file in /public, e.g. "/cv-revindra.pdf"). Leave empty to hide the button.
   cvUrl: "",
-  /** Built by scripts/build_pdf.py */
+  /** Built by `npm run pdf` */
   pdfUrl: "/Fabian-Ahmad-Revindra-Portfolio-2027.pdf",
 
   // Profile photo (put it in /public, e.g. "/profile.jpg"). Leave empty for a placeholder.

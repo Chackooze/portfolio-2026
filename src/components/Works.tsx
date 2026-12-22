@@ -1,14 +1,11 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { categories, projects, type Category, type Project } from "../data/projects";
+import { categories, featuredSlugs, projects, type Category, type Project } from "../data/projects";
 import { scrollToId } from "../lib/scroll";
 import { BgWords, Flower, Splatter } from "./Decor";
 import ProjectArt from "./ProjectArt";
 import { Button, Eyebrow, Reveal, ease } from "./ui";
-
-// Featured order in "Selected Works" (All tab)
-const FEATURED = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina"];
 
 const shortOf = (c: Category) => categories.find((x) => x.name === c)?.short ?? c;
 
@@ -22,7 +19,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
     return () => window.removeEventListener("works:filter", on);
   }, []);
   const list = useMemo(
-    () => (filter === "All" ? FEATURED.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => !!p) : projects.filter((p) => p.category === filter)),
+    () => (filter === "All" ? featuredSlugs.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => !!p) : projects.filter((p) => p.category === filter)),
     [filter],
   );
 
@@ -33,7 +30,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
     <section id="work" className="relative overflow-hidden pt-20 md:pt-28">
       <BgWords rows={5} />
       <Flower className="absolute -left-20 top-10 h-72 w-72 animate-spin-slower opacity-60" />
-      <Flower className="absolute -right-24 top-[30%] h-96 w-96 animate-spin-slower opacity-40" color="#CFEAF9" />
+      <Flower className="absolute -right-24 top-[30%] h-96 w-96 animate-spin-slower opacity-40" color="rgb(var(--sky))" />
 
       <div className="wrap relative">
         <Eyebrow index="02">Selected works</Eyebrow>
@@ -42,7 +39,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="relative min-w-0 md:col-span-5">
             <motion.h2
-              className="script text-[18vw] leading-[0.82] md:text-[6.4vw] lg:text-[7.4vw] xl:text-[7.5rem]"
+              className="script text-[18vw] leading-[0.82] md:text-[6.4vw] lg:text-[6.7vw] xl:text-[min(6.7vw,7.2rem)]"
               initial={reduced ? false : { opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -69,16 +66,16 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               <p>People should get the message in seconds and know exactly where to go next. Pick a discipline below, or open any project for the details.</p>
             </Reveal>
 
-            <div role="tablist" aria-label="Project categories" className="no-scrollbar -mx-5 mt-8 flex gap-1 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
+            <div role="group" aria-label="Filter projects by category" className="no-scrollbar -mx-5 mt-8 flex gap-1 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
               {(["All", ...categories.map((c) => c.name)] as const).map((c) => {
                 const active = filter === c;
                 const label = c === "All" ? "Featured" : shortOf(c);
-                const count = c === "All" ? FEATURED.length : projects.filter((p) => p.category === c).length;
+                const count = c === "All" ? featuredSlugs.length : projects.filter((p) => p.category === c).length;
                 return (
                   <button
                     key={c}
-                    role="tab"
-                    aria-selected={active}
+                    type="button"
+                    aria-pressed={active}
                     onClick={() => setFilter(c)}
                     title={c}
                     className="relative shrink-0 rounded-full px-4 py-2 text-lg text-ink/70 transition-colors hover:text-ink"
@@ -110,7 +107,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
                 transition={{ duration: 0.6, ease }}
                 className={two ? (i % 2 === 1 ? "md:mt-16" : "") : i % 3 === 1 ? "md:-mt-8" : "md:mt-8"}
               >
-                <WorkCard project={p} index={projects.indexOf(p)} big={two ? false : i % 3 === 1} onOpen={onOpen} />
+                <WorkCard project={p} index={i} big={two ? false : i % 3 === 1} onOpen={onOpen} />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -127,7 +124,7 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
   return (
     <button type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className="group block w-full text-left" aria-label={`View project details: ${p.title}`}>
       <div className={`relative overflow-hidden rounded-2xl bg-paper shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10 ${big ? "aspect-[4/3.3]" : "aspect-[4/3]"}`}>
-        <ProjectArt project={p} className="absolute inset-0" />
+        <ProjectArt project={p} className="absolute inset-0" sizes="(max-width: 767px) 92vw, 520px" />
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5 opacity-0 transition-all duration-500 group-hover:opacity-100 md:translate-y-2 md:group-hover:translate-y-0">
           {p.tools.map((t) => (
             <span key={t} className="label rounded-full bg-paper/95 px-2.5 py-1">
@@ -143,7 +140,7 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
         <div className="text-xl font-medium tracking-tight md:text-2xl">
           {String(index + 1).padStart(2, "0")} / {p.title}
         </div>
-        <div className="mt-1 text-sm text-ink/55 md:text-base">
+        <div className="mt-1 text-sm text-ink/65 md:text-base">
           {p.type} · {shortOf(p.category)}
           {p.year ? ` · ${p.year}` : ""}
         </div>
@@ -228,7 +225,7 @@ function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
                       }`}
                     >
                       <div className="relative aspect-[3/4]">
-                        <ProjectArt project={p} className="absolute inset-0" reveal={false} hoverZoom={false} />
+                        <ProjectArt project={p} className="absolute inset-0" sizes="(max-width: 767px) 28vw, 240px" reveal={false} hoverZoom={false} />
                       </div>
                       <AnimatePresence>
                         {active && (
@@ -251,7 +248,7 @@ function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
             {/* front panel */}
             <div aria-hidden className="pointer-events-none absolute inset-x-[3%] bottom-0 z-10 h-[40%] overflow-hidden rounded-[20px] sm:h-[46%] sm:rounded-[28px] bg-[#29BFE3] shadow-[0_-6px_20px_-10px_rgba(17,17,17,0.25)]">
               <div className="absolute inset-x-0 top-0 h-[2px] bg-white/40" />
-              <div className="absolute bottom-4 left-5 font-wide text-xs font-extrabold sm:bottom-6 sm:left-8 sm:text-sm uppercase tracking-[-0.01em] text-white/85 md:text-base">
+              <div className="absolute bottom-4 left-5 font-wide text-xs font-extrabold sm:bottom-6 sm:left-8 sm:text-sm uppercase tracking-[-0.01em] text-coal/80 md:text-base">
                 Archive / {projects.length} files
               </div>
             </div>
@@ -325,9 +322,9 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
       <Splatter className="-right-20 -top-20 h-80 w-80 opacity-60" seed={31} />
       <div className="wrap relative flex items-end justify-between gap-6">
         <div>
-          <div className="label text-ink/50">Archive · {projects.length} projects</div>
+          <div className="label text-ink/65">Archive · {projects.length} projects</div>
           <h3 className="wide mt-3 text-4xl md:text-6xl">
-            All <span className="script normal-case text-skyd">projects</span>
+            All <span className="script normal-case text-azure">projects</span>
           </h3>
         </div>
         <div className="flex gap-2">
@@ -367,14 +364,14 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
             className="group min-w-0 snap-start text-left"
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10">
-              <ProjectArt project={p} className="pointer-events-none absolute inset-0" reveal={false} />
+              <ProjectArt project={p} className="pointer-events-none absolute inset-0" sizes="(max-width: 639px) 70vw, (max-width: 1023px) 40vw, 23vw" reveal={false} />
               <span className="label absolute left-3 top-3 rounded-full bg-paper px-2.5 py-1 text-ink">{shortOf(p.category)}</span>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-3">
-              <h4 className="truncate text-lg font-medium transition-transform duration-500 group-hover:translate-x-1.5">{p.title}</h4>
-              <span className="label shrink-0 text-ink/50">{String(i + 1).padStart(2, "0")}</span>
+              <h4 className="line-clamp-2 text-lg font-medium leading-snug transition-transform duration-500 group-hover:translate-x-1.5">{p.title}</h4>
+              <span className="label shrink-0 text-ink/65">{String(i + 1).padStart(2, "0")}</span>
             </div>
-            <p className="mt-0.5 text-sm text-ink/55">{p.tools.join(" · ")}</p>
+            <p className="mt-0.5 text-sm text-ink/65">{p.tools.join(" · ")}</p>
           </button>
         ))}
       </div>
@@ -383,7 +380,7 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
         <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10">
           <motion.div className="absolute inset-0 origin-left bg-ink" style={{ scaleX }} />
         </div>
-        <span className="label hidden text-ink/50 sm:inline">Drag · Swipe · Scroll</span>
+        <span className="label hidden text-ink/65 sm:inline">Drag · Swipe · Scroll</span>
       </div>
     </div>
   );

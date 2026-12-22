@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Download, Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "../data/site";
 import { scrollToId, lockScroll } from "../lib/scroll";
 import { useTheme } from "../lib/theme";
@@ -18,6 +18,8 @@ const links = [
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const [menuTop, setMenuTop] = useState(64);
   const { theme, toggle } = useTheme();
   const themeBtn = (
     <button
@@ -58,8 +60,12 @@ export default function Nav() {
     setTimeout(() => scrollToId(id), wasOpen ? 350 : 0);
   };
 
+  // No backdrop-blur while the menu is open: it would make this header the containing block of the fixed menu and collapse it to 0px
   return (
-    <header className={`sticky top-0 z-50 transition-[background,box-shadow] duration-500 ${scrolled || open ? "bg-bone/90 shadow-[0_1px_0_#11111115] backdrop-blur-md" : "bg-bone"}`}>
+    <header
+      ref={headerRef}
+      className={`sticky top-0 z-50 transition-[background,box-shadow] duration-500 ${open ? "bg-bone" : scrolled ? "bg-bone/90 shadow-[0_1px_0_rgb(var(--ink)/0.08)] backdrop-blur-md" : "bg-bone"}`}
+    >
       <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
         <a
           href="#top"
@@ -111,7 +117,7 @@ export default function Nav() {
               e.preventDefault();
               go("contact");
             }}
-            className="group relative flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper lg:px-5"
+            className="group relative hidden items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper lg:flex lg:px-5"
           >
             <span className="absolute inset-0 translate-y-full rounded-full bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
             <span className="relative transition-colors group-hover:text-coal">Connect with me</span>
@@ -122,7 +128,10 @@ export default function Nav() {
         <div className="ml-auto mr-2 flex items-center md:hidden">{themeBtn}</div>
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => {
+            setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? 64);
+            setOpen((o) => !o);
+          }}
           aria-expanded={open}
           aria-controls="mobile-menu"
           className={`relative flex h-11 w-11 items-center justify-center rounded-full md:hidden ${open ? "bg-lime" : "bg-ink"}`}
@@ -137,7 +146,8 @@ export default function Nav() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col bg-bone md:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-y-auto bg-bone md:hidden"
+            style={{ top: menuTop }}
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -163,10 +173,10 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <a href={site.pdfUrl} download className="mx-5 mb-5 mt-auto flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-4 font-semibold text-paper">
+            <a href={site.pdfUrl} download className="mx-5 mb-5 mt-auto flex shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 py-4 font-semibold text-paper">
               <Download className="h-4 w-4" /> Download portfolio PDF
             </a>
-            <div className="flex items-center justify-between bg-lime px-5 py-4">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 bg-lime px-5 py-4">
               <span className="label">{site.statusShort}</span>
               <a href={`mailto:${site.email}`} className="label">
                 {site.email}

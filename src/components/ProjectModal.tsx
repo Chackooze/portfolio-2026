@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { categories, projects, type Project } from "../data/projects";
+import { galleryLayout, sizeOf } from "../lib/images";
 import ProjectArt from "./ProjectArt";
 import { ease } from "./ui";
 
@@ -45,6 +46,8 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
   }, [project]);
 
   const idx = project ? projects.findIndex((p) => p.slug === project.slug) : -1;
+  // the cover is already shown at the top (unless a video takes its place)
+  const gallery = project?.gallery?.filter((g) => project.video || g !== project.cover) ?? [];
   const next = idx >= 0 ? projects[(idx + 1) % projects.length] : null;
 
   return (
@@ -52,7 +55,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
       {project && (
         <motion.div
           key="overlay"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/45 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-coal/60 p-3 backdrop-blur-sm sm:p-6"
           onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -91,8 +94,9 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     <button
                       ref={closeRef}
                       type="button"
+                      aria-label="Close project"
                       onClick={onClose}
-                      className="group mr-3 flex items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-lime hover:text-coal"
+                      className="group mr-3 flex shrink-0 items-center gap-3 rounded-full bg-night px-5 py-2.5 text-sm font-semibold text-chalk ring-1 ring-ink/20 transition-colors hover:bg-lime hover:text-coal"
                     >
                       <span className="hidden sm:inline">Close</span>
                       <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" />
@@ -111,16 +115,17 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75 md:text-lg">{project.description}</p>
 
                   </header>
-                <dl className="grid grid-cols-2 border-y border-ink md:grid-cols-3">
+                <dl className="grid grid-cols-2 border-y border-ink md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
                   <Meta k="Category" v={project.category} />
                   <Meta k="Type" v={project.type} />
+                  {project.role && <Meta k="Role" v={project.role} />}
                   <Meta k="Tools" v={project.tools.join(", ")} />
                 </dl>
 
                 {/* Hero visual */}
                 {project.video ? null : project.cover ? (
                   <div className="border-b border-ink/15 bg-paper">
-                    <img src={project.cover} alt={`${project.title} · ${project.type}`} className="mx-auto block w-full" decoding="async" />
+                    <img src={project.cover} {...sizeOf(project.cover)} alt={`${project.title} · ${project.type}`} className="mx-auto block w-full" decoding="async" />
                   </div>
                 ) : (
                   <ProjectArt project={project} className="aspect-[16/9] w-full border-b border-ink" hoverZoom={false} eager />
@@ -152,10 +157,10 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 )}
 
                 {/* Video / gallery (optional) */}
-                {(project.video || project.gallery?.length) && (
-                  <section className="grid gap-px bg-ink md:grid-cols-2">
+                {(project.video || gallery.length > 0) && (
+                  <section className="grid gap-px bg-line md:grid-cols-2">
                     {project.video && (
-                      <div className="relative aspect-video bg-ink md:col-span-2">
+                      <div className="relative aspect-video bg-coal md:col-span-2">
                         {project.video.endsWith(".mp4") ? (
                           <video
                             src={project.video}
@@ -163,7 +168,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                             controls
                             playsInline
                             preload="metadata"
-                            className="absolute inset-0 h-full w-full bg-ink object-contain"
+                            className="absolute inset-0 h-full w-full bg-coal object-contain"
                           />
                         ) : (
                           <iframe
@@ -177,18 +182,15 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                         )}
                       </div>
                     )}
-                    {project.gallery?.map((src, i) => (
+                    {galleryLayout(gallery).map(({ src, wide, tall }, i) => (
                       <img
                         key={src}
                         src={src}
                         alt={`${project.title} · documentation ${i + 1}`}
                         loading="lazy"
                         decoding="async"
-                        onLoad={(e) => {
-                          const im = e.currentTarget;
-                          if (im.naturalHeight > im.naturalWidth) im.classList.remove("md:col-span-2");
-                        }}
-                        className={`w-full bg-paper object-cover ${i % 3 === 0 ? "md:col-span-2" : ""}`}
+                        {...sizeOf(src)}
+                        className={`h-full w-full bg-paper ${wide ? "md:col-span-2" : ""} ${wide && tall ? "object-contain md:max-h-[80vh]" : "object-cover"}`}
                       />
                     ))}
                   </section>
@@ -217,7 +219,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     type="button"
                     onClick={() => onNavigate(next)}
                     data-cursor="NEXT"
-                    className="group sticky bottom-0 z-10 block w-full overflow-hidden border-t border-ink bg-ink py-4 text-left text-paper shadow-[0_-12px_30px_-12px_rgba(17,17,17,0.45)] md:py-5"
+                    className="group sticky bottom-0 z-10 block w-full overflow-hidden border-t border-ink/20 bg-night py-4 text-left text-chalk shadow-[0_-12px_30px_-12px_rgba(17,17,17,0.45)] md:py-5"
                   >
                     <span className="absolute inset-0 translate-y-full bg-lime transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
                     <div className="relative flex items-center justify-between gap-6 pad group-hover:text-coal">
@@ -227,7 +229,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                           {next.title}
                         </div>
                       </div>
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-ink transition-transform duration-500 group-hover:-rotate-45 group-hover:bg-ink group-hover:text-lime md:h-14 md:w-14">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-coal transition-transform duration-500 group-hover:-rotate-45 group-hover:bg-coal group-hover:text-lime md:h-14 md:w-14">
                         <ArrowRight className="h-5 w-5" />
                       </span>
                     </div>

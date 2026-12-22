@@ -84,8 +84,8 @@ export default function Contact() {
         {/* Rows */}
         <ul className="mt-14 max-w-4xl">
           <li className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-b border-ink py-5 md:grid-cols-[220px_1fr_auto] md:py-6">
-            <span className="col-span-2 text-sm uppercase tracking-wide text-ink/60 md:col-span-1 md:text-2xl md:text-ink/70">Email</span>
-            <a href={`mailto:${site.email}`} className="min-w-0 truncate text-base sm:text-xl font-semibold tracking-tight hover:underline md:text-2xl lg:text-4xl">
+            <span className="col-span-2 text-sm uppercase tracking-wide text-ink/65 md:col-span-1 md:text-2xl md:text-ink/70">Email</span>
+            <a href={`mailto:${site.email}`} className="min-w-0 text-[15px] [overflow-wrap:anywhere] min-[390px]:text-base sm:text-xl font-semibold tracking-tight hover:underline md:text-2xl lg:text-4xl">
               {site.email}
             </a>
             <button
@@ -103,8 +103,8 @@ export default function Contact() {
           {site.socials.map((s) => (
             <li key={s.label} className="border-b border-ink">
               <a href={s.href} target="_blank" rel="noreferrer" className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-5 md:grid-cols-[220px_1fr_auto] md:py-6">
-                <span className="col-span-2 text-sm uppercase tracking-wide text-ink/60 md:col-span-1 md:text-2xl md:text-ink/70">{s.label}</span>
-                <span className="min-w-0 truncate text-base sm:text-xl font-semibold tracking-tight underline decoration-1 underline-offset-[6px] transition-transform duration-500 group-hover:translate-x-2 group-hover:decoration-lime group-hover:decoration-4 md:text-2xl lg:text-4xl">
+                <span className="col-span-2 text-sm uppercase tracking-wide text-ink/65 md:col-span-1 md:text-2xl md:text-ink/70">{s.label}</span>
+                <span className="min-w-0 text-[15px] [overflow-wrap:anywhere] min-[390px]:text-base sm:text-xl font-semibold tracking-tight underline decoration-1 underline-offset-[6px] transition-transform duration-500 group-hover:translate-x-2 group-hover:decoration-lime group-hover:decoration-4 md:text-2xl lg:text-4xl">
                   {handle(s.href)}
                 </span>
                 <ArrowUpRight className="h-6 w-6 transition-transform duration-500 group-hover:rotate-45" />
@@ -132,18 +132,18 @@ export default function Contact() {
       <footer className="relative mt-24 md:mt-32">
         <div className="-rotate-1 bg-lime py-3">
           <Marquee
-            items={[site.fullName, "Multimedia designer", `Portfolio ${site.year}`]}
+            items={[site.fullName, site.title, `Portfolio ${site.year}`]}
             speed={30}
             separator="✦"
             className="wide text-xl tracking-[-0.02em] md:text-3xl"
           />
         </div>
-        <div className="bg-ink text-paper">
+        <div className="bg-night text-chalk">
           <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6">
             <span className="label">
               © {site.year} {site.fullName}
             </span>
-            <span className="label text-paper/60">
+            <span className="label text-chalk/60">
               {site.location} · {time} WIB
             </span>
             <button type="button" onClick={() => scrollToId("top")} className="group label flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-ink">
@@ -152,7 +152,7 @@ export default function Contact() {
             </button>
           </div>
           <div ref={nameRef} className="select-none overflow-hidden" aria-hidden>
-            <motion.div style={{ y: nameY }} className="wide pb-10 pt-2 text-center text-[8.4vw] leading-[0.9] text-paper md:pb-16">
+            <motion.div style={{ y: nameY }} className="wide pb-10 pt-2 text-center text-[8.4vw] leading-[0.9] text-chalk md:pb-16">
               <span className="block">Fabian Ahmad</span>
               <span className="block">
                 Revindra<span className="text-lime">.</span>

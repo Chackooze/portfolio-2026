@@ -4,9 +4,11 @@
  *  Adding a project = adding one object to the `projects` array.
  *  No component changes needed.
  *
- *  Images live in /public/projects/. Use `.webp` (~1600px wide).
- *  `featured: true` → shown large in "Selected Works".
- *  Array order = display order. The asymmetric layout is automatic.
+ *  Images live in /public/projects/<project>/NN-name.webp. Convert raw
+ *  files with `npm run images -- import <project> <files or folder>`.
+ *  Array order = display order in the archive.
+ *  Selected Works order = `featuredSlugs` below (site and PDF both use it).
+ *  After any change: `npm run release` (images, PDF, build, tests).
  *
  *  Optional fields (year, client, role, challenge, process, outcome,
  *  gallery, video, link) only appear on the site when filled in.
@@ -23,6 +25,12 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
   { name: "3D", short: "3D", items: ["Product Render", "3D Modeling", "3D Animation"] },
   { name: "Video & Motion", short: "Video", items: ["Cinematic", "Short Movie", "Video Clip", "Clip Edit", "2D Animation"] },
 ];
+
+/** "Selected Works" on the site and the Featured chapter of the PDF, in this order. */
+export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina"];
+
+/** Chapter order in the PDF. */
+export const pdfCategoryOrder: Category[] = ["BAZNAS RI", "UI/UX Design", "3D", "Graphic Design", "Drawing & Illustration", "Video & Motion"];
 
 /** Placeholder art for projects without images. */
 export type Art = {
@@ -42,7 +50,6 @@ export type Project = {
   year?: number;
   client?: string;
   role?: string;
-  featured?: boolean;
   cover?: string;
   gallery?: string[];
   video?: string; // YouTube/Vimeo embed URL
@@ -54,9 +61,9 @@ export type Project = {
 };
 
 const img = (n: string) => `/projects/${n}.webp`;
-// YouTube helpers: thumbnail (falls back to hqdefault if maxres is missing) + privacy-friendly embed
-const yt = (id: string) => ({
-  cover: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+// YouTube: local thumbnail (public/projects/video/<name>.webp) + privacy-friendly embed
+const yt = (id: string, name: string) => ({
+  cover: `/projects/video/${name}.webp`,
   video: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
   link: `https://www.youtube.com/watch?v=${id}`,
 });
@@ -85,8 +92,6 @@ export const projects: Project[] = [
     cover: img("poster-series"),
     art: { bg: "#CFEAF9", fg: "#111111", shape: "arch" },
   },
-
-
 
   /* ─── Drawing ─── */
   {
@@ -170,13 +175,10 @@ export const projects: Project[] = [
     art: { bg: "#111111", fg: "#D7F55A", shape: "grid" },
   },
 
-
-
   {
     slug: "framerent-camera-rental",
     title: "FrameRent: Camera Rental Web App",
     category: "UI/UX Design",
-    featured: true,
     type: "Web App",
     client: "Group project",
     year: 2026,
@@ -235,7 +237,6 @@ export const projects: Project[] = [
     slug: "bottle-3d-animation",
     title: "Bottle 3D Animation",
     category: "3D",
-    featured: true,
     type: "3D Animation",
     description: "Product animation of three labelled glass bottles in a moody, low-key setup.",
     tools: ["Blender"],
@@ -290,7 +291,7 @@ export const projects: Project[] = [
     description: "Music video clip with green-screen compositing, produced for an Audio Video course.",
     tools: ["Premiere Pro", "After Effects"],
     year: 2025,
-    ...yt("QCOujBVI4D0"),
+    ...yt("QCOujBVI4D0", "video-clip"),
     art: { bg: "#EDEDED", fg: "#111111", shape: "type", glyph: "▶" },
   },
   {
@@ -301,7 +302,7 @@ export const projects: Project[] = [
     description: "Fast-paced Rainbow Six Siege gameplay montage with kinetic typography and effects.",
     tools: ["After Effects", "Premiere Pro"],
     year: 2025,
-    ...yt("NRnLSAn3gOI"),
+    ...yt("NRnLSAn3gOI", "clip-edit"),
     art: { bg: "#D7F55A", fg: "#111111", shape: "type", glyph: "▶" },
   },
   {
@@ -312,7 +313,7 @@ export const projects: Project[] = [
     description: "Coursework video for an Audio Video class, shot and edited from start to finish.",
     tools: ["Premiere Pro", "DaVinci Resolve"],
     year: 2025,
-    ...yt("70dALychgaw"),
+    ...yt("70dALychgaw", "audio-video-project"),
     art: { bg: "#111111", fg: "#D7F55A", shape: "type", glyph: "▶" },
   },
   {
@@ -323,7 +324,7 @@ export const projects: Project[] = [
     description: "3D animation modeled, lit, animated and rendered in Blender.",
     tools: ["Blender"],
     year: 2025,
-    ...yt("z-Byi1B2SuI"),
+    ...yt("z-Byi1B2SuI", "blender-3d-animation"),
     art: { bg: "#CFEAF9", fg: "#111111", shape: "cube" },
   },
   {
@@ -344,7 +345,6 @@ export const projects: Project[] = [
     slug: "baznas-rakornas-grand-awards",
     title: "Rakornas & Grand BAZNAS Awards 2026",
     category: "BAZNAS RI",
-    featured: true,
     client: "BAZNAS RI",
     role: "Graphic Designer",
     type: "Event Branding",
@@ -370,7 +370,6 @@ export const projects: Project[] = [
     slug: "baznas-iconz",
     title: "ICONZ 10: International Conference of Zakat",
     category: "BAZNAS RI",
-    featured: true,
     client: "BAZNAS RI",
     role: "Logo, Identity & Website Design",
     type: "Event Branding · Website",
@@ -488,7 +487,6 @@ export const projects: Project[] = [
     slug: "baznas-website-uiux",
     title: "BAZNAS Website 2.0 Redesign",
     category: "BAZNAS RI",
-    featured: true,
     client: "BAZNAS RI",
     role: "UI/UX & Graphic Designer",
     type: "Website UI/UX · Rebrand",

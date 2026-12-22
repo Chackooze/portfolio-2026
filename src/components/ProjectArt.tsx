@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { Project } from "../data/projects";
+import { responsive } from "../lib/images";
 import { ease } from "./ui";
 
 /**
@@ -13,12 +14,14 @@ export default function ProjectArt({
   reveal = true,
   hoverZoom = true,
   eager = false,
+  sizes = "100vw",
 }: {
   project: Project;
   className?: string;
   reveal?: boolean;
   hoverZoom?: boolean;
   eager?: boolean;
+  sizes?: string;
 }) {
   const reduced = useReducedMotion();
   const { art } = project;
@@ -39,17 +42,9 @@ export default function ProjectArt({
       >
         {project.cover ? (
           <img
-            src={project.cover}
+            {...responsive(project.cover, sizes)}
             alt={`${project.title} · ${project.type}`}
             loading={eager ? "eager" : "lazy"}
-            onLoad={(e) => {
-              // YouTube serves a 120x90 grey placeholder when maxres is missing
-              const el = e.currentTarget;
-              if (el.src.includes("maxresdefault") && el.naturalWidth <= 120) ytFallback(el);
-            }}
-            onError={(e) => {
-              if (e.currentTarget.src.includes("maxresdefault")) ytFallback(e.currentTarget);
-            }}
             decoding="async"
             className="h-full w-full object-cover"
           />
@@ -111,8 +106,8 @@ function Placeholder({ project }: { project: Project }) {
           x={shape === "type" ? 200 : 360}
           y={shape === "type" ? 190 : 270}
           textAnchor={shape === "type" ? "middle" : "end"}
-          fontFamily="Anton, Impact, sans-serif"
-          fontWeight={400}
+          fontFamily="Geist, Arial, sans-serif"
+          fontWeight={800}
           fontSize={shape === "type" ? 140 : 44}
           fill={fg}
           
@@ -122,10 +117,4 @@ function Placeholder({ project }: { project: Project }) {
       )}
     </svg>
   );
-}
-
-/* sddefault is 4:3 with black bars around 16:9 video: zoom in to crop them */
-function ytFallback(el: HTMLImageElement) {
-  el.src = el.src.replace("maxresdefault", "sddefault");
-  el.style.transform = "scale(1.34)";
 }

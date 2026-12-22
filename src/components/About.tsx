@@ -84,7 +84,7 @@ export default function About() {
               </motion.span>
               <motion.span
                 aria-hidden
-                className="script absolute left-[34%] top-[46%] block text-[26vw] leading-none text-skyd md:text-[10vw] xl:text-[9.6rem]"
+                className="script absolute left-[34%] top-[46%] block text-[26vw] leading-none text-azure md:text-[10vw] xl:text-[9.6rem]"
                 initial={reduced ? false : { opacity: 0, y: 30, rotate: -8 }}
                 whileInView={{ opacity: 1, y: 0, rotate: -6 }}
                 viewport={{ once: true }}
@@ -117,7 +117,7 @@ export default function About() {
                 {education.map((e) => (
                   <li key={e.school}>
                     <div className="font-semibold">{e.school}</div>
-                    <div className="text-sm text-ink/60">
+                    <div className="text-sm text-ink/65">
                       {e.program} · {e.period}
                     </div>
                   </li>
@@ -137,6 +137,8 @@ export default function About() {
                 <img
                   src={site.photo}
                   alt={`Portrait of ${site.fullName}`}
+                  width={992}
+                  height={1317}
                   loading="lazy"
                   decoding="async"
                   className="w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_62%,transparent_96%)] [mask-image:linear-gradient(to_bottom,#000_62%,transparent_96%)]"
@@ -167,7 +169,7 @@ export default function About() {
                     whileHover={{ y: -4 }}
                     className="group relative flex aspect-square items-center justify-center"
                   >
-                    <img src={t.icon} alt={t.name} loading="lazy" className="h-full w-full object-contain drop-shadow-[0_6px_10px_rgba(17,17,17,0.18)]" />
+                    <img src={t.icon} alt="" width={96} height={96} loading="lazy" className="h-full w-full object-contain drop-shadow-[0_6px_10px_rgba(17,17,17,0.18)]" />
                     <span className="label pointer-events-none absolute -bottom-7 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-[9px] text-paper opacity-0 transition-opacity group-hover:opacity-100">
                       {t.name}
                     </span>
@@ -204,7 +206,7 @@ export default function About() {
               ].map((s) => (
                 <div key={s.l} className="rounded-xl bg-sky px-3 py-3">
                   <div className="wide text-2xl tracking-[-0.03em]">{s.n}</div>
-                  <div className="label mt-1 text-ink/60">{s.l}</div>
+                  <div className="label mt-1 text-ink/65">{s.l}</div>
                 </div>
               ))}
             </Reveal>

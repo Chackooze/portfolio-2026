@@ -1,16 +1,15 @@
 """
-Build public/Fabian-Ahmad-Revindra-Portfolio-2027.pdf from the site data.
+Builds public/<site.pdfUrl> and public/og-image.png from the site data.
 
-    npx esbuild src/data/projects.ts src/data/site.ts src/data/experience.ts \
-        --outdir=/tmp/pdf/data --format=esm
-    node scripts/dump_data.mjs          # -> /tmp/pdf/data.json
-    python3 scripts/build_pdf.py        # needs Pillow + Playwright (chromium)
+Do not run this directly, use:  npm run pdf
+(it passes the folder that holds data.json; needs Pillow + Playwright chromium)
 
 Pages are 16:9 landscape (1920x1080 CSS px) so the PDF reads like a deck.
 """
 import html
 import json
 import os
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -18,17 +17,17 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
-TMP = Path("/tmp/pdf")
+TMP = Path(sys.argv[1])
 IMG = TMP / "img"
-OUT = PUB / "Fabian-Ahmad-Revindra-Portfolio-2027.pdf"
 FONTS = ROOT / "node_modules/@fontsource"
 
-data = json.loads((TMP / "data.json").read_text())
+data = json.loads((TMP / "data.json").read_text(encoding="utf-8"))
 site, projects = data["site"], data["projects"]
+OUT = PUB / site["pdfUrl"].lstrip("/")
+HOST = site["url"].split("://")[1]
 experiences, education = data["experiences"], data["education"]
 
-ORDER = ["BAZNAS RI", "UI/UX Design", "3D", "Graphic Design", "Drawing & Illustration", "Video & Motion"]
-FEATURED = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina"]
+ORDER, FEATURED = data["pdfCategoryOrder"], data["featuredSlugs"]
 MAX_GALLERY = 6
 
 e = html.escape
@@ -182,7 +181,7 @@ def add(html_: str):
 
 
 # ---- cover
-marq = "".join(f"<span>{t}</span><span>✦</span>" for t in [site["fullName"], site["title"], "Portfolio 2027"] * 4)
+marq = "".join(f"<span>{t}</span><span>✦</span>" for t in [site["fullName"], site["title"], f"Portfolio {site['year']}"] * 4)
 add(f"""<section class="page cover">
 <div class="blob" style="left:-200px;top:120px;width:700px;height:600px"></div>
 <div class="blob" style="right:-180px;bottom:-120px;width:760px;height:560px"></div>
@@ -190,7 +189,7 @@ add(f"""<section class="page cover">
 <div class="ring"></div>
 <div class="wide word">P<span class="o">O</span>RTFOLIO</div>
 <div class="script name">{e(site["fullName"])}</div>
-<div class="meta"><span class="chip label" style="font-size:16px"><span class="dot"></span>{e(site["title"])} · {e(site["location"])} · 2027</span></div>
+<div class="meta"><span class="chip label" style="font-size:16px"><span class="dot"></span>{e(site["title"])} · {e(site["location"])} · {site["year"]}</span></div>
 </section>""")
 
 # ---- about
@@ -221,7 +220,7 @@ def project_page(p: dict, idx: int, featured: bool):
     url = p.get("link") or ""
     if is_video and not url:
         v = p["video"]
-        url = ("https://youtu.be/" + v.split("/embed/")[1].split("?")[0]) if "/embed/" in v else "https://portoflio2026.netlify.app/#work"
+        url = ("https://youtu.be/" + v.split("/embed/")[1].split("?")[0]) if "/embed/" in v else f"{site['url']}/#/work/{p['slug']}"
     rows = []
     for k, lbl in (("client", "Client"), ("role", "Role"), ("year", "Year")):
         if p.get(k):
@@ -243,10 +242,10 @@ def project_page(p: dict, idx: int, featured: bool):
     gal = [x for x in (img(g, 1100) for g in gal) if x]
     if len(gal) >= 2:
         n = len(gal)
-        cols = {2: "1fr 1fr", 3: "1fr 1fr 1fr", 4: "1fr 1fr", 5: "1fr 1fr 1fr", 6: "1fr 1fr 1fr"}[n]
-        rowsg = "1fr" if n <= 3 else "1fr 1fr"
+        cols = {2: "1fr 1fr", 3: "1.9fr 1fr", 4: "1fr 1fr", 5: "1fr 1fr 1fr", 6: "1fr 1fr 1fr"}[n]
+        rowsg = "1fr" if n <= 2 else "1fr 1fr"
         cells = "".join(
-            f'<div style="{"grid-row:span 2" if (n == 5 and i == 0) else ""}"><img src="{s}"></div>' for i, s in enumerate(gal)
+            f'<div style="{"grid-row:span 2" if (n in (3, 5) and i == 0) else ""}"><img src="{s}"></div>' for i, s in enumerate(gal)
         )
         add(f"""<section class="page gal"><div class="hd"><h3>{e(p["title"])}</h3><span class="label">Gallery · {n} of {len(p.get("gallery", []))}</span></div>
 <div class="grid" style="grid-template-columns:{cols};grid-template-rows:{rowsg}">{cells}</div>{foot(len(pages) + 1, p["category"])}</section>""")
@@ -279,7 +278,7 @@ rows = "".join(
         ("LinkedIn", "linkedin.com/in/fabianahmadrevindra"),
         ("Behance", "behance.net/fabianrevindra"),
         ("GitHub", "github.com/Chackooze"),
-        ("Website", "portoflio2026.netlify.app"),
+        ("Website", HOST),
     ]
 )
 add(f"""<section class="page close"><div class="label" style="position:absolute;left:96px;top:96px"><span class="dot"></span>Contact</div>
@@ -287,7 +286,7 @@ add(f"""<section class="page close"><div class="label" style="position:absolute;
 <div class="list">{rows}</div></section>""")
 
 doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(pages)}</body></html>"
-(TMP / "portfolio.html").write_text(doc)
+(TMP / "portfolio.html").write_text(doc, encoding="utf-8")
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -296,6 +295,25 @@ with sync_playwright() as pw:
     pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(800)
     pg.pdf(path=str(OUT), width="1920px", height="1080px", print_background=True, prefer_css_page_size=True)
+
+    # share image (1200x630): the same composition as the hero
+    og = f"""<!doctype html><meta charset="utf-8"><style>{CSS}
+.og{{width:1200px;height:630px;position:relative;overflow:hidden;background:#F4F5F1}}
+.og .b{{position:absolute;border-radius:50%;filter:blur(50px);background:#A9D8F4}}
+.og .w{{position:absolute;left:0;right:0;top:162px;text-align:center;font-size:206px;line-height:.88}}
+.og .w i{{font-style:normal;color:#D7F55A;-webkit-text-stroke:3px #111}}
+.og svg{{position:absolute;left:54px;top:118px;width:1092px;height:262px}}
+.og .n{{position:absolute;left:0;right:0;top:384px;text-align:center;font-size:82px;line-height:1}}
+.og .t{{position:absolute;left:0;right:0;bottom:0;height:62px;line-height:62px;background:#D7F55A;text-align:center;font-size:20px}}
+</style><div class="og"><div class="b" style="left:-120px;top:20px;width:430px;height:380px"></div><div class="b" style="right:-140px;bottom:-40px;width:480px;height:400px"></div>
+<svg viewBox="0 0 1000 420" fill="none" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M140 270 C 60 190, 300 70, 620 58 C 905 46, 1000 140, 905 222 C 800 310, 420 372, 205 330 C 40 298, 70 205, 310 150 C 540 98, 870 104, 950 178" stroke="#7CC3EE" stroke-width="7" stroke-linecap="round"/></svg>
+<div class="wide w">P<i>O</i>RTFOLIO</div><div class="script n">{e(site["fullName"])}</div>
+<div class="t label">{e(site["title"])} &nbsp;✦&nbsp; {site["year"]}</div></div>"""
+    (TMP / "og.html").write_text(og, encoding="utf-8")
+    pg.set_viewport_size({"width": 1200, "height": 630})
+    pg.goto((TMP / "og.html").as_uri(), wait_until="networkidle")
+    pg.evaluate("document.fonts.ready")
+    pg.screenshot(path=str(PUB / "og-image.png"))
     b.close()
 
 print(f"{len(pages)} pages -> {OUT} ({os.path.getsize(OUT) / 1e6:.1f} MB)")
