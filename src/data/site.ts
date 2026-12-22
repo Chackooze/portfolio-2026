@@ -16,9 +16,9 @@ export const site = {
   year: 2027,
   since: 2020,
 
-  // Short label shown in hero, nav, and contact
-  status: "Portfolio 2027",
-  statusShort: "Portfolio 2027",
+  // Availability label: long version in Contact, short version in the nav and mobile menu
+  status: "Open to internships from January 2027",
+  statusShort: "Open to internships",
 
   headline: ["I turn ideas", "into visual", "experiences."],
 
@@ -34,7 +34,7 @@ export const site = {
   ],
 
   // CV path (put the file in /public, e.g. "/cv-revindra.pdf"). Leave empty to hide the button.
-  cvUrl: "",
+  cvUrl: "/Fabian-Ahmad-Revindra-CV.pdf",
   /** Built by `npm run pdf` */
   pdfUrl: "/Fabian-Ahmad-Revindra-Portfolio-2027.pdf",
 

@@ -169,9 +169,22 @@ export const projects: Project[] = [
     category: "UI/UX Design",
     role: "UI/UX Designer",
     type: "Redesign",
-    description: "Dark-mode redesign concept for the Wattpad reading app: onboarding, home, discovery, library, and premium screens.",
+    // TO CONFIRM: year and context (personal study or a campus UI/UX assignment)
+    description:
+      "A dark-mode redesign concept for the Wattpad reading app, covering the whole first-run journey and the four main tabs: onboarding, sign-up, genre picks, home, discovery, library, updates and the Premium paywall. Nine high-fidelity screens in Figma, keeping Wattpad's orange as the only accent.",
     tools: ["Figma"],
     cover: img("wattpad"),
+    // TO CONFIRM: the goal below is inferred from the screens
+    challenge:
+      "Readers spend long sessions in Wattpad, often at night, and new users meet sign-up, genre setup and a Premium offer before they read anything. The goal was a calmer dark interface and a shorter, clearer path from opening the app to the first story.",
+    process: [
+      "Onboarding: a cover carousel with the promise \"Where stories live\" and one main button, Join for free.",
+      "Sign-up: Facebook, Google or Apple first, then email with password rules shown before the user types.",
+      "Personalise: pick up to three genres, then an \"All done\" screen that leads straight to reading.",
+      "Main tabs: a home feed with \"Because you like…\" rows, tag search, a library split into current reads, archive and reading lists, and updates for notifications and messages.",
+      "Premium: three plans side by side with the yearly plan highlighted, a 7-day free trial and a clear \"Not now\".",
+    ],
+    outcome: "Nine screens that read as one system: one accent colour, one card style and the same bottom navigation on every tab.",
     art: { bg: "#111111", fg: "#D7F55A", shape: "grid" },
   },
 
@@ -181,11 +194,11 @@ export const projects: Project[] = [
     category: "UI/UX Design",
     type: "Web App",
     role: "UI/UX Designer & Full-Stack Developer",
-    client: "Campus project",
+    client: "Campus project · Cloud Computing course",
     year: 2026,
     description:
-      "A PHP web app for renting cameras and film gear: browse the catalog with live stock per date, pick rental dates, pay online in real time through DOKU (QRIS, e-wallet or virtual account), then pick up the gear with an order code once an admin approves it. I designed the UI/UX, built the frontend and backend, connected the DOKU payment and Auth0 login, and set up the hosting.",
-    tools: ["PHP", "Laravel", "Rust", "DOKU Payment", "Auth0"],
+      "A web app for renting cameras, lenses, lighting, tripods and grip: browse the catalog with live stock per date, pick rental dates, pay online through DOKU (QRIS, e-wallet or virtual account), then collect the gear with an order code once an admin approves it. I designed the UI/UX, built the frontend and backend, connected the DOKU payment and Auth0 login, and set up the hosting. It was later rebuilt in Rust.",
+    tools: ["PHP", "Laravel", "MySQL", "Rust", "DOKU Payment", "Auth0"],
     link: "https://kelompok2rj23b.online/",
     cover: "/projects/framerent/cover.webp",
     gallery: [
@@ -197,12 +210,18 @@ export const projects: Project[] = [
       "/projects/framerent/04-login.webp",
       "/projects/framerent/03-faq.webp",
     ],
+    challenge:
+      "Small rental shops still take bookings over chat: customers ask what is in stock, rental dates clash, every transfer has to be matched by hand and nobody records the condition of the gear at handover. FrameRent moves stock, dates, payment and handover into one website.",
     process: [
-      "Pick gear: search the catalog of cameras, lenses, lighting, tripods and grip, with remaining stock shown per item.",
-      "Set dates: choose start and end dates, and stock is calculated for exactly those days.",
-      "Pay online: checkout runs through DOKU with QRIS, e-wallets or virtual accounts, and the order updates as soon as payment lands.",
-      "Pick up: an admin approves the order and the customer shows the order code at pickup.",
+      "Pick gear: search and filter the catalog, with stock calculated for the exact rental dates and a 30-day availability calendar.",
+      "Check out safely: stock is checked inside a locked database transaction, so two people can't book the last unit at the same time.",
+      "Pay online: checkout runs through DOKU with QRIS, e-wallets or virtual accounts. An order is marked paid only from a verified DOKU notification, never from the customer's click.",
+      "Sign in with a verified email: login runs through Auth0, and accounts with unverified or throwaway emails are refused.",
+      "Hand over with proof: the renter uploads a photo at pickup and at return, and the admin checks the return before closing the order.",
+      "Track the gear: with the renter's consent at checkout, a GPS tracker records the route only while the gear is out, shown on a live map for the admin.",
     ],
+    outcome:
+      "Built in nine prototype rounds and live on its own domain. All 20 functional test scenarios passed, from login and payment to photo proof and access control. When Midtrans refused production QRIS, I switched the whole payment flow to DOKU. GPS tracking was tested with a route simulator and a phone, not yet with a physical tracker.",
     art: { bg: "#111111", fg: "#D7F55A", shape: "circle" },
   },
 
@@ -212,9 +231,20 @@ export const projects: Project[] = [
     title: "CPlus+ Serum Render",
     category: "3D",
     type: "Product Render",
-    description: "3D product visualization of the CPlus+ serum bottle and dropper, with studio lighting, shadow play, and a laptop mockup presentation.",
+    role: "3D Artist",
+    // TO CONFIRM: year, and whether CPlus+ is a real client or a study brand
+    description:
+      "A 3D product visualization of the CPlus+ serum: amber glass bottle, peach label and a floating dropper, lit like a studio shoot with soft window shadows. The label is the packaging I designed for the brand, shown in the Brand & Promo Collection.",
     tools: ["Blender"],
     cover: img("cplus-3d"),
+    challenge: "Show a small skincare bottle so it feels premium and real before the product exists, and give the brand images it can use on a website, ads and social posts.",
+    process: [
+      "Modeling: bottle, cap and glass dropper built to real proportions, with the label wrapped on as a texture.",
+      "Materials: tinted amber glass, a soft-touch label and a glossy black rubber bulb.",
+      "Lighting: one key light through a window-blind shape for long diagonal shadows, so the bottle reads clearly on a plain wall.",
+      "Variations: a cool grey set and a warm beige set from the same scene, then a laptop mockup to show the render in use.",
+    ],
+    outcome: "A small set of hero renders in two moods, ready for a product page, ads and the brand's social feed.",
     art: { bg: "#EDEDED", fg: "#111111", shape: "cube" },
   },
   {
@@ -222,9 +252,20 @@ export const projects: Project[] = [
     title: "3D Interior Renders",
     category: "3D",
     type: "3D Modeling",
-    description: "Interior modeling and rendering: bedrooms, kitchens, living spaces, and staircases with natural and night lighting.",
+    role: "3D Artist",
+    // TO CONFIRM: year and context (likely the Environment & Interior Design course)
+    description:
+      "A collection of interior spaces modeled and rendered in Blender: a music and work bedroom, a teal kitchen with a breakfast bar, a bright minimalist study, a café corner with plants and a small auditorium, each shown in both daylight and night lighting, plus cutaway views that show the whole layout at once.",
     tools: ["Blender"],
     cover: img("interior-3d"),
+    challenge: "Make a room feel lived-in and believable from a plan alone, and show the same space at different times of day so the lighting choices are easy to judge.",
+    process: [
+      "Layout: block out each room to real furniture sizes before adding detail.",
+      "Cutaways: open isometric views that show the whole floor plan and how people move through it.",
+      "Materials: wood, fabric, metal and painted walls chosen to give each room its own mood.",
+      "Lighting: natural daylight from the windows, then warm lamps for a night version of the same scene.",
+    ],
+    outcome: "A set of rooms with day and night versions, showing modeling, lighting and material work beyond product renders.",
     art: { bg: "#1C1C1C", fg: "#FFFFFF", shape: "cube" },
   },
   {

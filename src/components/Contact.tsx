@@ -25,7 +25,7 @@ export default function Contact() {
       window.location.href = `mailto:${site.email}`;
     }
   };
-  const subject = encodeURIComponent("Project Inquiry");
+  const subject = encodeURIComponent(`Internship opportunity for ${site.fullName}`);
   const handle = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
   return (
@@ -34,7 +34,7 @@ export default function Contact() {
       <Splatter className="-right-20 bottom-40 h-[28rem] w-[28rem] md:h-[40rem] md:w-[40rem]" seed={61} density={40} />
 
       <div className="wrap relative">
-        <Eyebrow index="04">Contact</Eyebrow>
+        <Eyebrow index="05">Contact</Eyebrow>
 
         <h2 className="mt-8" aria-label="Contact and connect">
           <motion.span
@@ -70,9 +70,9 @@ export default function Contact() {
         </h2>
 
         <Reveal className="mt-10 max-w-2xl text-2xl leading-snug text-ink/80 md:text-3xl">
-          Have a project or a role in mind?
+          Hiring a design intern for 2027?
           <br />
-          Let&apos;s talk about what I can bring to your team.
+          I&apos;m free from January and happy to talk about the role.
         </Reveal>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -116,16 +116,16 @@ export default function Contact() {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Button variant="dark" href={`mailto:${site.email}?subject=${subject}`} icon={<ArrowUpRight className="h-4 w-4" />}>
-            Start a project
-          </Button>
-          <Button variant="light" href={site.pdfUrl} download icon={<Download className="h-4 w-4" />}>
-            Portfolio PDF
+            Email me about a role
           </Button>
           {site.cvUrl && (
             <Button variant="light" href={site.cvUrl} download icon={<Download className="h-4 w-4" />}>
               Download CV
             </Button>
           )}
+          <Button variant="light" href={site.pdfUrl} download icon={<Download className="h-4 w-4" />}>
+            Portfolio PDF
+          </Button>
         </div>
       </div>
 

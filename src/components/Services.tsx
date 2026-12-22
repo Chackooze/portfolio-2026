@@ -56,8 +56,8 @@ export default function Services() {
       <Splatter className="left-[8%] top-[18%] h-60 w-60" seed={51} density={16} />
 
       <div className="wrap relative">
-        <Eyebrow index="03">Services</Eyebrow>
-        <h2 className="mt-8 text-center" aria-label="Services and tools">
+        <Eyebrow index="04">Skills</Eyebrow>
+        <h2 className="mt-8 text-center" aria-label="Skills and tools">
           <motion.span
             aria-hidden
             className="wide block text-[12.5vw] md:text-[9vw] xl:text-[8.6rem]"
@@ -66,7 +66,7 @@ export default function Services() {
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease }}
           >
-            Services
+            Skills
           </motion.span>
           <span aria-hidden className="mt-2 flex items-center justify-center gap-3 md:gap-5">
             <motion.span

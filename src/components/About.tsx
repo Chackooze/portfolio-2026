@@ -1,7 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { education } from "../data/experience";
 import { projects, type Category } from "../data/projects";
 import { allTools } from "../data/tools";
 import { scrollToId } from "../lib/scroll";
@@ -108,20 +107,6 @@ export default function About() {
                   with stakeholders reviewing every round. It taught me to work from a brief, take feedback fast and keep brand guidelines tight.
                 </p>
               </div>
-            </Reveal>
-
-            <Reveal className="mt-10" delay={0.1}>
-              <h3 className="wide text-xl tracking-[-0.02em]">Education</h3>
-              <ul className="mt-4 space-y-4">
-                {education.map((e) => (
-                  <li key={e.school}>
-                    <div className="font-semibold">{e.school}</div>
-                    <div className="text-sm text-ink/65">
-                      {e.program} · {e.period}
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </Reveal>
           </div>
 

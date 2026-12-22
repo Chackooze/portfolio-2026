@@ -11,8 +11,9 @@ import { ease } from "./ui";
 const links = [
   { id: "about", label: "About" },
   { id: "work", label: "Works" },
+  { id: "experience", label: "Experience" },
   { id: "code", label: "Code" },
-  { id: "services", label: "Services" },
+  { id: "services", label: "Skills" },
   { id: "contact", label: "Contact" },
 ].filter((l) => l.id !== "code" || focus.showCode);
 

@@ -88,9 +88,15 @@ export default function Hero({ ready }: { ready: boolean }) {
           <Button onClick={() => scrollToId("work")} icon={<ArrowDownRight className="h-4 w-4" />}>
             Explore works
           </Button>
-          <Button variant="light" onClick={() => scrollToId("contact")} icon={<ArrowUpRight className="h-4 w-4" />}>
-            Let&apos;s talk
-          </Button>
+          {site.cvUrl ? (
+            <Button variant="light" href={site.cvUrl} download icon={<Download className="h-4 w-4" />}>
+              Download CV
+            </Button>
+          ) : (
+            <Button variant="light" onClick={() => scrollToId("contact")} icon={<ArrowUpRight className="h-4 w-4" />}>
+              Contact me
+            </Button>
+          )}
         </motion.div>
         <motion.div {...fade(0.8)} className="label flex flex-wrap gap-x-6 gap-y-1 text-ink/65 md:col-span-12">
           <span>Portfolio ©{site.year}</span>
