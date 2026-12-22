@@ -15,10 +15,10 @@ Needs Node 22.18 or newer. `npm run pdf` also needs Python 3 with Pillow and Pla
 
 | Command | What it does |
 |---|---|
-| `npm run release` | Everything before a push: images → PDF → build → tests |
+| `npm run release` | Before every push: images → build → tests (the PDF is separate) |
 | `npm run images` | Measures the project images and makes small versions of the covers |
 | `npm run images -- import <project> <files or folder>` | Converts raw images to `public/projects/<project>/NN-name.webp` (max 1800px, quality 80) and prints the gallery lines |
-| `npm run pdf` | Rebuilds the portfolio PDF and the share image from the site data |
+| `npm run pdf` | Rebuilds the portfolio PDF and the share image. Run it once, when a round of changes is finished |
 | `npm run check` | Checks the content and lists what each project still misses |
 | `npm test` | Browser tests: layout at 6 widths, menus, all project links, theme, PDF, WCAG AA |
 

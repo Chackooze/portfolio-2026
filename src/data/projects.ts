@@ -181,7 +181,7 @@ export const projects: Project[] = [
     category: "UI/UX Design",
     type: "Web App",
     role: "UI/UX Designer & Full-Stack Developer",
-    client: "Group project",
+    client: "Campus project",
     year: 2026,
     description:
       "A PHP web app for renting cameras and film gear: browse the catalog with live stock per date, pick rental dates, pay online in real time through DOKU (QRIS, e-wallet or virtual account), then pick up the gear with an order code once an admin approves it. I designed the UI/UX, built the frontend and backend, connected the DOKU payment and Auth0 login, and set up the hosting.",
@@ -190,9 +190,12 @@ export const projects: Project[] = [
     cover: "/projects/framerent/cover.webp",
     gallery: [
       "/projects/framerent/01-landing.webp",
+      "/projects/framerent/05-catalog.webp",
+      "/projects/framerent/06-doku-payment.webp",
+      "/projects/framerent/07-admin-dashboard.webp",
       "/projects/framerent/02-how-it-works.webp",
-      "/projects/framerent/03-faq.webp",
       "/projects/framerent/04-login.webp",
+      "/projects/framerent/03-faq.webp",
     ],
     process: [
       "Pick gear: search the catalog of cameras, lenses, lighting, tripods and grip, with remaining stock shown per item.",
