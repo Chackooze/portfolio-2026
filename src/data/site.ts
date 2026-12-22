@@ -6,7 +6,7 @@
 
 export const site = {
   /** Public address, no trailing slash. The ONLY place to change it: meta tags, sitemap and PDF read it from here. */
-  url: "https://portoflio2026.netlify.app",
+  url: "https://fabianrevindra.netlify.app",
   name: "Fabian Ahmad Revindra",
   // Full name (optional) · shown in About & footer
   fullName: "Fabian Ahmad Revindra",
