@@ -1,0 +1,95 @@
+/**
+ * Application links: the same site, introduced for one field.
+ *   /         general portfolio
+ *   /uiux     UI/UX and product design roles
+ *   /graphic  graphic and brand design roles
+ *
+ * To add a link, add an entry to `focusPages` and run `npm run og` + `npm run release`.
+ * Everything not listed here (archive, services, contact…) is shared by every link.
+ */
+import { featuredSlugs } from "./projects.ts";
+import { disciplines, rotatingWords, site } from "./site.ts";
+
+export type Focus = {
+  /** "" = main site, otherwise the address: /<path> */
+  path: string;
+  title: string;
+  intro: string;
+  /** About: "I'm <name>, <aboutRole>" */
+  aboutRole: string;
+  aboutLead: string;
+  aboutText: string;
+  /** Selected Works, in this order. 3, 4 or 6 projects fill the grid. */
+  featured: string[];
+  disciplines: string[];
+  rotatingWords: string[];
+  showCode: boolean;
+  /** Search and link-preview text */
+  description: string;
+  /** Link-preview image in /public, made by `npm run og` */
+  ogImage: string;
+};
+
+export const mainFocus: Focus = {
+  path: "",
+  title: site.title,
+  intro: site.intro,
+  aboutRole: "product & multimedia designer",
+  aboutLead: "Users first, then pixels.",
+  aboutText:
+    "I map the user flow, design the screens in Figma and turn them into a clickable prototype. Then I carry the same system into campaign visuals, motion, 3D and video, so the product and its launch look like one brand.",
+  featured: featuredSlugs,
+  disciplines,
+  rotatingWords,
+  showCode: true,
+  description:
+    "Portfolio of Fabian Ahmad Revindra, a product and multimedia designer from Jakarta: UI/UX and product design, graphic design, motion, video, 3D and event branding.",
+  ogImage: "/og-image.png",
+};
+
+export const focusPages: Focus[] = [
+  {
+    path: "uiux",
+    title: "UI/UX & Product Designer",
+    intro:
+      "A UI/UX and product designer who maps the flow, designs the screens in Figma and can build them too. Recent work: the BAZNAS Website 2.0 redesign and FrameRent, a camera rental web app I designed and developed end to end.",
+    aboutRole: "UI/UX & product designer",
+    aboutLead: "Users first, then pixels.",
+    aboutText:
+      "I map the user flow, design the screens in Figma and turn them into a clickable prototype. I also write frontend and backend code, so I design with real states, real data and real constraints in mind.",
+    // add "aura-ar-art-assistant" as the 4th once its screens are in
+    featured: ["baznas-website-uiux", "framerent-camera-rental", "baznas-iconz"],
+    disciplines: ["Product Design (UI/UX)", "Mobile & Web App Design", "Figma Prototyping", "Web & App Development", "Branding & Logo Design"],
+    rotatingWords: ["products", "interfaces", "user flows", "prototypes", "web apps"],
+    showCode: true,
+    description: "UI/UX and product design portfolio of Fabian Ahmad Revindra, Jakarta: website redesign, web apps, user flows and Figma prototypes.",
+    ogImage: "/og-uiux.png",
+  },
+  {
+    path: "graphic",
+    title: "Graphic & Brand Designer",
+    intro:
+      "A graphic and brand designer for campaigns, events and identities. Designing since 2020, now in-house at BAZNAS RI, Indonesia's national zakat agency, shipping campaign and event visuals for a national audience.",
+    aboutRole: "graphic & brand designer",
+    aboutLead: "One idea, every format.",
+    aboutText:
+      "I start from the brief, find the key visual and carry it across every format it needs: logo, stage screen, print, office space and social feed. The message stays clear and the brand stays recognizable at any size.",
+    featured: [
+      "baznas-rakornas-grand-awards",
+      "baznas-iconz",
+      "baznas-membasuh-luka-palestina",
+      "baznas-office-branding",
+      "baznas-lumbung-pangan",
+      "baznas-daily-design",
+    ],
+    disciplines: ["Campaign & Key Visual Design", "Branding & Logo Design", "Event Branding", "Character Design & Illustration", "Motion Graphics & Video Editing", "3D Product Rendering & Animation"],
+    rotatingWords: ["campaigns", "identities", "key visuals", "events", "posters"],
+    showCode: false,
+    description: "Graphic and brand design portfolio of Fabian Ahmad Revindra, Jakarta: campaigns, event branding, logo and identity, print and social media.",
+    ogImage: "/og-graphic.png",
+  },
+];
+
+/** The page being visited. Unknown addresses show the main site. */
+export const focus: Focus =
+  (typeof window !== "undefined" && focusPages.find((f) => f.path === window.location.pathname.replace(/^\/|\/$|\.html$/g, "").toLowerCase())) || mainFocus;

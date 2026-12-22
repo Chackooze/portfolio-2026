@@ -1,5 +1,5 @@
 """
-Builds public/<site.pdfUrl> and public/og-image.png from the site data.
+Builds public/<site.pdfUrl> from the site data.
 
 Do not run this directly, use:  npm run pdf
 (it passes the folder that holds data.json; needs Pillow + Playwright chromium)
@@ -295,25 +295,6 @@ with sync_playwright() as pw:
     pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(800)
     pg.pdf(path=str(OUT), width="1920px", height="1080px", print_background=True, prefer_css_page_size=True)
-
-    # share image (1200x630): the same composition as the hero
-    og = f"""<!doctype html><meta charset="utf-8"><style>{CSS}
-.og{{width:1200px;height:630px;position:relative;overflow:hidden;background:#F4F5F1}}
-.og .b{{position:absolute;border-radius:50%;filter:blur(50px);background:#A9D8F4}}
-.og .w{{position:absolute;left:0;right:0;top:162px;text-align:center;font-size:206px;line-height:.88}}
-.og .w i{{font-style:normal;color:#D7F55A;-webkit-text-stroke:3px #111}}
-.og svg{{position:absolute;left:54px;top:118px;width:1092px;height:262px}}
-.og .n{{position:absolute;left:0;right:0;top:384px;text-align:center;font-size:82px;line-height:1}}
-.og .t{{position:absolute;left:0;right:0;bottom:0;height:62px;line-height:62px;background:#D7F55A;text-align:center;font-size:20px}}
-</style><div class="og"><div class="b" style="left:-120px;top:20px;width:430px;height:380px"></div><div class="b" style="right:-140px;bottom:-40px;width:480px;height:400px"></div>
-<svg viewBox="0 0 1000 420" fill="none" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M140 270 C 60 190, 300 70, 620 58 C 905 46, 1000 140, 905 222 C 800 310, 420 372, 205 330 C 40 298, 70 205, 310 150 C 540 98, 870 104, 950 178" stroke="#7CC3EE" stroke-width="7" stroke-linecap="round"/></svg>
-<div class="wide w">P<i>O</i>RTFOLIO</div><div class="script n">{e(site["fullName"])}</div>
-<div class="t label">{e(site["title"])} &nbsp;✦&nbsp; {site["year"]}</div></div>"""
-    (TMP / "og.html").write_text(og, encoding="utf-8")
-    pg.set_viewport_size({"width": 1200, "height": 630})
-    pg.goto((TMP / "og.html").as_uri(), wait_until="networkidle")
-    pg.evaluate("document.fonts.ready")
-    pg.screenshot(path=str(PUB / "og-image.png"))
     b.close()
 
 print(f"{len(pages)} pages -> {OUT} ({os.path.getsize(OUT) / 1e6:.1f} MB)")

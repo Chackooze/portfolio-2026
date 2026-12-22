@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Download, Moon, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { focus } from "../data/focus";
 import { site } from "../data/site";
 import { scrollToId, lockScroll } from "../lib/scroll";
 import { useTheme } from "../lib/theme";
@@ -13,7 +14,7 @@ const links = [
   { id: "code", label: "Code" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },
-];
+].filter((l) => l.id !== "code" || focus.showCode);
 
 export default function Nav() {
   const [open, setOpen] = useState(false);

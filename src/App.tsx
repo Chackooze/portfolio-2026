@@ -11,6 +11,7 @@ import ProjectModal from "./components/ProjectModal";
 import Services from "./components/Services";
 import Works from "./components/Works";
 import { projects, type Project } from "./data/projects";
+import { focus } from "./data/focus";
 import { site } from "./data/site";
 import { Marquee } from "./components/ui";
 import { initSmoothScroll, lockScroll } from "./lib/scroll";
@@ -38,7 +39,7 @@ export default function App() {
 
   useEffect(() => {
     lockScroll(!!active);
-    document.title = active ? `${active.title} · ${site.name}` : `${site.name} · ${site.title} · Portfolio ${site.year}`;
+    document.title = active ? `${active.title} · ${site.name}` : `${site.name} · ${focus.title} · Portfolio ${site.year}`;
   }, [active]);
 
   const open = useCallback((p: Project) => {
@@ -66,14 +67,14 @@ export default function App() {
       <AnimatePresence>{intro && <Intro onDone={doneIntro} />}</AnimatePresence>
       <div>
         <div aria-hidden className="flex h-8 items-center overflow-hidden bg-lime">
-          <Marquee items={[`Portfolio ${site.year}`, site.fullName, site.title]} speed={40} separator="✦" className="label" />
+          <Marquee items={[`Portfolio ${site.year}`, site.fullName, focus.title]} speed={40} separator="✦" className="label" />
         </div>
         <Nav />
         <main>
           <Hero ready={!intro} />
           <About />
           <Works onOpen={open} />
-          <Code />
+          {focus.showCode && <Code />}
           <Services />
           <Contact />
         </main>

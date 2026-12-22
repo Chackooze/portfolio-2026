@@ -1,7 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { useRef } from "react";
-import { disciplines, site } from "../data/site";
+import { focus } from "../data/focus";
+import { site } from "../data/site";
 import { useClock } from "../lib/hooks";
 import { scrollToId } from "../lib/scroll";
 import { BgWords, Scribble, Splatter } from "./Decor";
@@ -33,7 +34,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       <Splatter className="bottom-[22%] right-[-6%] h-80 w-80 md:h-[30rem] md:w-[30rem]" seed={11} />
 
       <h1 className="sr-only">
-        {site.fullName} · {site.title}. {site.headline.join(" ")}
+        {site.fullName} · {focus.title}. {site.headline.join(" ")}
       </h1>
 
       {/* Full-width PORTFOLIO wordmark */}
@@ -58,6 +59,11 @@ export default function Hero({ ready }: { ready: boolean }) {
             {site.fullName}
           </motion.span>
         </span>
+        {focus.path && (
+          <motion.p {...fade(0.5)} className="label mt-3 text-center !text-[13px] text-ink/80 md:mt-5 md:!text-lg">
+            {focus.title}
+          </motion.p>
+        )}
         <motion.a
           href={site.pdfUrl}
           download
@@ -76,7 +82,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           I turn ideas into <span className="bg-lime px-1 not-italic">visual</span> experiences.
         </motion.p>
         <motion.p {...fade(0.6)} className="max-w-md text-[15px] leading-relaxed text-ink/75 md:col-span-4">
-          {site.intro}
+          {focus.intro}
         </motion.p>
         <motion.div {...fade(0.7)} className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
           <Button onClick={() => scrollToId("work")} icon={<ArrowDownRight className="h-4 w-4" />}>
@@ -96,7 +102,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       </div>
 
       <div className="relative -mx-4 -rotate-1 bg-ink py-3 text-paper">
-        <Marquee items={disciplines} speed={45} separator="✦" className="wide text-xl tracking-[-0.02em] md:text-2xl" />
+        <Marquee items={focus.disciplines} speed={45} separator="✦" className="wide text-xl tracking-[-0.02em] md:text-2xl" />
       </div>
     </section>
   );

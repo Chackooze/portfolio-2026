@@ -1,4 +1,4 @@
-/** npm run pdf: rebuild the portfolio PDF and the share image. Needs python3 with Pillow + Playwright (chromium). */
+/** npm run pdf: rebuild the portfolio PDF. Needs python3 with Pillow + Playwright (chromium). */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";

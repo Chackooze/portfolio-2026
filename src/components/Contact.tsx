@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { useRef, useState } from "react";
+import { focus } from "../data/focus";
 import { site } from "../data/site";
 import { useClock } from "../lib/hooks";
 import { scrollToId } from "../lib/scroll";
@@ -132,7 +133,7 @@ export default function Contact() {
       <footer className="relative mt-24 md:mt-32">
         <div className="-rotate-1 bg-lime py-3">
           <Marquee
-            items={[site.fullName, site.title, `Portfolio ${site.year}`]}
+            items={[site.fullName, focus.title, `Portfolio ${site.year}`]}
             speed={30}
             separator="✦"
             className="wide text-xl tracking-[-0.02em] md:text-3xl"

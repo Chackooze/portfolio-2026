@@ -6,7 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { MANIFEST, PDF_LOCK, PUB, categories, featuredSlugs, images, inPub, pdfCategoryOrder, pdfHash, projects, site } from "./lib.mjs";
+import { MANIFEST, PDF_LOCK, PUB, categories, featuredSlugs, focusPages, images, inPub, pdfCategoryOrder, pdfHash, projects, site } from "./lib.mjs";
 
 const errors = [];
 const warnings = [];
@@ -14,6 +14,10 @@ const slugs = projects.map((p) => p.slug);
 
 slugs.filter((s, i) => slugs.indexOf(s) !== i).forEach((s) => errors.push(`duplicate slug: ${s}`));
 featuredSlugs.filter((s) => !slugs.includes(s)).forEach((s) => errors.push(`featuredSlugs has an unknown project: ${s}`));
+for (const f of focusPages) {
+  f.featured.filter((s) => !slugs.includes(s)).forEach((s) => errors.push(`/${f.path} features an unknown project: ${s}`));
+  if (!fs.existsSync(inPub(f.ogImage))) errors.push(`/${f.path} has no preview image: run \`npm run og\``);
+}
 categories.filter((c) => !pdfCategoryOrder.includes(c.name)).forEach((c) => errors.push(`pdfCategoryOrder is missing: ${c.name}`));
 
 const localVideos = projects.map((p) => p.video).filter((v) => v?.startsWith("/"));

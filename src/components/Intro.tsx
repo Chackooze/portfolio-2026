@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { focus } from "../data/focus";
 import { site } from "../data/site";
 import { ease } from "./ui";
 
@@ -35,7 +36,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       aria-hidden
     >
       <div className="label">
-        {site.name} · {site.title}
+        {site.name} · {focus.title}
       </div>
       <div className="flex items-start gap-3">
         <span className="wide text-[24vw] tabular-nums md:text-[16vw]">{yr}</span>

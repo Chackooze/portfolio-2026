@@ -5,7 +5,8 @@ import { education } from "../data/experience";
 import { projects, type Category } from "../data/projects";
 import { allTools } from "../data/tools";
 import { scrollToId } from "../lib/scroll";
-import { disciplines, rotatingWords, site } from "../data/site";
+import { focus } from "../data/focus";
+import { site } from "../data/site";
 import { BgWords, Splatter, StarBurst, Tag } from "./Decor";
 import { Eyebrow, Reveal, ease } from "./ui";
 
@@ -33,21 +34,21 @@ function RotatingWord() {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (reduced) return;
-    const id = setInterval(() => setI((v) => (v + 1) % rotatingWords.length), 2000);
+    const id = setInterval(() => setI((v) => (v + 1) % focus.rotatingWords.length), 2000);
     return () => clearInterval(id);
   }, [reduced]);
   return (
     <span className="relative inline-flex overflow-hidden align-bottom">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
-          key={rotatingWords[i]}
+          key={focus.rotatingWords[i]}
           className="inline-block"
           initial={{ y: "100%" }}
           animate={{ y: "0%" }}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.55, ease }}
         >
-          {rotatingWords[i]}
+          {focus.rotatingWords[i]}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -96,13 +97,11 @@ export default function About() {
 
             <Reveal className="mt-16 md:mt-20">
               <p className="text-2xl font-semibold tracking-tight md:text-[1.7rem]">
-                I&apos;m {site.fullName}, product &amp; multimedia designer
+                I&apos;m {site.fullName}, {focus.aboutRole}
               </p>
               <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
                 <p>
-                  <strong className="font-semibold text-ink">Users first, then pixels.</strong> I map the user flow, design the screens in Figma and turn them
-                  into a clickable prototype. Then I carry the same system into campaign visuals, motion, 3D and video, so the product and its
-                  launch look like one brand.
+                  <strong className="font-semibold text-ink">{focus.aboutLead}</strong> {focus.aboutText}
                 </p>
                 <p>
                   At BAZNAS RI I ship campaign and event visuals for a national audience, from LED stage screens to social feeds, on fixed deadlines
@@ -181,7 +180,7 @@ export default function About() {
             <Reveal className="mt-14" delay={0.1}>
               <h3 className="wide text-2xl tracking-[-0.02em] md:text-3xl">Directions</h3>
               <ul className="mt-4">
-                {disciplines.map((d) => (
+                {focus.disciplines.map((d) => (
                   <li key={d}>
                     <button
                       type="button"

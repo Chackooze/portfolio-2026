@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { categories, featuredSlugs, projects, type Category, type Project } from "../data/projects";
+import { focus } from "../data/focus";
+import { categories, projects, type Category, type Project } from "../data/projects";
 import { scrollToId } from "../lib/scroll";
 import { BgWords, Flower, Splatter } from "./Decor";
 import ProjectArt from "./ProjectArt";
@@ -19,7 +20,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
     return () => window.removeEventListener("works:filter", on);
   }, []);
   const list = useMemo(
-    () => (filter === "All" ? featuredSlugs.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => !!p) : projects.filter((p) => p.category === filter)),
+    () => (filter === "All" ? focus.featured.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => !!p) : projects.filter((p) => p.category === filter)),
     [filter],
   );
 
@@ -70,7 +71,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               {(["All", ...categories.map((c) => c.name)] as const).map((c) => {
                 const active = filter === c;
                 const label = c === "All" ? "Featured" : shortOf(c);
-                const count = c === "All" ? featuredSlugs.length : projects.filter((p) => p.category === c).length;
+                const count = c === "All" ? focus.featured.length : projects.filter((p) => p.category === c).length;
                 return (
                   <button
                     key={c}

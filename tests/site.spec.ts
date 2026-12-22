@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { createRequire } from "node:module";
+import { focusPages } from "../src/data/focus";
 import { projects } from "../src/data/projects";
 import { site } from "../src/data/site";
 
@@ -94,12 +95,41 @@ test("PDF, share image, robots and sitemap are served", async ({ request }) => {
   }
 });
 
+for (const f of focusPages) {
+  test(`application link /${f.path}`, async ({ page, request }) => {
+    const html = await (await request.get(`/${f.path}`)).text();
+    expect(html).toContain(`<meta property="og:url" content="${site.url}/${f.path}" />`);
+    expect(html).toContain(`content="${site.url}${f.ogImage}"`);
+    expect(html).not.toMatch(/__[A-Z_]+__/);
+    expect((await request.get(f.ogImage)).headers()["content-type"]).toContain("image/png");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${f.path}`);
+      await seeAll(page);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    await expect(page.locator("#top").getByText(f.title, { exact: true })).toBeVisible();
+    await expect(page.locator("#code")).toHaveCount(f.showCode ? 1 : 0);
+    const cards = page.locator("#work button[aria-label^='View project details']");
+    for (const [i, slug] of f.featured.entries()) {
+      await expect(cards.nth(i)).toContainText(projects.find((p) => p.slug === slug)!.title);
+    }
+    // opening and closing a project keeps the application link
+    await cards.first().click();
+    await expect(page).toHaveURL(new RegExp(`/${f.path}#/work/${f.featured[0]}$`));
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(new RegExp(`/${f.path}$`));
+  });
+}
+
 for (const colorScheme of ["light", "dark"] as const) {
-  for (const path of ["/", "/#/work/baznas-iconz"]) {
+  for (const path of ["/", "/uiux", "/graphic", "/#/work/baznas-iconz"]) {
     test(`accessibility (WCAG AA) ${colorScheme} ${path}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto(path);
-      if (path === "/") await seeAll(page);
+      if (!path.includes("#")) await seeAll(page);
       await page.waitForTimeout(800);
       await page.addScriptTag({ path: axePath });
       const found = await page.evaluate(async (modal) => {
@@ -109,7 +139,7 @@ for (const colorScheme of ["light", "dark"] as const) {
           { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] },
         );
         return r.violations.flatMap((v: any) => v.nodes.map((n: any) => `${v.id}: ${n.html.slice(0, 120)} ${n.any[0]?.message ?? ""}`));
-      }, path !== "/");
+      }, path.includes("#"));
       expect(found).toEqual([]);
     });
   }

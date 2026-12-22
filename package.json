@@ -12,7 +12,8 @@
     "prebuild": "node scripts/check.mjs",
     "pdf": "node scripts/pdf.mjs",
     "test": "playwright test",
-    "release": "npm run images && npm run build && npm test"
+    "release": "npm run images && npm run build && npm test",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "@fontsource/geist": "^5.3.1",

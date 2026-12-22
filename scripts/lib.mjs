@@ -10,9 +10,10 @@ export const MANIFEST = path.join(ROOT, "src/data/images.json");
 export const PDF_LOCK = path.join(ROOT, "scripts/pdf.lock");
 
 const { projects, featuredSlugs, pdfCategoryOrder, categories } = await import("../src/data/projects.ts");
+const { focusPages, mainFocus } = await import("../src/data/focus.ts");
 const { site } = await import("../src/data/site.ts");
 const { experiences, education } = await import("../src/data/experience.ts");
-export { projects, featuredSlugs, pdfCategoryOrder, categories, site };
+export { projects, featuredSlugs, pdfCategoryOrder, categories, site, focusPages, mainFocus };
 
 export const pdfData = { site, projects, featuredSlugs, pdfCategoryOrder, experiences, education };
 export const inPub = (p) => path.join(PUB, p);
