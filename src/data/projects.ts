@@ -302,9 +302,8 @@ export const projects: Project[] = [
     type: "3D Modeling",
     role: "3D Artist",
     year: 2025,
-    // TO CONFIRM: that he modeled it for planning MAX 11
     description:
-      "A 3D layout of the hall for Media Art Exhibition 11, modeled in Blender before the event: the stage and screen, audience seating, exhibition booths and table rows, shown from four camera angles.",
+      "A 3D layout of the hall I modeled in Blender to plan Media Art Exhibition 11, the event I chaired: the stage and screen, audience seating, exhibition booths and table rows, shown from four camera angles.",
     tools: ["Blender"],
     cover: "/projects/max11-hall/01-stage-view.webp",
     gallery: [
@@ -357,6 +356,18 @@ export const projects: Project[] = [
       "/projects/pijar/frame-0060.webp",
       "/projects/pijar/frame-0120.webp",
     ],
+    art: { bg: "#EDEDED", fg: "#111111", shape: "cube" },
+  },
+
+  {
+    slug: "paper-robot-model",
+    title: "Paper Robot Model",
+    category: "3D",
+    type: "Papercraft",
+    description:
+      "A red armoured robot with a shield, made entirely from paper. I cut, folded and assembled every part by hand from an existing papercraft template, so the build is mine and the robot design is not.",
+    tools: ["Paper"],
+    cover: "/projects/papercraft/01-front-back.webp",
     art: { bg: "#EDEDED", fg: "#111111", shape: "cube" },
   },
 

@@ -6,7 +6,7 @@ export const max11 = {
   org: "Media Art Exhibition 11, Politeknik Negeri Media Kreatif",
   intro:
     "MAX is the yearly exhibition of the Multimedia Engineering Technology students at Polimedia. The 2025 theme was a break from a busy life: a place to slow down through visuals, sound and interactive work.",
-  work: "I chaired the student committee from the first recruitment in May 2025 to the event in November: the timeline, open recruitment, the call for works, and the event and sponsorship proposals.",
+  work: "I chaired the student committee from the first recruitment in May 2025 to the event in November: the timeline, open recruitment, the call for works, and the event and sponsorship proposals. I also modeled the hall in Blender to plan the stage, seating and booths.",
   facts: [
     { n: "140+", l: "Committee" },
     { n: "8", l: "Teams" },
