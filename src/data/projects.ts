@@ -151,11 +151,13 @@ export const projects: Project[] = [
     title: "Campus Ride & Food App",
     category: "UI/UX Design",
     role: "UI/UX Designer",
+    client: "Campus project · Team of 3",
     type: "Mobile App",
     description:
-      "Mobile app concept for ordering rides and food around the Polimedia campus: home and quick access, live route map, driver chat and calls, order status, and ratings.",
+      "Mobile app concept for ordering rides, deliveries and food around the Polimedia campus: home and quick access, live route map, driver chat and calls, order status, and ratings. A campus team project with Mohammad Rizky Hadi and Muhammad Labib.",
     tools: ["Figma"],
-    cover: img("ride-app"),
+    cover: "/projects/ride-app/cover.webp",
+    gallery: ["/projects/ride-app/01-booking-flow.webp", "/projects/ride-app/02-chat-orders.webp"],
     art: { bg: "#D7F55A", fg: "#111111", shape: "grid" },
   },
   {
@@ -167,7 +169,8 @@ export const projects: Project[] = [
     description:
       "Augmented-reality art assistant for museum exhibitions: browse current exhibitions, scan an artwork, and view its details in AR.",
     tools: ["Figma"],
-    cover: img("aura"),
+    cover: "/projects/aura/cover.webp",
+    gallery: ["/projects/aura/01-splash-scan.webp"],
     art: { bg: "#111111", fg: "#FFFFFF", shape: "arch" },
   },
   {
@@ -177,9 +180,15 @@ export const projects: Project[] = [
     role: "UI/UX Designer",
     type: "Interactive Learning",
     description:
-      "Pixel-art visual novel learning platform that teaches color theory through dialogue with a teacher character, multiple-choice questions, and assignment uploads.",
+      "Pixel-art visual novel learning platform that teaches color theory through dialogue with a teacher character, multiple-choice questions, and assignment uploads. It also covers a grading panel for reviewers and an admin editor for stories and scenes.",
     tools: ["Figma"],
-    cover: img("visual-novel"),
+    cover: "/projects/visual-novel/cover.webp",
+    gallery: [
+      "/projects/visual-novel/01-welcome.webp",
+      "/projects/visual-novel/02-upload-task.webp",
+      "/projects/visual-novel/03-reviewer-panel.webp",
+      "/projects/visual-novel/04-scene-editor.webp",
+    ],
     art: { bg: "#CFEAF9", fg: "#111111", shape: "type", glyph: "VN" },
   },
   {
