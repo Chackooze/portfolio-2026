@@ -15,7 +15,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-export type Category = "BAZNAS RI" | "Graphic Design" | "Drawing & Illustration" | "UI/UX Design" | "3D" | "Video & Motion";
+export type Category = "BAZNAS RI" | "Graphic Design" | "Drawing & Illustration" | "UI/UX Design" | "3D" | "Games" | "Video & Motion";
 
 export const categories: { name: Category; short: string; items: string[] }[] = [
   { name: "BAZNAS RI", short: "BAZNAS", items: ["Event Branding", "Program Branding", "Office Branding", "Website UI/UX", "Daily Design"] },
@@ -23,6 +23,7 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
   { name: "Drawing & Illustration", short: "Drawing", items: ["Character Design", "Illustration", "Sketch"] },
   { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Web App", "Redesign", "Interactive Learning", "AR App"] },
   { name: "3D", short: "3D", items: ["Product Render", "3D Modeling", "3D Animation"] },
+  { name: "Games", short: "Games", items: ["2D Platformer", "VR Game"] },
   { name: "Video & Motion", short: "Video", items: ["Cinematic", "Short Movie", "Video Clip", "Clip Edit", "2D Animation"] },
 ];
 
@@ -30,7 +31,7 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
 export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina", "framerent-camera-rental", "bottle-3d-animation"];
 
 /** Chapter order in the PDF. */
-export const pdfCategoryOrder: Category[] = ["BAZNAS RI", "UI/UX Design", "3D", "Graphic Design", "Drawing & Illustration", "Video & Motion"];
+export const pdfCategoryOrder: Category[] = ["BAZNAS RI", "UI/UX Design", "3D", "Games", "Graphic Design", "Drawing & Illustration", "Video & Motion"];
 
 /** Placeholder art for projects without images. */
 export type Art = {
@@ -195,26 +196,22 @@ export const projects: Project[] = [
   },
   {
     slug: "wattpad-redesign",
-    title: "Wattpad Redesign",
+    title: "Wattpad UI Study",
     category: "UI/UX Design",
     role: "UI/UX Designer",
-    type: "Redesign",
-    // TO CONFIRM: year and context (personal study or a campus UI/UX assignment)
+    client: "Personal project",
+    type: "UI Recreation",
+    // Rebuilt from screenshots of the real app (they sit above his screens in the Figma file). Do not call it a redesign.
     description:
-      "A dark-mode redesign concept for the Wattpad reading app, covering the whole first-run journey and the four main tabs: onboarding, sign-up, genre picks, home, discovery, library, updates and the Premium paywall. Nine high-fidelity screens in Figma, keeping Wattpad's orange as the only accent.",
+      "A personal study of the Wattpad app: thirteen screens rebuilt from scratch in Figma, from onboarding and sign-up to home, search, library and the Premium offer. The aim was to learn how a large reading app handles layout, hierarchy and a dark interface. The original design belongs to Wattpad.",
     tools: ["Figma"],
-    cover: img("wattpad"),
-    // TO CONFIRM: the goal below is inferred from the screens
-    challenge:
-      "Readers spend long sessions in Wattpad, often at night, and new users meet sign-up, genre setup and a Premium offer before they read anything. The goal was a calmer dark interface and a shorter, clearer path from opening the app to the first story.",
+    cover: "/projects/wattpad/cover.webp",
+    gallery: ["/projects/wattpad/01-signup-to-library.webp"],
     process: [
-      "Onboarding: a cover carousel with the promise \"Where stories live\" and one main button, Join for free.",
-      "Sign-up: Facebook, Google or Apple first, then email with password rules shown before the user types.",
-      "Personalise: pick up to three genres, then an \"All done\" screen that leads straight to reading.",
-      "Main tabs: a home feed with \"Because you like…\" rows, tag search, a library split into current reads, archive and reading lists, and updates for notifications and messages.",
-      "Premium: three plans side by side with the yearly plan highlighted, a 7-day free trial and a clear \"Not now\".",
+      "Reference: capture each screen of the live app and place it next to an empty frame.",
+      "Rebuild: redraw text, buttons, cards and navigation as editable layers at phone size.",
+      "System: collect type sizes, colors and icons on one style sheet to keep the screens consistent.",
     ],
-    outcome: "Nine screens that read as one system: one accent colour, one card style and the same bottom navigation on every tab.",
     art: { bg: "#111111", fg: "#D7F55A", shape: "grid" },
   },
 
@@ -380,6 +377,55 @@ export const projects: Project[] = [
     tools: ["Paper"],
     cover: "/projects/papercraft/01-front-back.webp",
     art: { bg: "#EDEDED", fg: "#111111", shape: "cube" },
+  },
+
+  /* ─── Games ─── */
+  {
+    slug: "outbreak-last-hospital",
+    title: "Outbreak: Last Hospital",
+    category: "Games",
+    type: "2D Platformer",
+    role: "Game Designer",
+    client: "Campus project · Team of 2",
+    year: 2026,
+    description:
+      "A 2D pixel-art climbing game made in Unity. A toxic fog rises through a ruined city, and the player jumps from platform to platform to reach the helicopter on top of the last hospital. I was the game designer; Christian Pieter was the programmer.",
+    tools: ["Unity"],
+    cover: "/projects/outbreak/cover.webp",
+    gallery: ["/projects/outbreak/01-character-ui.webp", "/projects/outbreak/02-you-died.webp"],
+    challenge: "Make a short climb feel tense without enemies or combat, so the pressure comes only from the fog below and the next jump above.",
+    process: [
+      "Core loop: read the next platform, jump, land safely, stay above the fog.",
+      "Pressure: the fog starts after a few seconds and slowly speeds up, and there are no checkpoints.",
+      "Hazards: moving platforms, platforms that collapse and gusts of wind appear more often the higher the player climbs.",
+      "Relief: power-ups give a short speed boost or slow the fog down.",
+    ],
+    outcome: "A playable game with a new platform layout on every run, a progress score and a best time to beat.",
+    art: { bg: "#120B3A", fg: "#6BFF2A", shape: "grid" },
+  },
+  {
+    slug: "lantai-b3-vr",
+    title: "Lantai B3 VR",
+    category: "Games",
+    type: "VR Game",
+    client: "Campus project",
+    year: 2026,
+    description:
+      "A first-person VR horror game for phones, set in an underground car park. The player explores level B3 by flashlight, reads notes, finds an access card in the electrical room and uses it to open the security room, while the battery runs down.",
+    tools: ["Unity"],
+    cover: "/projects/lantai-b3-vr/cover.webp",
+    gallery: [
+      "/projects/lantai-b3-vr/01-parking-entrance.webp",
+      "/projects/lantai-b3-vr/02-level-b3.webp",
+      "/projects/lantai-b3-vr/03-electrical-room.webp",
+      "/projects/lantai-b3-vr/04-security-room.webp",
+    ],
+    process: [
+      "Platform: Unity 2019 with the Google VR SDK, played on a phone inside a cardboard headset.",
+      "Light: the level stays dark, so the flashlight decides what the player sees.",
+      "Guidance: the current goal stays in view, and blue rings on the floor mark the path.",
+    ],
+    art: { bg: "#0D0F12", fg: "#F2C230", shape: "grid" },
   },
 
   /* ─── Video ─── */
