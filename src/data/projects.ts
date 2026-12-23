@@ -389,7 +389,7 @@ export const projects: Project[] = [
     client: "Campus project · Team of 2",
     year: 2026,
     description:
-      "A 2D pixel-art climbing game made in Unity. A toxic fog rises through a ruined city, and the player jumps from platform to platform to reach the helicopter on top of the last hospital. I was the game designer; Christian Pieter was the programmer.",
+      "A 2D pixel-art climbing game made in Unity. A toxic fog rises through a ruined city, and the player jumps from platform to platform to reach the helicopter on top of the last hospital. I was the game designer; Christian Pieter was the programmer. The backgrounds and buttons were generated with AI; the rest of the art is handmade.",
     tools: ["Unity"],
     cover: "/projects/outbreak/cover.webp",
     gallery: ["/projects/outbreak/01-character-ui.webp", "/projects/outbreak/02-you-died.webp"],
@@ -408,10 +408,11 @@ export const projects: Project[] = [
     title: "Lantai B3 VR",
     category: "Games",
     type: "VR Game",
-    client: "Campus project",
+    role: "Game Designer & Developer",
+    client: "Campus project · Solo",
     year: 2026,
     description:
-      "A first-person VR horror game for phones, set in an underground car park. The player explores level B3 by flashlight, reads notes, finds an access card in the electrical room and uses it to open the security room, while the battery runs down.",
+      "A first-person VR horror game for phones, set in an underground car park. The player explores level B3 by flashlight, reads notes, finds an access card in the electrical room and uses it to open the security room, while the battery runs down. I made the whole game on my own.",
     tools: ["Unity"],
     cover: "/projects/lantai-b3-vr/cover.webp",
     gallery: [
