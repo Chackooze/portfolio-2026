@@ -4,11 +4,11 @@ import { Eyebrow, Reveal } from "./ui";
 
 export default function Leadership() {
   return (
-    <section id="max11" className="relative overflow-hidden bg-bone py-20 md:py-28">
+    <section id="max11" className="relative overflow-hidden bg-bone pb-4 pt-24 md:pt-36">
       <BgWords rows={3} />
       <Splatter className="right-[-6%] top-[8%] h-72 w-72 md:h-96 md:w-96" seed={44} />
       <div className="wrap relative">
-        <Eyebrow index="04">Leadership</Eyebrow>
+        <Eyebrow index="03">Leadership</Eyebrow>
 
         <div className="mt-8 grid gap-10 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-6">
@@ -45,12 +45,14 @@ export default function Leadership() {
           </ul>
         </div>
 
-        {/* two portraits, then two landscapes stacked to the same height */}
-        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-[1fr_1fr_1.1fr] md:grid-rows-2 md:gap-4">
+        {/* two portraits + one big, then one big + four small */}
+        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {max11.photos.map((p, i) => (
             <div
               key={p.src}
-              className={`relative overflow-hidden rounded-2xl ring-1 ring-ink/10 ${i < 2 ? "aspect-[3/4] md:row-span-2" : "aspect-[3/2] md:aspect-auto"}`}
+              className={`relative overflow-hidden rounded-2xl ring-1 ring-ink/10 ${
+                i < 2 ? "aspect-[3/4]" : p.big ? `col-span-2 aspect-[3/2] md:aspect-auto ${i > 2 ? "md:row-span-2" : ""}` : "aspect-[3/2]"
+              }`}
             >
               <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             </div>

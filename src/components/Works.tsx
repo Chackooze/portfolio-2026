@@ -5,6 +5,7 @@ import { focus } from "../data/focus";
 import { categories, projects, type Category, type Project } from "../data/projects";
 import { scrollToId } from "../lib/scroll";
 import { BgWords, Flower, Splatter } from "./Decor";
+import Leadership from "./Leadership";
 import ProjectArt from "./ProjectArt";
 import { Button, Eyebrow, Reveal, ease } from "./ui";
 
@@ -115,6 +116,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         </motion.div>
       </div>
 
+      <Leadership />
       <Spotlight onOpen={onOpen} />
       <Archive onOpen={onOpen} />
     </section>

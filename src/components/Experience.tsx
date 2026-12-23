@@ -17,7 +17,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
       <Splatter className="left-[-6%] top-[40%] h-72 w-72" seed={33} density={18} />
 
       <div className="wrap relative">
-        <Eyebrow index="03">Experience</Eyebrow>
+        <Eyebrow index="04">Experience</Eyebrow>
 
         <h2 className="mt-8" aria-label="Experience and education">
           <motion.span
