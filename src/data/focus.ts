@@ -57,8 +57,7 @@ export const focusPages: Focus[] = [
     aboutLead: "Users first, then pixels.",
     aboutText:
       "I map the user flow, design the screens in Figma and turn them into a clickable prototype. I also write frontend and backend code, so I design with real states, real data and real constraints in mind.",
-    // add "aura-ar-art-assistant" as the 4th once its screens are in
-    featured: ["baznas-website-uiux", "framerent-camera-rental", "baznas-iconz"],
+    featured: ["baznas-website-uiux", "framerent-camera-rental", "aura-ar-art-assistant", "baznas-iconz"],
     disciplines: ["Product Design (UI/UX)", "Mobile & Web App Design", "Figma Prototyping", "Web & App Development", "Branding & Logo Design"],
     rotatingWords: ["products", "interfaces", "user flows", "prototypes", "web apps"],
     showCode: true,

@@ -259,9 +259,8 @@ export const projects: Project[] = [
     category: "3D",
     type: "Product Render",
     role: "3D Artist",
-    // TO CONFIRM: year, and whether CPlus+ is a real client or a study brand
     description:
-      "A 3D product visualization of the CPlus+ serum: amber glass bottle, peach label and a floating dropper, lit like a studio shoot with soft window shadows. The label is the packaging I designed for the brand.",
+      "A 3D product visualization of the CPlus+ serum: amber glass bottle, peach label and a floating dropper, lit like a studio shoot with soft window shadows. CPlus+ is a practice brand made for a class; I designed its label too.",
     tools: ["Blender"],
     cover: img("cplus-3d"),
     challenge: "Show a small skincare bottle so it feels premium and real before the product exists, and give the brand images it can use on a website, ads and social posts.",
