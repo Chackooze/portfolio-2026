@@ -1,13 +1,12 @@
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { focus } from "../data/focus";
 import { categories, projects, type Category, type Project } from "../data/projects";
-import { scrollToId } from "../lib/scroll";
 import { BgWords, Flower, Splatter } from "./Decor";
 import Leadership from "./Leadership";
 import ProjectArt from "./ProjectArt";
-import { Button, Eyebrow, Reveal, ease } from "./ui";
+import { Eyebrow, Reveal, ease } from "./ui";
 
 const shortOf = (c: Category) => categories.find((x) => x.name === c)?.short ?? c;
 
@@ -117,7 +116,6 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
       </div>
 
       <Leadership />
-      <Spotlight onOpen={onOpen} />
       <Archive onOpen={onOpen} />
     </section>
   );
@@ -149,126 +147,6 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
         </div>
       </div>
     </button>
-  );
-}
-
-/* ─── "Full archive" spotlight: covers sticking out of a striped folder ─── */
-function Spotlight({ onOpen }: { onOpen: (p: Project) => void }) {
-  const [hot, setHot] = useState<number | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
-  const folderRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  // Track the folder itself (not the whole section) so the cards finish rising while the folder is on screen, on phones too
-  const { scrollYProgress } = useScroll({ target: folderRef, offset: ["start end", "end 85%"] });
-  const [small, setSmall] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const set = () => setSmall(mq.matches);
-    set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
-  }, []);
-  const k = reduced ? 0 : small ? 0.45 : 1;
-  const picks = [projects[1], projects[3], projects[7], projects[0]].filter(Boolean);
-  const ys = [
-    useTransform(scrollYProgress, [0, 1], [200 * k, 0]),
-    useTransform(scrollYProgress, [0, 1], [260 * k, -20 * k]),
-    useTransform(scrollYProgress, [0, 1], [240 * k, -10 * k]),
-    useTransform(scrollYProgress, [0, 1], [300 * k, 10 * k]),
-  ];
-  const rots = [-9, -3, 4, 10];
-
-  return (
-    <div ref={ref} className="relative mt-28 overflow-hidden pt-10 md:mt-40">
-      <div aria-hidden className="halftone absolute inset-0 text-sky opacity-70 [mask-image:linear-gradient(90deg,#000,transparent_45%,transparent_55%,#000)]" />
-      <div className="wrap relative grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-8">
-          <Reveal>
-            <span className="inline-block bg-sky px-3 pb-1 text-4xl font-bold tracking-tight md:text-6xl">full</span>
-            <div className="mt-1 font-serif text-[21vw] uppercase leading-[0.8] tracking-[-0.04em] md:text-[11vw] xl:text-[10rem]">Archive</div>
-            <div className="mt-1 text-right text-xl text-ink/70 md:pr-[12%] md:text-2xl">Every format, one folder</div>
-          </Reveal>
-
-          {/* Folder (flat blue file-folder icon) */}
-          <div ref={folderRef} className="relative mt-8 h-[280px] sm:h-[420px] md:mt-10 md:h-[480px]" onPointerLeave={() => setHot(null)}>
-            {/* back panel with tab */}
-            <svg aria-hidden viewBox="0 0 1000 560" preserveAspectRatio="none" className="absolute inset-x-[3%] bottom-0 top-[8%] h-[92%] w-[94%]">
-              <path
-                d="M0 70 Q0 20 50 20 H250 Q275 20 295 34 L330 58 Q345 68 365 68 H950 Q1000 68 1000 118 V510 Q1000 560 950 560 H50 Q0 560 0 510 Z"
-                fill="#12AACD"
-              />
-            </svg>
-            {/* white sheet */}
-            <div aria-hidden className="absolute inset-x-[8%] top-[24%] h-[16%] rounded-2xl bg-paper shadow-[0_2px_0_rgba(0,0,0,0.04)]" />
-
-            {/* items */}
-            <div className="absolute inset-x-[7%] bottom-[22%] top-0 flex items-end justify-center sm:bottom-[16%]">
-              {picks.map((p, i) => {
-                const active = hot === i;
-                const dim = hot !== null && !active;
-                return (
-                  <motion.div key={p.slug} style={{ y: ys[i], zIndex: active ? 5 : 1 }} className="relative -mx-2 w-[29%] shrink-0 sm:-mx-4 sm:w-[27%]">
-                    <motion.button
-                      type="button"
-                      data-cursor="VIEW"
-                      aria-label={`View project details: ${p.title}`}
-                      onPointerEnter={() => setHot(i)}
-                      onFocus={() => setHot(i)}
-                      onBlur={() => setHot(null)}
-                      onClick={() => onOpen(p)}
-                      animate={{
-                        y: active ? -90 : 0,
-                        rotate: active ? 0 : rots[i],
-                        scale: active ? 1.08 : 1,
-                        filter: dim ? "brightness(0.8) saturate(0.6)" : "brightness(1) saturate(1)",
-                      }}
-                      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                      className={`relative block w-full overflow-hidden rounded-xl bg-paper text-left shadow-[0_20px_40px_-15px_rgba(17,17,17,0.5)] transition-shadow ${
-                        active ? "ring-4 ring-lime shadow-[0_30px_60px_-15px_rgba(17,17,17,0.6)]" : "ring-1 ring-ink/10"
-                      }`}
-                    >
-                      <div className="relative aspect-[3/4]">
-                        <ProjectArt project={p} className="absolute inset-0" sizes="(max-width: 767px) 28vw, 240px" reveal={false} hoverZoom={false} />
-                      </div>
-                      <AnimatePresence>
-                        {active && (
-                          <motion.span
-                            className="absolute inset-x-2 top-2 rounded-lg bg-ink/90 px-2.5 py-1.5 text-xs font-semibold text-paper backdrop-blur"
-                            initial={{ opacity: 0, y: -8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                          >
-                            {p.title}
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </motion.button>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* front panel */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-[3%] bottom-0 z-10 h-[40%] overflow-hidden rounded-[20px] sm:h-[46%] sm:rounded-[28px] bg-[#29BFE3] shadow-[0_-6px_20px_-10px_rgba(17,17,17,0.25)]">
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-white/40" />
-              <div className="absolute bottom-4 left-5 font-wide text-xs font-extrabold sm:bottom-6 sm:left-8 sm:text-sm uppercase tracking-[-0.01em] text-coal/80 md:text-base">
-                Archive / {projects.length} files
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 flex flex-col justify-end gap-8 pb-4 md:col-span-4">
-          <Reveal>
-            <p className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl md:text-4xl">{projects.length} projects across {categories.length} disciplines: posters, apps, characters, 3D renders and films.</p>
-            <p className="mt-6 text-lg leading-relaxed text-ink/70">Different formats, one standard: every piece has a job to do, and the design is there to get it done, not just to decorate.</p>
-          </Reveal>
-          <Button variant="light" onClick={() => scrollToId("archive")} icon={<ArrowUpRight className="h-5 w-5" />} className="self-start px-10 py-5 text-xl">
-            See all works
-          </Button>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -320,7 +198,7 @@ function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
   };
 
   return (
-    <div id="archive" className="relative overflow-hidden bg-bone pb-16 pt-20 text-ink">
+    <div id="archive" className="relative overflow-hidden bg-bone pb-16 pt-24 text-ink md:pt-32">
       <BgWords rows={2} />
       <Splatter className="-right-20 -top-20 h-80 w-80 opacity-60" seed={31} />
       <div className="wrap relative flex items-end justify-between gap-6">
