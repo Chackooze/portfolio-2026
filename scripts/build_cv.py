@@ -62,8 +62,6 @@ CV = {
     "projects": [
         ("FrameRent, camera rental web app",
          "UI/UX and full-stack: date-based stock, DOKU payments, Auth0 login, photo proof at handover. Laravel, later rebuilt in Rust. All 20 test scenarios passed."),
-        ("TugasKu, task tracker app",
-         "Group project, mobile UI/UX in Figma: 10 high-fidelity dark-mode screens. Usability score of 81/100 from 17 testers."),
         ("BAZNAS Website 2.0",
          "Rebrand and UI/UX redesign of the official website, focused on paying zakat and finding programs."),
         ("3D product animation",
@@ -80,7 +78,7 @@ CV = {
         ("SMK Negeri 50 Jakarta", "Multimedia", "2020 – 2023"),
     ],
     "organisations": [
-        "Event Chair, Media Art Exhibition 11 (2025)",
+        "Event Chair, Media Art Exhibition 11 (2025), leading a committee of 140+",
         "Field Coordinator, IMEDIA 2025, Multimedia Student Association",
         "Staff, Research & Development, Student Association",
     ],

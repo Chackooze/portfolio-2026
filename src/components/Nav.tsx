@@ -90,7 +90,7 @@ export default function Nav() {
                   e.preventDefault();
                   go(l.id);
                 }}
-                className="relative block overflow-hidden rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-lime lg:px-4"
+                className="relative block overflow-hidden rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-lime xl:px-4"
               >
                 {l.label}
               </a>
@@ -119,7 +119,7 @@ export default function Nav() {
               e.preventDefault();
               go("contact");
             }}
-            className="group relative hidden items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper lg:flex lg:px-5"
+            className="group relative hidden items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper lg:flex xl:px-5"
           >
             <span className="absolute inset-0 translate-y-full rounded-full bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
             <span className="relative transition-colors group-hover:text-coal">Connect with me</span>

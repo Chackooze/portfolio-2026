@@ -6,6 +6,7 @@ import Contact from "./components/Contact";
 import Cursor from "./components/Cursor";
 import Experience from "./components/Experience";
 import Hero from "./components/Hero";
+import Leadership from "./components/Leadership";
 import Intro from "./components/Intro";
 import Nav from "./components/Nav";
 import ProjectModal from "./components/ProjectModal";
@@ -76,6 +77,7 @@ export default function App() {
           <About />
           <Works onOpen={open} />
           <Experience onOpen={open} />
+          <Leadership />
           {focus.showCode && <Code />}
           <Services />
           <Contact />
