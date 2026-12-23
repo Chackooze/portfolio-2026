@@ -1,6 +1,16 @@
-import { max11 } from "../data/max11";
+import { max11, type PhotoSize } from "../data/max11";
 import { BgWords, Splatter } from "./Decor";
 import { Eyebrow, Reveal } from "./ui";
+
+// phone: 2 columns · desktop: 12 columns
+const span: Record<PhotoSize, string> = {
+  lead: "col-span-2 aspect-[3/2] md:col-span-6 md:aspect-auto",
+  tall: "aspect-[3/4] md:col-span-3",
+  third: "aspect-[3/2] md:col-span-4",
+  "third-wide": "col-span-2 aspect-[3/2] md:col-span-4",
+  big: "col-span-2 aspect-[3/2] md:col-span-6 md:row-span-2 md:aspect-auto",
+  small: "aspect-[3/2] md:col-span-3",
+};
 
 export default function Leadership() {
   return (
@@ -45,15 +55,9 @@ export default function Leadership() {
           </ul>
         </div>
 
-        {/* two portraits + one big, then one big + four small */}
-        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {max11.photos.map((p, i) => (
-            <div
-              key={p.src}
-              className={`relative overflow-hidden rounded-2xl ring-1 ring-ink/10 ${
-                i < 2 ? "aspect-[3/4]" : p.big ? `col-span-2 aspect-[3/2] md:aspect-auto ${i > 2 ? "md:row-span-2" : ""}` : "aspect-[3/2]"
-              }`}
-            >
+        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">
+          {max11.photos.map((p) => (
+            <div key={p.src} className={`relative overflow-hidden rounded-2xl ring-1 ring-ink/10 ${span[p.size]}`}>
               <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           ))}
