@@ -2,12 +2,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import react from "@vitejs/plugin-react";
 import { build } from "vite";
 import { ROOT, focusPages, mainFocus } from "./lib.mjs";
+import { preact } from "./preact.mjs";
 
 const out = path.join(ROOT, "node_modules/.cache/prerender");
-await build({ root: ROOT, configFile: false, logLevel: "warn", plugins: [react()], publicDir: false, build: { ssr: "src/prerender.tsx", outDir: out, emptyOutDir: true } });
+await build({ root: ROOT, configFile: false, logLevel: "warn", ...preact, ssr: { noExternal: true }, publicDir: false, build: { ssr: "src/prerender.tsx", outDir: out, emptyOutDir: true } });
 const entry = pathToFileURL(path.join(out, fs.readdirSync(out).find((f) => /^prerender\.m?js$/.test(f)))).href;
 
 const EMPTY = '<div id="root"></div>';

@@ -1,18 +1,16 @@
-import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { categories, projects, type Project } from "../data/projects";
 import { galleryLayout, sizeOf } from "../lib/images";
 import ProjectArt from "./ProjectArt";
-import { ease } from "./ui";
 
-/** Fullscreen project detail · page transition fade + slide. */
+/** Project page in a dialog. The entrance animations are CSS. */
 export default function ProjectModal({ project, onClose, onNavigate }: { project: Project | null; onClose: () => void; onNavigate: (p: Project) => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!project) return;
     if (!returnFocus.current) returnFocus.current = document.activeElement as HTMLElement;
     closeRef.current?.focus({ preventScroll: true });
@@ -38,7 +36,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
     return () => window.removeEventListener("keydown", onKey);
   }, [project, onClose]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!project && returnFocus.current) {
       returnFocus.current.focus({ preventScroll: true });
       returnFocus.current = null;
@@ -50,38 +48,21 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
   const gallery = project?.gallery?.filter((g) => project.video || g !== project.cover) ?? [];
   const next = idx >= 0 ? projects[(idx + 1) % projects.length] : null;
 
+  if (!project) return null;
   return (
-    <AnimatePresence>
-      {project && (
-        <m.div
-          key="overlay"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-coal/75 p-3 sm:p-6"
+        <div
+          className="animate-fade fixed inset-0 z-[70] flex items-center justify-center bg-coal/75 p-3 sm:p-6"
           onClick={onClose}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4 }}
         >
-          <m.div
+          <div
             ref={scrollRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-title"
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[86vh] w-full max-w-[880px] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.55)]"
-            initial={{ y: 40, scale: 0.94, opacity: 0 }}
-            animate={{ y: 0, scale: 1, opacity: 1 }}
-            exit={{ y: 24, scale: 0.96, opacity: 0 }}
-            transition={{ duration: 0.55, ease }}
+            className="animate-rise relative max-h-[86vh] w-full max-w-[880px] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.55)]"
           >
-            <AnimatePresence mode="wait">
-              <m.article
-                key={project.slug}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.45, ease }}
-              >
+              <article key={project.slug} className="animate-fade">
                 {/* Top bar */}
                 <div className="bg-bone">
                 <div className="sticky top-0 z-10 border-b border-ink/15 bg-bone">
@@ -128,7 +109,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 {/* Hero visual */}
                 {project.video ? null : project.cover ? (
                   <div className="border-b border-ink/15 bg-paper">
-                    <img src={project.cover} {...sizeOf(project.cover)} alt={`${project.title} · ${project.type}`} className="mx-auto block w-full" decoding="async" />
+                    <img src={project.cover} {...sizeOf(project.cover)} alt={`${project.title} · ${project.type}`} className="mx-auto block w-full" />
                   </div>
                 ) : (
                   <ProjectArt project={project} className="aspect-[16/9] w-full border-b border-ink" hoverZoom={false} eager />
@@ -239,12 +220,9 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   </button>
                 )}
                 </div>
-              </m.article>
-            </AnimatePresence>
-          </m.div>
-        </m.div>
-      )}
-    </AnimatePresence>
+              </article>
+          </div>
+        </div>
   );
 }
 

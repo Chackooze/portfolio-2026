@@ -1,9 +1,9 @@
-import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import fs from "node:fs";
 import path from "node:path";
 import { focusPages, mainFocus, type Focus } from "./src/data/focus.ts";
 import { site } from "./src/data/site.ts";
+import { preact } from "./scripts/preact.mjs";
 
 const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
@@ -30,7 +30,7 @@ function siteMeta(): Plugin {
     transformIndexHtml: {
       order: "post",
       handler(html, ctx) {
-        const fonts = Object.keys(ctx.bundle ?? {}).filter((f) => /(geist-latin-800-normal|instrument-serif-latin-400-italic).*\.woff2$/.test(f));
+        const fonts = Object.keys(ctx.bundle ?? {}).filter((f) => /(geist-latin-wght-normal|instrument-serif-latin-400-italic).*\.woff2$/.test(f));
         return {
           // a build keeps the placeholders until writeBundle, which fills them per page
           html: building ? html : fill(html, mainFocus),
@@ -53,4 +53,4 @@ function siteMeta(): Plugin {
   };
 }
 
-export default defineConfig({ plugins: [react(), siteMeta()] });
+export default defineConfig({ ...preact, plugins: [siteMeta()] });

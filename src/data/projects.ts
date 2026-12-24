@@ -30,7 +30,7 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
 /** "Selected Works" on the site and the Featured chapter of the PDF, in this order. */
 export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina", "framerent-camera-rental", "pijar-bottle-animation"];
 
-/** The first projects in "All projects" before the visitor opens the full list (featured ones are skipped). */
+/** Order of the "All" tab after the featured projects; the rest follows by itself. */
 export const moreSlugs = ["outbreak-last-hospital", "aura-ar-art-assistant", "baznas-kurban-berkah-berdayakan-desa", "character-drawings", "lantai-b3-vr", "campus-ride-food-app", "cplus-serum-render", "baznas-lumbung-pangan", "visual-novel-lms", "uas-2d-animation"];
 
 /** Chapter order in the PDF. */
@@ -224,6 +224,12 @@ export const projects: Project[] = [
 
   {
     slug: "framerent-camera-rental",
+    highlight: {
+      role: "UI/UX Designer & Full-Stack Developer",
+      when: "Campus project · 2026 · Live",
+      text: "A camera rental web app with live stock per date and online payment. I designed the screens, built the frontend and backend, and connected payment, login and hosting.",
+      photos: ["/projects/framerent/05-catalog.webp", "/projects/framerent/06-doku-payment.webp", "/projects/framerent/07-admin-dashboard.webp"],
+    },
     result: "Live on its own domain, with all 20 test scenarios passed.",
     title: "FrameRent: Camera Rental Web App",
     category: "UI/UX Design",
@@ -696,6 +702,12 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-website-uiux",
+    highlight: {
+      role: "UI/UX & Graphic Designer",
+      when: "BAZNAS RI · 2026 · Figma",
+      text: "I redesigned the official BAZNAS website: the homepage, zakat education, program news and the full payment flow, from choosing a zakat type to picking a payment method.",
+      photos: ["/projects/baznas-web/03-pay-zakat.webp", "/projects/baznas-web/04-payment-method.webp", "/projects/baznas-web/05-zakat-calculator.webp"],
+    },
     result: "91 desktop pages with full zakat payment flows and one component set.",
     title: "BAZNAS Website 2.0 Redesign",
     category: "BAZNAS RI",

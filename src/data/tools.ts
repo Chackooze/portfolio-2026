@@ -2,7 +2,7 @@ export type Tool = { key: string; name: string; icon: string };
 
 const t = (key: string, name: string): Tool => ({ key, name, icon: `/tools/${key}.webp` });
 
-export const tools = {
+const tools = {
   photoshop: t("photoshop", "Photoshop"),
   illustrator: t("illustrator", "Illustrator"),
   figma: t("figma", "Figma"),

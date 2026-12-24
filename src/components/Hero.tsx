@@ -8,8 +8,8 @@ import { Button, Marquee } from "./ui";
 /** Also written into the page as plain HTML (src/prerender.tsx), so it has no entrance animation that could hide it. */
 export default function Hero() {
   return (
-    <section id="top" className="layer relative overflow-hidden bg-bone">
-      <BgWords rows={3} />
+    <section id="top" className="relative overflow-hidden bg-bone">
+      <BgWords rows={2} />
       <Splatter className="left-[-4%] top-[6%] h-72 w-72 md:h-[26rem] md:w-[26rem]" seed={7} />
       <Splatter className="bottom-[22%] right-[-6%] h-80 w-80 md:h-[30rem] md:w-[30rem]" seed={11} />
 
@@ -18,10 +18,10 @@ export default function Hero() {
       </h1>
 
       {/* Full-width PORTFOLIO wordmark */}
-      <div className="wrap relative flex min-h-[56svh] flex-col items-center justify-center py-12 md:min-h-[calc(100svh-17.5rem)]">
+      <div className="wrap relative flex flex-col items-center justify-center py-10 md:min-h-[min(calc(100svh-19rem),32rem)]">
         <div className="relative w-full">
-          <Scribble className="absolute -left-[2%] top-[-12%] h-[124%] w-[104%]" delay={0} />
-          <div aria-hidden className="wide relative whitespace-nowrap text-center text-[26vw] leading-[0.88] md:text-[min(15.5vw,14rem)]">
+          <Scribble className="absolute -left-[2%] top-[-12%] h-[124%] w-[104%]" />
+          <div aria-hidden className="wide relative whitespace-nowrap text-center text-[26vw] leading-[0.88] md:text-[min(15.5vw,12.5rem)]">
             P<span className="text-lime [-webkit-text-stroke:2px_#111]">O</span>RT
             <br className="md:hidden" />
             FOLIO
@@ -38,9 +38,9 @@ export default function Hero() {
       </div>
 
       {/* Bottom row */}
-      <div className="wrap relative grid gap-8 pb-12 md:grid-cols-12 md:items-end">
+      <div className="wrap relative grid gap-6 pb-10 md:grid-cols-12 md:items-end">
         <p className="script text-4xl leading-[1.02] md:col-span-5 md:text-5xl">
-          I turn ideas into <span className="bg-lime px-1 not-italic">visual</span> experiences.
+          I turn ideas into <span className="bg-lime px-1 text-coal">visual</span> experiences.
         </p>
         <p className="max-w-md text-[15px] leading-relaxed text-ink/75 md:col-span-4">{focus.intro}</p>
         <div className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
@@ -54,7 +54,7 @@ export default function Hero() {
       </div>
 
       <div className="relative -mx-4 -rotate-1 bg-ink py-3 text-paper">
-        <Marquee items={focus.disciplines} speed={45} separator="✦" className="wide text-xl tracking-[-0.02em] md:text-2xl" />
+        <Marquee items={focus.disciplines} speed={45} className="wide text-xl tracking-[-0.02em] md:text-2xl" />
       </div>
     </section>
   );

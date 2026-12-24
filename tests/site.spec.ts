@@ -2,7 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { createRequire } from "node:module";
 import { allFits } from "../src/data/fit";
 import { focusPages } from "../src/data/focus";
-import { projects } from "../src/data/projects";
+import { max11 } from "../src/data/max11";
+import { categories, projects } from "../src/data/projects";
 import { site } from "../src/data/site";
 
 const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
@@ -34,7 +35,6 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
 test("mobile menu opens over the page and jumps to a section", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.waitForTimeout(2500);
   for (const id of ["contact", "code"]) {
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.locator("#mobile-menu");
@@ -47,11 +47,17 @@ test("mobile menu opens over the page and jumps to a section", async ({ page }) 
 test("menu links and Back to top work from the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.waitForTimeout(2500);
-  for (const id of ["contact", "services", "code", "about", "work"]) {
+  for (const id of ["contact", "code", "experience", "about", "work"]) {
     await page.locator(`nav ul a[href="#${id}"]`).click();
     await page.waitForTimeout(1500);
-    await expect.poll(async () => Math.abs(await top(page, id)), { timeout: 6000 }).toBeLessThan(80);
+    // at the end of the page a short section cannot reach the top: then all of it must be on screen
+    const arrived = () =>
+      page.evaluate((i) => {
+        const r = document.getElementById(i)!.getBoundingClientRect();
+        const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        return Math.abs(r.top) < 80 || (end && r.top > 0 && r.bottom <= window.innerHeight + 2);
+      }, id);
+    await expect.poll(arrived, { timeout: 6000 }).toBe(true);
   }
   await page.locator('nav ul a[href="#contact"]').click();
   await page.waitForTimeout(1500);
@@ -91,7 +97,7 @@ test("the first screen is readable without JavaScript", async ({ browser }) => {
   await ctx.close();
 });
 
-test("At a glance opens the proof, All projects opens in full", async ({ page }) => {
+test("At a glance opens the proof; the tabs and Show all list the right projects", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   for (const x of allFits[""].proofs) {
@@ -103,10 +109,35 @@ test("At a glance opens the proof, All projects opens in full", async ({ page })
       await expect(page.getByRole("dialog")).toHaveCount(0);
     }
   }
-  const items = page.locator("#archive-list > li");
-  await expect(items).toHaveCount(8);
+  const cards = page.locator("#work button[aria-label^='View project details']");
   await page.getByRole("button", { name: `Show all ${projects.length} projects` }).click();
-  await expect(items).toHaveCount(projects.length);
+  await expect(cards).toHaveCount(projects.length);
+  for (const c of categories) {
+    await page.locator("#filters").getByTitle(c.name, { exact: true }).click();
+    await expect(cards).toHaveCount(projects.filter((p) => p.category === c.name).length);
+  }
+  await page.locator("#about").getByRole("button", { name: /^Event Branding/ }).click();
+  await expect(page.locator("#filters [aria-pressed=true]")).toContainText("BAZNAS");
+  await expect.poll(async () => Math.abs((await top(page, "filters")) - 80)).toBeLessThan(5);
+  await page.locator("#max11").getByRole("button", { name: /^Show all/ }).click();
+  await expect(page.locator("#max11 img")).toHaveCount(max11.photos.length);
+});
+
+test("the app takes over the ready-made first screen without redrawing it", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => {
+    new MutationObserver((_, o) => {
+      const h = document.querySelector("#top h1");
+      if (!h) return;
+      (window as any).first = h;
+      o.disconnect();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto("/");
+  await expect(page.locator("#contact")).toBeAttached();
+  expect(await page.evaluate(() => (window as any).first === document.querySelector("#top h1"))).toBe(true);
+  expect(await page.evaluate(() => [document.querySelectorAll("header").length, document.querySelectorAll("#top").length])).toEqual([1, 1]);
+  await expect(page.getByRole("button", { name: "Switch to light mode" }).first()).toBeAttached();
 });
 
 test("theme toggle switches and is remembered", async ({ page }) => {

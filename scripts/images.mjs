@@ -1,7 +1,7 @@
 /**
  * npm run images
  *     Reads every image used in projects.ts, writes src/data/images.json
- *     (sizes) and makes 800px versions of the covers in public/projects/_sm/,
+ *     (sizes) and makes 800px and 400px versions of the covers in public/projects/_sm/,
  *     plus a 640px version of the portrait.
  *
  * npm run images -- import <project-folder> <file or folder> [...]
@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { MANIFEST, PUB, covers, images, inPub, site } from "./lib.mjs";
+import { MANIFEST, PUB, covers, extraImages, images, inPub, site } from "./lib.mjs";
 
 const [cmd, folder, ...inputs] = process.argv.slice(2);
 
@@ -38,15 +38,20 @@ if (cmd === "import") {
   fs.mkdirSync(sm, { recursive: true });
   const manifest = {};
   const keep = new Set();
-  for (const src of images) {
+  for (const src of [...images, ...extraImages]) {
     const { width, height } = await sharp(inPub(src)).metadata();
     manifest[src] = [width, height];
-    if (covers.includes(src) && width > 1000) {
-      const file = src.replace("/projects/", "").replaceAll("/", "__");
+    if (![...covers, ...extraImages].includes(src)) continue;
+    const name = src.replace(/^\/(projects\/)?/, "").replaceAll("/", "__");
+    for (const [w, file, quality] of [[800, name, 78], [400, name.replace(/\.webp$/, "@400.webp"), 74]]) {
+      if (width < w * 1.25) {
+        manifest[src].push("");
+        continue;
+      }
       const dst = path.join(sm, file);
       keep.add(file);
       if (!fs.existsSync(dst) || fs.statSync(dst).mtimeMs < fs.statSync(inPub(src)).mtimeMs) {
-        await sharp(inPub(src)).resize({ width: 800 }).webp({ quality: 78 }).toFile(dst);
+        await sharp(inPub(src)).resize({ width: w }).webp({ quality }).toFile(dst);
       }
       manifest[src].push(`/projects/_sm/${file}`);
     }

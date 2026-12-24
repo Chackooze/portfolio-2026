@@ -1,6 +1,6 @@
 import manifest from "../data/images.json";
 
-/** Written by `npm run images`: [width, height, small version?] per image. */
+/** Written by `npm run images`: [width, height, 800px version or "", 400px version] per image. */
 const meta = manifest as Record<string, (number | string)[]>;
 
 /** width/height attributes, so the browser reserves the space before the image loads. */
@@ -9,10 +9,11 @@ export function sizeOf(src: string) {
   return m ? { width: Number(m[0]), height: Number(m[1]) } : {};
 }
 
-/** src + srcSet: cards load the small version, large screens still get the original. */
+/** src + srcSet: the browser picks the smallest file that is sharp enough. */
 export function responsive(src: string, sizes: string) {
   const m = meta[src];
-  return m?.[2] ? { src, srcSet: `${m[2]} 800w, ${src} ${m[0]}w`, sizes } : { src };
+  if (!m?.[3]) return { src };
+  return { src, srcSet: [`${m[3]} 400w`, m[2] && `${m[2]} 800w`, `${src} ${m[0]}w`].filter(Boolean).join(", "), sizes };
 }
 
 /** Two-column gallery without holes: every third image is wide, and an image that would sit alone goes wide too. */

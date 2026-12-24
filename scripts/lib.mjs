@@ -12,6 +12,7 @@ export const PDF_LOCK = path.join(ROOT, "scripts/pdf.lock");
 const { projects, featuredSlugs, moreSlugs, pdfCategoryOrder, categories } = await import("../src/data/projects.ts");
 const { focusPages, mainFocus } = await import("../src/data/focus.ts");
 const { site } = await import("../src/data/site.ts");
+const { max11 } = await import("../src/data/max11.ts");
 const { experiences, education } = await import("../src/data/experience.ts");
 export { projects, featuredSlugs, moreSlugs, pdfCategoryOrder, categories, site, focusPages, mainFocus };
 
@@ -19,6 +20,8 @@ export const pdfData = { site, projects, featuredSlugs, pdfCategoryOrder, experi
 export const inPub = (p) => path.join(PUB, p);
 /** Images that are also shown small: covers, and the photos in the large panels. */
 export const covers = [...new Set(projects.flatMap((p) => [p.cover, ...(p.highlight?.photos ?? [])]).filter(Boolean))];
+/** Photos outside the projects that also get small versions. */
+export const extraImages = max11.photos.map((p) => p.src);
 export const images = [...new Set(projects.flatMap((p) => [p.cover, ...(p.gallery ?? [])]).filter(Boolean))];
 
 /** Fingerprint of everything that ends up in the PDF. */

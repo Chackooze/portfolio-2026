@@ -16,10 +16,12 @@
     "og": "node scripts/og.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/geist": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.0",
-    "framer-motion": "^12.0.0",
     "lucide-react": "^0.500.0",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -28,7 +30,6 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.4.20",
     "axe-core": "^4.14.1",
     "postcss": "^8.4.49",

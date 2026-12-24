@@ -1,4 +1,3 @@
-import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Download, Moon, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { focus } from "../data/focus";
@@ -6,20 +5,17 @@ import { site } from "../data/site";
 import { scrollToId, lockScroll } from "../lib/scroll";
 import { useTheme } from "../lib/theme";
 import { StarBurst } from "./Decor";
-import { ease } from "./ui";
 
 const links = [
   { id: "work", label: "Works" },
-  { id: "about", label: "About" },
+  { id: "about", label: "About & skills" },
   { id: "experience", label: "Experience" },
   { id: "code", label: "Code" },
-  { id: "services", label: "Skills" },
   { id: "contact", label: "Contact" },
 ].filter((l) => l.id !== "code" || focus.showCode);
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const [menuTop, setMenuTop] = useState(64);
   const { theme, toggle } = useTheme();
@@ -43,13 +39,6 @@ export default function Nav() {
   );
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 30);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-
-  useEffect(() => {
     lockScroll(open);
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", esc);
@@ -57,17 +46,15 @@ export default function Nav() {
   }, [open]);
 
   const go = (id: string) => {
-    const wasOpen = open;
+    // the open menu locks scrolling: let it close first
+    const wait = open ? 60 : 0;
     setOpen(false);
-    setTimeout(() => scrollToId(id), wasOpen ? 350 : 0);
+    setTimeout(() => scrollToId(id), wait);
   };
 
   // No backdrop-blur here: it repaints on every scroll frame, and it would make this header the containing block of the fixed menu
   return (
-    <header
-      ref={headerRef}
-      className={`sticky top-0 z-50 transition-[background,box-shadow] duration-500 ${open ? "bg-bone" : scrolled ? "bg-bone shadow-[0_1px_0_rgb(var(--ink)/0.08)]" : "bg-bone"}`}
-    >
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-ink/10 bg-bone">
       <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
         <a
           href="#top"
@@ -144,34 +131,26 @@ export default function Nav() {
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <m.div
+      {open && (
+          <div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-y-auto bg-bone md:hidden"
+            className="animate-unroll fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-y-auto bg-bone md:hidden"
             style={{ top: menuTop }}
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.55, ease }}
           >
             <ul className="px-5 pt-4">
               {links.map((l, i) => (
                 <li key={l.id} className="overflow-hidden border-b border-ink/15">
-                  <m.a
+                  <a
                     href={`#${l.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       go(l.id);
                     }}
-                    className="wide flex items-center justify-between py-4 text-[11vw]"
-                    initial={{ y: "100%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.6, ease, delay: 0.12 + i * 0.05 }}
+                    className="wide flex items-center justify-between py-4 text-[9.5vw]"
                   >
                     {l.label}
                     <span className="label font-sans tracking-[0.14em]">0{i + 1}</span>
-                  </m.a>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -184,9 +163,8 @@ export default function Nav() {
                 {site.email}
               </a>
             </div>
-          </m.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </header>
   );
 }

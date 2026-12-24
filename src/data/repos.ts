@@ -38,7 +38,7 @@ export const repos: Repo[] = [
   {
     name: "portfolio-2026",
     title: "This Portfolio",
-    desc: "The site you are on: data-driven project pages, scroll animations and a responsive case-study modal.",
-    stack: ["React", "TypeScript", "Tailwind", "Framer Motion"],
+    desc: "The site you are on: data-driven project pages and a first screen that shows before any script has loaded.",
+    stack: ["Preact", "TypeScript", "Tailwind"],
   },
 ];

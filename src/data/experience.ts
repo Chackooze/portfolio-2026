@@ -62,11 +62,3 @@ export const organisations = [
   { role: "Field Coordinator", org: "IMEDIA 2025, Multimedia Student Association" },
   { role: "Staff, Research & Development", org: "Student Association" },
 ];
-
-export const toolGroups: { group: string; tools: string[]; use: string }[] = [
-  { group: "Design", tools: ["Photoshop", "Illustrator", "Figma", "Canva"], use: "Branding, posters, layout, UI" },
-  { group: "Illustration", tools: ["Clip Studio Paint"], use: "Character design & drawing" },
-  { group: "Video & Motion", tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"], use: "Editing, motion, color grading" },
-  { group: "3D & Game", tools: ["Blender", "Unity", "Unreal Engine"], use: "Modeling, rendering, animation" },
-  { group: "Development", tools: ["HTML", "CSS", "JavaScript", "PHP", "Laravel"], use: "Web design & build" },
-];

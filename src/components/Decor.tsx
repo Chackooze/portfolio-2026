@@ -1,6 +1,4 @@
-import { m, useReducedMotion } from "framer-motion";
 import { useMemo, type ReactNode } from "react";
-import { ease } from "./ui";
 
 /*
  * Decoration must stay cheap: no CSS/SVG filters (blur, turbulence), no scroll listeners.
@@ -16,20 +14,17 @@ function rng(seed: number) {
   };
 }
 
-/* ─── Hand-drawn orbit scribble that draws itself ─── */
-export function Scribble({ className = "", color = "#7CC3EE", width = 9, delay = 0.2 }: { className?: string; color?: string; width?: number; delay?: number }) {
-  const reduced = useReducedMotion();
+/* ─── Hand-drawn orbit scribble that draws itself (CSS only) ─── */
+export function Scribble({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 1000 420" fill="none" className={`pointer-events-none ${className}`} preserveAspectRatio="none">
-      <m.path
+      <path
+        className="animate-draw"
+        pathLength={1}
         d="M140 270 C 60 190, 300 70, 620 58 C 905 46, 1000 140, 905 222 C 800 310, 420 372, 205 330 C 40 298, 70 205, 310 150 C 540 98, 870 104, 950 178"
-        stroke={color}
-        strokeWidth={width}
+        stroke="#7CC3EE"
+        strokeWidth={9}
         strokeLinecap="round"
-        initial={reduced ? false : { pathLength: 0, opacity: 0 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, margin: "-10% 0px" }}
-        transition={{ duration: 1.4, ease, delay }}
       />
     </svg>
   );

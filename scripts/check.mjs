@@ -6,7 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { MANIFEST, PDF_LOCK, PUB, categories, featuredSlugs, focusPages, images, inPub, moreSlugs, pdfCategoryOrder, pdfHash, projects, site } from "./lib.mjs";
+import { MANIFEST, PDF_LOCK, PUB, categories, extraImages, featuredSlugs, focusPages, images, inPub, moreSlugs, pdfCategoryOrder, pdfHash, projects, site } from "./lib.mjs";
 
 const { allFits } = await import("../src/data/fit.ts");
 
@@ -25,11 +25,12 @@ for (const [k, f] of Object.entries(allFits)) f.proofs.filter((x) => x.to !== "m
 categories.filter((c) => !pdfCategoryOrder.includes(c.name)).forEach((c) => errors.push(`pdfCategoryOrder is missing: ${c.name}`));
 
 const localVideos = projects.map((p) => p.video).filter((v) => v?.startsWith("/"));
-const files = [...images, ...localVideos, site.photo, site.photoSmall, site.pdfUrl, site.cvUrl].filter(Boolean);
+const files = [...images, ...extraImages, ...localVideos, site.photo, site.photoSmall, site.pdfUrl, site.cvUrl].filter(Boolean);
 files.filter((f) => !fs.existsSync(inPub(f))).forEach((f) => errors.push(`file not found: public${f}`));
 
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
-if (images.some((i) => !manifest[i]) || Object.keys(manifest).some((k) => !images.includes(k))) warnings.push("src/data/images.json is out of date: run `npm run images`");
+const listed = [...images, ...extraImages];
+if (listed.some((i) => !manifest[i]) || Object.keys(manifest).some((k) => !listed.includes(k))) warnings.push("src/data/images.json is out of date: run `npm run images`");
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const used = new Set(files);

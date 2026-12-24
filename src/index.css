@@ -27,11 +27,9 @@
   }
   html {
     @apply bg-bone text-ink antialiased;
-    font-family: "Geist", system-ui, sans-serif;
+    font-family: "Geist Variable", system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
-  html { transition: background-color .4s ease, color .4s ease; }
-
   ::selection { background: #d7f55a; color: #111; }
 
   :focus-visible {
@@ -53,9 +51,7 @@
   /* heavy, wide display face (like the reference "PORTFOLIO") */
   .wide { @apply font-wide font-extrabold uppercase leading-[0.86] tracking-[-0.055em]; }
   .script { @apply font-serif italic font-normal normal-case tracking-[-0.01em]; }
-  .serif-i { @apply font-serif italic font-normal normal-case tracking-normal; }
   .anton { @apply font-wide font-extrabold leading-[0.95] tracking-[-0.03em]; }
-  .sky-bg { background: linear-gradient(180deg, #7cc3ee 0%, #a9d8f4 50%, #dff1fb 100%); }
 }
 
 /* halftone dot field (masked so it fades out) */
@@ -72,17 +68,10 @@
 .marquee-wrap:hover .animate-marquee { animation-play-state: paused; }
 
 @keyframes spin-slow { to { transform: rotate(360deg); } }
-.animate-spin-slow { animation: spin-slow 18s linear infinite; }
 .animate-spin-slower { animation: spin-slow 40s linear infinite; }
 
 @keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
 .animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
-
-@keyframes nudge { 0%,100% { transform: translateY(0) } 50% { transform: translateY(4px) } }
-.animate-nudge { animation: nudge 1.4s ease-in-out infinite; }
-
-@keyframes wobble { 0%,100% { transform: rotate(var(--r, -4deg)) } 50% { transform: rotate(calc(var(--r, -4deg) + 3deg)) } }
-.animate-wobble { animation: wobble 5s ease-in-out infinite; }
 
 /* Custom cursor (components/Cursor.tsx) */
 .cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; }
@@ -96,13 +85,14 @@
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 .animate-rise { animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
 
-/* Small scroll drift, run by the browser itself (no JavaScript). Older browsers simply stay still. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    @keyframes drift { from { transform: translateY(40px); } to { transform: translateY(-40px); } }
-    .drift { animation: drift linear both; animation-timeline: view(); }
-  }
-}
+@keyframes fade { from { opacity: 0; } }
+.animate-fade { animation: fade .25s ease-out both; }
+@keyframes word { from { transform: translateY(100%); } }
+.animate-word { animation: word .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.animate-unroll { animation: unroll .35s cubic-bezier(.22,1,.36,1); }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.animate-draw { stroke-dasharray: 1; animation: draw 1.4s cubic-bezier(.22,1,.36,1) both; }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -128,20 +118,3 @@
 /* ---------- theme switch: circular reveal ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 9999; }
-
-/* ---------- layered sections: next section slides over, this one sinks ---------- */
-.layer { position: sticky; z-index: 1; --p: 0; transform: scale(calc(1 - var(--p) * .07)); will-change: transform; }
-.layer.lifted { border-radius: 40px; overflow: hidden; }
-.layer > .veil { position: absolute; inset: 0; z-index: 30; border-radius: inherit; background: #000; opacity: calc(var(--p) * .45); pointer-events: none; }
-.layer.covered { visibility: hidden; }
-/* a section can be both (Services): it must stay sticky, or its `top` offset shifts it over the section before */
-.layer-over { z-index: 2; }
-.layer-over:not(.layer) { position: relative; }
-@media (max-width: 767px) {
-  .layer { transform: none; }
-  .layer.lifted { border-radius: 26px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .layer { position: relative; top: 0 !important; transform: none; }
-  .layer > .veil { display: none; }
-}

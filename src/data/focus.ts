@@ -5,7 +5,7 @@
  *   /graphic  graphic and brand design roles
  *
  * To add a link, add an entry to `focusPages` and run `npm run og` + `npm run release`.
- * Everything not listed here (archive, services, contact…) is shared by every link.
+ * Everything not listed here (experience, contact…) is shared by every link.
  */
 import { featuredSlugs } from "./projects.ts";
 import { disciplines, rotatingWords, site } from "./site.ts";
@@ -19,7 +19,7 @@ export type Focus = {
   aboutRole: string;
   aboutLead: string;
   aboutText: string;
-  /** Selected Works, in this order. After the large panels, 3, 4 or 6 cards fill the grid. */
+  /** Selected Works, in this order. Two large panels plus four cards fill the grid. */
   featured: string[];
   /** How many of the first featured projects get a large panel (they need `highlight` in projects.ts). */
   spotlight: number;
@@ -60,8 +60,8 @@ export const focusPages: Focus[] = [
     aboutLead: "Users first, then pixels.",
     aboutText:
       "I map the user flow, design the screens in Figma and turn them into a clickable prototype. I also write frontend and backend code, so I design with real states, real data and real constraints in mind.",
-    featured: ["baznas-website-uiux", "framerent-camera-rental", "aura-ar-art-assistant", "baznas-iconz"],
-    spotlight: 0,
+    featured: ["baznas-website-uiux", "framerent-camera-rental", "aura-ar-art-assistant", "baznas-iconz", "campus-ride-food-app", "visual-novel-lms"],
+    spotlight: 2,
     disciplines: ["Product Design (UI/UX)", "Mobile & Web App Design", "Figma Prototyping", "Web & App Development", "Branding & Logo Design"],
     rotatingWords: ["products", "interfaces", "user flows", "prototypes", "web apps"],
     showCode: true,

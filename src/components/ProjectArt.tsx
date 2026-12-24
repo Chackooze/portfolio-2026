@@ -1,40 +1,27 @@
-import { m, useReducedMotion } from "framer-motion";
 import type { Project } from "../data/projects";
 import { responsive } from "../lib/images";
-import { ease } from "./ui";
 
 /**
  * Project thumbnail. Uses `cover` if present; otherwise renders a
- * placeholder composition from `art`. Revealed with a clip-path
- * animation on scroll (Image Reveal).
+ * placeholder composition from `art`.
  */
 export default function ProjectArt({
   project,
   className = "",
-  reveal = true,
   hoverZoom = true,
   eager = false,
   sizes = "100vw",
 }: {
   project: Project;
   className?: string;
-  reveal?: boolean;
   hoverZoom?: boolean;
   eager?: boolean;
   sizes?: string;
 }) {
-  const reduced = useReducedMotion();
   const { art } = project;
 
   return (
-    <m.div
-      className={`${className.includes("absolute") ? "" : "relative "}overflow-hidden ${className}`}
-      style={{ backgroundColor: art.bg }}
-      initial={reveal && !reduced ? { clipPath: "inset(100% 0% 0% 0%)" } : false}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      viewport={{ once: true, margin: "-8% 0px" }}
-      transition={{ duration: 1.2, ease }}
-    >
+    <div className={`relative overflow-hidden ${className}`} style={{ backgroundColor: art.bg }}>
       <div
         className={`absolute inset-0 ${
           hoverZoom ? "transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]" : ""
@@ -52,7 +39,7 @@ export default function ProjectArt({
           <Placeholder project={project} />
         )}
       </div>
-    </m.div>
+    </div>
   );
 }
 

@@ -1,9 +1,6 @@
-import { m, useReducedMotion, type HTMLMotionProps } from "framer-motion";
 import { type ReactNode } from "react";
 
-export const ease = [0.22, 1, 0.36, 1] as const;
-
-/* ─── Button: square-edged, a fill wipes up on hover ─── */
+/* ─── Button: a fill wipes up on hover ─── */
 export function Button({
   children,
   href,
@@ -16,20 +13,15 @@ export function Button({
   children: ReactNode;
   href?: string;
   onClick?: () => void;
-  variant?: "dark" | "light" | "lime";
+  variant?: "dark" | "light";
   icon?: ReactNode;
   className?: string;
 } & Record<string, unknown>) {
-  const base = `group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full border border-ink px-7 py-4 text-base font-semibold transition-colors duration-300 ${className}`;
-  const styles = {
-    dark: "bg-ink text-paper hover:text-coal",
-    light: "bg-transparent text-ink hover:text-coal",
-    lime: "bg-lime text-coal hover:text-paper",
-  }[variant];
-  const fill = variant === "lime" ? "bg-ink" : "bg-lime";
+  const base = `group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border border-ink px-5 py-3 text-[15px] font-semibold transition-colors sm:px-6 sm:text-base duration-300 ${className}`;
+  const styles = { dark: "bg-ink text-paper hover:text-coal", light: "bg-transparent text-ink hover:text-coal" }[variant];
   const inner = (
     <>
-      <span className={`absolute inset-0 translate-y-full rounded-full ${fill} transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0`} />
+      <span className="absolute inset-0 origin-bottom scale-y-0 bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-y-100" />
       <span className="relative">{children}</span>
       {icon && <span className="relative transition-transform duration-500 group-hover:rotate-45">{icon}</span>}
     </>
@@ -45,25 +37,8 @@ export function Button({
   );
 }
 
-/* ─── Reveal: fade + slide on entering the viewport ─── */
-export function Reveal({ children, delay = 0, y = 32, className = "", ...rest }: { children: ReactNode; delay?: number; y?: number; className?: string } & HTMLMotionProps<"div">) {
-  const reduced = useReducedMotion();
-  return (
-    <m.div
-      className={className}
-      initial={reduced ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 0.9, ease, delay }}
-      {...rest}
-    >
-      {children}
-    </m.div>
-  );
-}
-
 /* ─── Marquee ─── */
-export function Marquee({ items, speed = 32, className = "", separator = "+++", reverse = false }: { items: string[]; speed?: number; className?: string; separator?: string; reverse?: boolean }) {
+export function Marquee({ items, speed = 32, className = "", separator = "✦" }: { items: string[]; speed?: number; className?: string; separator?: string }) {
   const row = (hidden?: boolean) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden}>
       {items.map((it, i) => (
@@ -76,7 +51,7 @@ export function Marquee({ items, speed = 32, className = "", separator = "+++", 
   );
   return (
     <div className={`marquee-wrap flex overflow-hidden whitespace-nowrap ${className}`}>
-      <div className="animate-marquee flex" style={{ ["--marquee-speed" as string]: `${speed}s`, animationDirection: reverse ? "reverse" : "normal" }}>
+      <div className="animate-marquee flex" style={{ ["--marquee-speed" as string]: `${speed}s` }}>
         {row()}
         {row(true)}
         {row(true)}
@@ -92,5 +67,14 @@ export function Eyebrow({ index, children, className = "" }: { index: string; ch
     <div className={`label flex items-center gap-2 text-ink/65 ${className}`}>
       <span className="h-2 w-2 rounded-full bg-lime ring-1 ring-ink" />({index}) {children}
     </div>
+  );
+}
+
+/* ─── Section title on one line: WIDE & script ─── */
+export function Title({ children, script, className = "" }: { children: ReactNode; script: string; className?: string }) {
+  return (
+    <h2 className={`wide mt-4 text-[11vw] !leading-[0.95] md:text-6xl lg:text-7xl ${className}`}>
+      {children} <span className="script normal-case text-azure">{script}</span>
+    </h2>
   );
 }

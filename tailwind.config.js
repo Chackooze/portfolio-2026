@@ -20,10 +20,10 @@ export default {
         coal: "#111111",
       },
       fontFamily: {
-        display: ['"Geist"', "Arial", "sans-serif"],
-        wide: ['"Geist"', "Arial", "sans-serif"],
+        display: ['"Geist Variable"', "Arial", "sans-serif"],
+        wide: ['"Geist Variable"', "Arial", "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", "serif"],
-        sans: ['"Geist"', "system-ui", "sans-serif"],
+        sans: ['"Geist Variable"', "system-ui", "sans-serif"],
       },
       letterSpacing: { tightest: "-0.06em" },
     },

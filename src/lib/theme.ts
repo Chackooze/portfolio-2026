@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 
 const KEY = "theme";
-const current = (): Theme => (typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light");
+const current = (): Theme => (document.documentElement.classList.contains("dark") ? "dark" : "light");
 
 function apply(t: Theme) {
   const root = document.documentElement;
@@ -13,7 +13,9 @@ function apply(t: Theme) {
 
 /** Light/dark theme, remembered per browser; defaults to the OS setting. */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(current);
+  // the ready-made HTML has the light-mode button; the real theme is read as soon as the app takes over
+  const [theme, setTheme] = useState<Theme>("light");
+  useLayoutEffect(() => setTheme(current()), []);
 
   // follow the OS until the visitor picks a theme themselves
   useEffect(() => {
