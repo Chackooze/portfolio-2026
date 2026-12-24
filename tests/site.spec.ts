@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { createRequire } from "node:module";
+import { allFits } from "../src/data/fit";
 import { focusPages } from "../src/data/focus";
 import { projects } from "../src/data/projects";
 import { site } from "../src/data/site";
@@ -47,7 +48,7 @@ test("menu links and Back to top work from the bottom of the page", async ({ pag
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.waitForTimeout(2500);
-  for (const id of ["contact", "services", "code", "work", "about"]) {
+  for (const id of ["contact", "services", "code", "about", "work"]) {
     await page.locator(`nav ul a[href="#${id}"]`).click();
     await page.waitForTimeout(1500);
     await expect.poll(async () => Math.abs(await top(page, id)), { timeout: 6000 }).toBeLessThan(80);
@@ -76,6 +77,36 @@ test("every project link opens its page with working images", async ({ page }) =
   }
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the first screen is readable without JavaScript", async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  for (const [path, title] of [["/", site.title], ...focusPages.map((f) => [`/${f.path}`, f.title])]) {
+    await page.goto(path);
+    await expect(page.locator("#top").getByText(title, { exact: true })).toBeVisible();
+    await expect(page.locator("#top").getByText(site.status)).toBeVisible();
+    await expect(page.getByRole("link", { name: "Download CV" }).last()).toHaveAttribute("href", site.cvUrl);
+  }
+  await ctx.close();
+});
+
+test("At a glance opens the proof, All projects opens in full", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const x of allFits[""].proofs) {
+    await page.locator("#glance").getByRole("button", { name: x.asks }).click();
+    if (x.to === "max11") await expect.poll(async () => Math.abs(await top(page, "max11"))).toBeLessThan(80);
+    else {
+      await expect(page.getByRole("dialog").getByRole("heading", { level: 2 })).toHaveText(projects.find((p) => p.slug === x.to)!.title);
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    }
+  }
+  const items = page.locator("#archive-list > li");
+  await expect(items).toHaveCount(8);
+  await page.getByRole("button", { name: `Show all ${projects.length} projects` }).click();
+  await expect(items).toHaveCount(projects.length);
 });
 
 test("theme toggle switches and is remembered", async ({ page }) => {

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { categories, projects, type Project } from "../data/projects";
@@ -53,21 +53,20 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
   return (
     <AnimatePresence>
       {project && (
-        <motion.div
+        <m.div
           key="overlay"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-coal/60 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-coal/75 p-3 sm:p-6"
           onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <motion.div
+          <m.div
             ref={scrollRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-title"
-            data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[86vh] w-full max-w-[880px] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.55)]"
             initial={{ y: 40, scale: 0.94, opacity: 0 }}
@@ -76,7 +75,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
             transition={{ duration: 0.55, ease }}
           >
             <AnimatePresence mode="wait">
-              <motion.article
+              <m.article
                 key={project.slug}
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -85,7 +84,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
               >
                 {/* Top bar */}
                 <div className="bg-bone">
-                <div className="sticky top-0 z-10 border-b border-ink/15 bg-bone/90 backdrop-blur-md">
+                <div className="sticky top-0 z-10 border-b border-ink/15 bg-bone">
                   <div className="flex h-14 items-center justify-between pl-5 sm:pl-8 lg:pl-10">
                     <span className="label flex items-center gap-3">
                       <span className="h-2 w-2 bg-lime ring-1 ring-ink" />
@@ -113,8 +112,12 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     {project.title}
                   </h2>
                   <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/75">{project.description}</p>
-
-                  </header>
+                  {project.result && (
+                    <p className="mt-4 max-w-xl border-l-4 border-lime pl-3 text-[15px] leading-relaxed">
+                      <strong className="font-semibold">Result:</strong> {project.result}
+                    </p>
+                  )}
+                </header>
                 <dl className="grid grid-cols-2 border-y border-ink md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
                   <Meta k="Category" v={project.category} />
                   <Meta k="Type" v={project.type} />
@@ -137,7 +140,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     {project.challenge && (
                       <div className="pad py-10 md:col-span-5 md:py-14">
                         <div className="eyebrow">(A) Challenge</div>
-                        <p className="anton mt-4 text-3xl uppercase md:text-4xl">{project.challenge}</p>
+                        <p className={project.challenge.length > 80 ? "mt-4 text-lg font-medium leading-relaxed" : "anton mt-4 text-3xl uppercase md:text-4xl"}>{project.challenge}</p>
                       </div>
                     )}
                     {project.process?.length ? (
@@ -202,7 +205,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                     {project.outcome && (
                       <>
                         <div className="eyebrow">(C) Outcome</div>
-                        <p className="anton mt-5 max-w-5xl text-4xl uppercase md:text-6xl">{project.outcome}</p>
+                        <p className={project.outcome.length > 80 ? "mt-4 max-w-2xl text-lg font-medium leading-relaxed" : "anton mt-5 max-w-5xl text-4xl uppercase md:text-6xl"}>{project.outcome}</p>
                       </>
                     )}
                     {project.link && (
@@ -236,10 +239,10 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   </button>
                 )}
                 </div>
-              </motion.article>
+              </m.article>
             </AnimatePresence>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

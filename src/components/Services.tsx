@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { tools, type Tool } from "../data/tools";
 import { toolGroups } from "../data/experience";
@@ -56,9 +56,9 @@ export default function Services() {
       <Splatter className="left-[8%] top-[18%] h-60 w-60" seed={51} density={16} />
 
       <div className="wrap relative">
-        <Eyebrow index="05">Skills</Eyebrow>
+        <Eyebrow index="06">Skills</Eyebrow>
         <h2 className="mt-8 text-center" aria-label="Skills and tools">
-          <motion.span
+          <m.span
             aria-hidden
             className="wide block text-[12.5vw] md:text-[9vw] xl:text-[8.6rem]"
             initial={reduced ? false : { opacity: 0, y: 40 }}
@@ -67,9 +67,9 @@ export default function Services() {
             transition={{ duration: 0.9, ease }}
           >
             Skills
-          </motion.span>
+          </m.span>
           <span aria-hidden className="mt-2 flex items-center justify-center gap-3 md:gap-5">
-            <motion.span
+            <m.span
               className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[10vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
               initial={reduced ? false : { scale: 0, rotate: -30 }}
               whileInView={{ scale: 1, rotate: -6 }}
@@ -77,8 +77,8 @@ export default function Services() {
               transition={{ type: "spring", stiffness: 140, damping: 12, delay: 0.3 }}
             >
               &amp;
-            </motion.span>
-            <motion.span
+            </m.span>
+            <m.span
               className="wide text-[11vw] md:text-[9vw] xl:text-[8.6rem]"
               initial={reduced ? false : { opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -86,7 +86,7 @@ export default function Services() {
               transition={{ duration: 0.9, ease, delay: 0.15 }}
             >
               tools
-            </motion.span>
+            </m.span>
           </span>
         </h2>
 
@@ -94,7 +94,7 @@ export default function Services() {
           {services.map((s, i) => {
             const isOpen = open === i;
             return (
-              <motion.li
+              <m.li
                 key={s.title}
                 initial={reduced ? false : { opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -137,7 +137,7 @@ export default function Services() {
 
                   <AnimatePresence>{isOpen && <AppsPopup id={`svc-${i}`} apps={s.apps} reduced={!!reduced} />}</AnimatePresence>
                 </div>
-              </motion.li>
+              </m.li>
             );
           })}
         </ul>
@@ -153,7 +153,7 @@ export default function Services() {
 /* App icons that pop up from the bottom of a service card */
 function AppsPopup({ apps, id, reduced }: { apps: Tool[]; id: string; reduced: boolean }) {
   return (
-    <motion.div
+    <m.div
       id={id}
       className="absolute inset-x-3 bottom-3 z-10 rounded-[1.5rem] bg-coal p-4 text-chalk shadow-[0_20px_40px_-10px_rgba(17,17,17,0.5)]"
       initial={reduced ? { opacity: 0 } : { y: "110%", opacity: 0 }}
@@ -164,7 +164,7 @@ function AppsPopup({ apps, id, reduced }: { apps: Tool[]; id: string; reduced: b
       <div className="label mb-3 text-chalk/70">Apps I use</div>
       <ul className="flex flex-wrap gap-2.5">
         {apps.map((a, k) => (
-          <motion.li
+          <m.li
             key={a.key}
             className="flex w-[58px] flex-col items-center gap-1.5 text-center"
             initial={reduced ? false : { y: 40, scale: 0.4, opacity: 0 }}
@@ -173,9 +173,9 @@ function AppsPopup({ apps, id, reduced }: { apps: Tool[]; id: string; reduced: b
           >
             <img src={a.icon} alt="" className="h-12 w-12 object-contain" />
             <span className="text-[10px] leading-tight text-chalk/80">{a.name}</span>
-          </motion.li>
+          </m.li>
         ))}
       </ul>
-    </motion.div>
+    </m.div>
   );
 }

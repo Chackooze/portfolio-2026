@@ -1,7 +1,7 @@
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { projects, type Category } from "../data/projects";
+import { useEffect, useState } from "react";
+import { type Category } from "../data/projects";
 import { allTools } from "../data/tools";
 import { scrollToId } from "../lib/scroll";
 import { focus } from "../data/focus";
@@ -39,7 +39,7 @@ function RotatingWord() {
   return (
     <span className="relative inline-flex overflow-hidden align-bottom">
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
+        <m.span
           key={focus.rotatingWords[i]}
           className="inline-block"
           initial={{ y: "100%" }}
@@ -48,31 +48,26 @@ function RotatingWord() {
           transition={{ duration: 0.55, ease }}
         >
           {focus.rotatingWords[i]}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </span>
   );
 }
 
 export default function About() {
-  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [60, -60]);
-  const starR = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-20, 40]);
-  const years = new Date().getFullYear() - site.since;
 
   return (
     <section id="about" className="relative overflow-hidden bg-bone py-20 md:py-28">
       <BgWords rows={4} />
       <div className="wrap relative">
-        <Eyebrow index="01">About</Eyebrow>
+        <Eyebrow index="04">About</Eyebrow>
 
-        <div ref={ref} className="mt-8 grid gap-12 md:grid-cols-12 md:gap-6">
+        <div className="mt-8 grid gap-12 md:grid-cols-12 md:gap-6">
           {/* Left */}
           <div className="md:col-span-4">
             <h2 aria-label="Hello!" className="relative">
-              <motion.span
+              <m.span
                 aria-hidden
                 className="wide block text-[24vw] md:text-[9.5vw] xl:text-[9rem]"
                 initial={reduced ? false : { opacity: 0, x: -40 }}
@@ -81,8 +76,8 @@ export default function About() {
                 transition={{ duration: 0.9, ease }}
               >
                 Hel
-              </motion.span>
-              <motion.span
+              </m.span>
+              <m.span
                 aria-hidden
                 className="script absolute left-[34%] top-[46%] block text-[26vw] leading-none text-azure md:text-[10vw] xl:text-[9.6rem]"
                 initial={reduced ? false : { opacity: 0, y: 30, rotate: -8 }}
@@ -91,7 +86,7 @@ export default function About() {
                 transition={{ duration: 1, ease, delay: 0.25 }}
               >
                 lo!
-              </motion.span>
+              </m.span>
             </h2>
 
             <Reveal className="mt-16 md:mt-20">
@@ -112,14 +107,14 @@ export default function About() {
 
           {/* Center: photo on star burst */}
           <div className="relative flex min-h-[520px] items-end justify-center md:col-span-4 md:min-h-[640px]">
-            <motion.div style={{ rotate: starR }} className="absolute left-[-5%] top-[12%] w-[110%] max-w-[560px]">
-              <StarBurst className="h-auto w-full" spin={false} />
-            </motion.div>
+            <StarBurst className="absolute left-[-5%] top-[12%] h-auto w-[110%] max-w-[560px] rotate-[8deg]" />
             <Splatter className="left-[-10%] top-[30%] h-72 w-72" seed={21} density={18} />
-            <motion.div style={{ y: photoY }} className="relative z-10 w-[88%] max-w-[420px]">
+            <div className="drift relative z-10 w-[88%] max-w-[420px]">
               {site.photo && (
                 <img
                   src={site.photo}
+                  srcSet={`${site.photoSmall} 640w, ${site.photo} 992w`}
+                  sizes="(max-width: 767px) 80vw, 420px"
                   alt={`Portrait of ${site.fullName}`}
                   width={992}
                   height={1317}
@@ -128,7 +123,7 @@ export default function About() {
                   className="w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_62%,transparent_96%)] [mask-image:linear-gradient(to_bottom,#000_62%,transparent_96%)]"
                 />
               )}
-            </motion.div>
+            </div>
             <div className="absolute bottom-[22%] right-[-4%] z-20 flex flex-col items-end gap-2">
               <Tag rotate={-5}>ideas → visuals</Tag>
               <Tag rotate={-3} color="bg-lime" className="mr-6">
@@ -143,7 +138,7 @@ export default function About() {
               <h3 className="wide text-2xl tracking-[-0.02em] md:text-3xl">Tools</h3>
               <ul className="mt-5 grid grid-cols-5 gap-x-3 gap-y-9">
                 {allTools.map((t, i) => (
-                  <motion.li
+                  <m.li
                     key={t.key}
                     title={t.name}
                     initial={reduced ? false : { opacity: 0, scale: 0.6 }}
@@ -157,7 +152,7 @@ export default function About() {
                     <span className="label pointer-events-none absolute -bottom-7 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-[9px] text-paper opacity-0 transition-opacity group-hover:opacity-100">
                       {t.name}
                     </span>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
             </Reveal>
@@ -180,19 +175,6 @@ export default function About() {
                   </li>
                 ))}
               </ul>
-            </Reveal>
-
-            <Reveal className="mt-10 grid grid-cols-3 gap-2" delay={0.15}>
-              {[
-                { n: `${years}+`, l: "Years" },
-                { n: "03", l: "Roles" },
-                { n: String(projects.length), l: "Projects" },
-              ].map((s) => (
-                <div key={s.l} className="rounded-xl bg-sky px-3 py-3">
-                  <div className="wide text-2xl tracking-[-0.03em]">{s.n}</div>
-                  <div className="label mt-1 text-ink/65">{s.l}</div>
-                </div>
-              ))}
             </Reveal>
           </div>
         </div>

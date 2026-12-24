@@ -1,9 +1,9 @@
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { m, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { focus } from "../data/focus";
-import { sizeOf } from "../lib/images";
-import { categories, projects, type Category, type Project } from "../data/projects";
+import { responsive, sizeOf } from "../lib/images";
+import { categories, moreSlugs, projects, type Category, type Project } from "../data/projects";
 import { BgWords, Flower, Splatter } from "./Decor";
 import Leadership from "./Leadership";
 import ProjectArt from "./ProjectArt";
@@ -43,7 +43,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         {/* Header: script headline + text + filter */}
         <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="relative min-w-0 md:col-span-5">
-            <motion.h2
+            <m.h2
               className="script text-[18vw] leading-[0.82] md:text-[6.4vw] lg:text-[6.7vw] xl:text-[min(6.7vw,7.2rem)]"
               initial={reduced ? false : { opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -53,8 +53,8 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               Seen, felt,
               <br />
               <span className="pl-[0.4em]">remembered</span>
-            </motion.h2>
-            <motion.span
+            </m.h2>
+            <m.span
               className="wide relative mt-5 inline-block bg-ink px-3 py-2 text-lg text-paper md:absolute md:-bottom-4 md:right-[-4%] md:mt-0 md:text-2xl"
               initial={reduced ? false : { opacity: 0, rotate: 8, scale: 0.8 }}
               whileInView={{ opacity: 1, rotate: -3, scale: 1 }}
@@ -62,13 +62,12 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.4 }}
             >
               selected works
-            </motion.span>
+            </m.span>
           </div>
 
           <div className="min-w-0 md:col-span-6 md:col-start-7">
             <Reveal className="space-y-4 text-lg leading-relaxed text-ink/80 md:text-xl">
-              <p>Every project here started from a real brief: a campaign, a product, a classroom, a client. I design to be noticed, but never at the cost of clarity.</p>
-              <p>People should get the message in seconds and know exactly where to go next. Pick a discipline below, or open any project for the details.</p>
+              <p>Short on time? Open the first two. Hiring for one field? Pick it below and see only that work.</p>
             </Reveal>
 
             <div role="group" aria-label="Filter projects by category" className="no-scrollbar -mx-5 mt-8 flex gap-1 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
@@ -85,7 +84,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
                     title={c}
                     className="relative shrink-0 rounded-full px-4 py-2 text-lg text-ink/70 transition-colors hover:text-ink"
                   >
-                    {active && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-lime ring-1 ring-ink" transition={{ duration: 0.45, ease }} />}
+                    {active && <span className="absolute inset-0 rounded-full bg-lime ring-1 ring-ink" />}
                     <span className={`relative ${active ? "text-coal" : ""}`}>
                       {label} <sup className="text-[10px]">{count}</sup>
                     </span>
@@ -105,26 +104,18 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         )}
 
         {/* 3-up showcase · middle column raised, like the reference */}
-        <motion.div
-          layout
+        <div
+          key={filter}
           className={`mx-auto mt-16 grid gap-x-8 gap-y-16 md:mt-24 lg:gap-x-14 ${two ? "max-w-[1080px] md:grid-cols-2" : "max-w-[1280px] md:grid-cols-3"}`}
         >
-          <AnimatePresence mode="popLayout">
-            {cards.map((p, i) => (
-              <motion.div
-                key={p.slug}
-                layout
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.6, ease }}
-                className={two ? (i % 2 === 1 ? "md:mt-16" : "") : i % 3 === 1 ? "md:-mt-8" : "md:mt-8"}
-              >
+          {cards.map((p, i) => (
+            <div key={p.slug} className={two ? (i % 2 === 1 ? "md:mt-16" : "") : i % 3 === 1 ? "md:-mt-8" : "md:mt-8"}>
+              <div className={filter === "All" ? undefined : "animate-rise"} style={{ animationDelay: `${Math.min(i, 5) * 50}ms` }}>
                 <WorkCard project={p} index={lead.length + i} big={two ? false : i % 3 === 1} onOpen={onOpen} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <Leadership />
@@ -152,7 +143,7 @@ function Spotlight({ project: p, index, onOpen }: { project: Project; index: num
         </div>
         {h.photos.map((src) => (
           <div key={src} className="relative aspect-[3/2] overflow-hidden rounded-lg ring-1 ring-ink/10 md:rounded-xl">
-            <img src={src} {...sizeOf(src)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            <img {...responsive(src, "(max-width: 767px) 30vw, 280px")} {...sizeOf(src)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         ))}
       </div>
@@ -196,123 +187,59 @@ function WorkCard({ project: p, index, big, onOpen }: { project: Project; index:
           {p.type} · {shortOf(p.category)}
           {p.year ? ` · ${p.year}` : ""}
         </div>
+        {p.role && <div className="mt-2 text-sm font-semibold">{p.role}</div>}
+        {p.result && <div className="mt-0.5 text-sm leading-snug text-ink/75">{p.result}</div>}
       </div>
     </button>
   );
 }
 
-/* ─── Horizontal slider: all projects, swipe / drag / scroll ─── */
+/* ─── All projects: the first eight, then the full list on request ─── */
+const FIRST = 8;
+const archive = [
+  ...moreSlugs.filter((s) => !focus.featured.includes(s)),
+  ...projects.map((p) => p.slug).filter((s) => !moreSlugs.includes(s) && !focus.featured.includes(s)),
+  ...focus.featured,
+].map((s) => projects.find((p) => p.slug === s)!);
+
 function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
-  const track = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const progress = useMotionValue(0);
-  const scaleX = useSpring(progress, { stiffness: 200, damping: 30 });
-  const drag = useRef({ down: false, startX: 0, left: 0, moved: false });
-  const [dragging, setDragging] = useState(false);
-
-  const update = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    const visible = el.clientWidth / el.scrollWidth;
-    progress.set(max > 0 ? visible + (1 - visible) * (el.scrollLeft / max) : 1);
-  }, [progress]);
-
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [update]);
-
-  const onDown = (e: RPointerEvent) => {
-    if (e.pointerType !== "mouse" || !track.current) return;
-    drag.current = { down: true, startX: e.clientX, left: track.current.scrollLeft, moved: false };
-  };
-  const onMove = (e: RPointerEvent) => {
-    const d = drag.current;
-    if (!d.down || !track.current) return;
-    const dx = e.clientX - d.startX;
-    if (Math.abs(dx) > 5 && !d.moved) {
-      d.moved = true;
-      setDragging(true);
-    }
-    if (d.moved) track.current.scrollLeft = d.left - dx;
-  };
-  const onUp = () => {
-    drag.current.down = false;
-    setTimeout(() => setDragging(false), 0);
-  };
-  const by = (dir: 1 | -1) => {
-    const el = track.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: reduced ? "auto" : "smooth" });
-  };
-
+  const [all, setAll] = useState(false);
   return (
     <div id="archive" className="relative overflow-hidden bg-bone pb-16 pt-24 text-ink md:pt-32">
       <BgWords rows={2} />
       <Splatter className="-right-20 -top-20 h-80 w-80 opacity-60" seed={31} />
-      <div className="wrap relative flex items-end justify-between gap-6">
-        <div>
-          <div className="label text-ink/65">Archive · {projects.length} projects</div>
-          <h3 className="wide mt-3 text-4xl md:text-6xl">
-            All <span className="script normal-case text-azure">projects</span>
-          </h3>
-        </div>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => by(-1)} aria-label="Previous projects" className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/40 transition-colors hover:bg-lime">
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <button type="button" onClick={() => by(1)} aria-label="Next projects" className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-paper transition-colors hover:bg-lime hover:text-coal">
-            <ArrowRight className="h-5 w-5" />
-          </button>
-        </div>
-      </div>
+      <div className="wrap relative">
+        <div className="label text-ink/65">Archive · {projects.length} projects</div>
+        <h3 className="wide mt-3 text-4xl md:text-6xl">
+          All <span className="script normal-case text-azure">projects</span>
+        </h3>
 
-      <div
-        ref={track}
-        onScroll={update}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerLeave={onUp}
-        data-cursor="DRAG"
-        className={`no-scrollbar mt-10 grid grid-flow-col grid-rows-2 auto-cols-[70vw] gap-x-4 gap-y-8 scroll-px-5 overflow-x-auto sm:auto-cols-[40vw] md:grid-rows-3 lg:auto-cols-[23vw] px-5 sm:scroll-px-8 sm:px-8 md:gap-x-6 lg:scroll-px-12 lg:px-12 ${dragging ? "select-none" : "snap-x snap-mandatory"}`}
-        tabIndex={0}
-        aria-label="All projects, scroll horizontally"
-      >
-        {projects.map((p, i) => (
+        <ul id="archive-list" className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+          {(all ? archive : archive.slice(0, FIRST)).map((p, i) => (
+            <li key={p.slug} className={i >= FIRST ? "animate-rise" : undefined}>
+              <button type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className="group block w-full text-left">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl ring-1 ring-ink/10">
+                  <ProjectArt project={p} className="absolute inset-0" sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 320px" reveal={false} />
+                </div>
+                <h4 className="mt-3 text-base font-medium leading-snug md:text-lg">{p.title}</h4>
+                <p className="mt-0.5 text-sm text-ink/65">
+                  {shortOf(p.category)} · {p.type}
+                </p>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {!all && (
           <button
-            key={p.slug}
             type="button"
-            data-cursor="VIEW"
-            onClick={(e) => {
-              if (drag.current.moved) {
-                e.preventDefault();
-                return;
-              }
-              onOpen(p);
-            }}
-            className="group min-w-0 snap-start text-left"
+            aria-controls="archive-list"
+            onClick={() => setAll(true)}
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 font-semibold transition-colors hover:bg-lime hover:text-coal"
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10">
-              <ProjectArt project={p} className="pointer-events-none absolute inset-0" sizes="(max-width: 639px) 70vw, (max-width: 1023px) 40vw, 23vw" reveal={false} />
-              <span className="label absolute left-3 top-3 rounded-full bg-paper px-2.5 py-1 text-ink">{shortOf(p.category)}</span>
-            </div>
-            <div className="mt-3 flex items-baseline justify-between gap-3">
-              <h4 className="line-clamp-2 text-lg font-medium leading-snug transition-transform duration-500 group-hover:translate-x-1.5">{p.title}</h4>
-              <span className="label shrink-0 text-ink/65">{String(i + 1).padStart(2, "0")}</span>
-            </div>
-            <p className="mt-0.5 text-sm text-ink/65">{p.tools.join(" · ")}</p>
+            Show all {projects.length} projects <ArrowDown className="h-4 w-4" />
           </button>
-        ))}
-      </div>
-
-      <div className="wrap mt-8 flex items-center gap-4">
-        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10">
-          <motion.div className="absolute inset-0 origin-left bg-ink" style={{ scaleX }} />
-        </div>
-        <span className="label hidden text-ink/65 sm:inline">Drag · Swipe · Scroll</span>
+        )}
       </div>
     </div>
   );

@@ -18,7 +18,11 @@ export const site = {
 
   // Availability label: long version in Contact, short version in the nav and mobile menu
   status: "Open to internships from January 2027",
-  statusShort: "Open to internships",
+  statusShort: "Available January 2027",
+  // Facts in "At a glance"
+  availableFrom: "From January 2027",
+  now: "Graphic Designer at BAZNAS RI, Indonesia's national zakat agency (until December 2026)",
+  studying: "Multimedia Engineering Technology, Politeknik Negeri Media Kreatif (since 2023)",
 
   headline: ["I turn ideas", "into visual", "experiences."],
 
@@ -40,6 +44,7 @@ export const site = {
 
   // Profile photo (put it in /public, e.g. "/profile.jpg"). Leave empty for a placeholder.
   photo: "/profile.webp",
+  photoSmall: "/profile-sm.webp", // made by `npm run images`
 };
 
 export const disciplines = [

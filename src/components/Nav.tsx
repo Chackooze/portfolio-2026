@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Download, Moon, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { focus } from "../data/focus";
@@ -9,8 +9,8 @@ import { StarBurst } from "./Decor";
 import { ease } from "./ui";
 
 const links = [
-  { id: "about", label: "About" },
   { id: "work", label: "Works" },
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "code", label: "Code" },
   { id: "services", label: "Skills" },
@@ -62,11 +62,11 @@ export default function Nav() {
     setTimeout(() => scrollToId(id), wasOpen ? 350 : 0);
   };
 
-  // No backdrop-blur while the menu is open: it would make this header the containing block of the fixed menu and collapse it to 0px
+  // No backdrop-blur here: it repaints on every scroll frame, and it would make this header the containing block of the fixed menu
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-50 transition-[background,box-shadow] duration-500 ${open ? "bg-bone" : scrolled ? "bg-bone/90 shadow-[0_1px_0_rgb(var(--ink)/0.08)] backdrop-blur-md" : "bg-bone"}`}
+      className={`sticky top-0 z-50 transition-[background,box-shadow] duration-500 ${open ? "bg-bone" : scrolled ? "bg-bone shadow-[0_1px_0_rgb(var(--ink)/0.08)]" : "bg-bone"}`}
     >
       <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
         <a
@@ -77,7 +77,7 @@ export default function Nav() {
           }}
           className="group flex items-center gap-2.5"
         >
-          <StarBurst className="h-7 w-7 transition-transform duration-700 group-hover:rotate-90" spin={false} />
+          <StarBurst className="h-7 w-7 transition-transform duration-700 group-hover:rotate-90" />
           <span className="font-wide text-[12px] font-extrabold uppercase tracking-[-0.02em] sm:text-sm lg:text-base">Portfolio</span>
         </a>
 
@@ -105,13 +105,13 @@ export default function Nav() {
           </span>
           {themeBtn}
           <a
-            href={site.pdfUrl}
+            href={site.cvUrl}
             download
-            aria-label="Download portfolio PDF"
+            aria-label="Download CV"
             className="flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold ring-1 ring-ink transition-colors hover:bg-lime lg:px-4"
           >
             <Download className="h-4 w-4" />
-            <span className="hidden lg:inline">PDF</span>
+            <span className="hidden lg:inline">CV</span>
           </a>
           <a
             href="#contact"
@@ -146,7 +146,7 @@ export default function Nav() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-y-auto bg-bone md:hidden"
             style={{ top: menuTop }}
@@ -158,7 +158,7 @@ export default function Nav() {
             <ul className="px-5 pt-4">
               {links.map((l, i) => (
                 <li key={l.id} className="overflow-hidden border-b border-ink/15">
-                  <motion.a
+                  <m.a
                     href={`#${l.id}`}
                     onClick={(e) => {
                       e.preventDefault();
@@ -171,12 +171,12 @@ export default function Nav() {
                   >
                     {l.label}
                     <span className="label font-sans tracking-[0.14em]">0{i + 1}</span>
-                  </motion.a>
+                  </m.a>
                 </li>
               ))}
             </ul>
-            <a href={site.pdfUrl} download className="mx-5 mb-5 mt-auto flex shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 py-4 font-semibold text-paper">
-              <Download className="h-4 w-4" /> Download portfolio PDF
+            <a href={site.cvUrl} download className="mx-5 mb-5 mt-auto flex shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 py-4 font-semibold text-paper">
+              <Download className="h-4 w-4" /> Download CV
             </a>
             <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 bg-lime px-5 py-4">
               <span className="label">{site.statusShort}</span>
@@ -184,7 +184,7 @@ export default function Nav() {
                 {site.email}
               </a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

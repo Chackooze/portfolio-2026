@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 export type Theme = "light" | "dark";
 
 const KEY = "theme";
-const current = (): Theme => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+const current = (): Theme => (typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light");
 
 function apply(t: Theme) {
   const root = document.documentElement;

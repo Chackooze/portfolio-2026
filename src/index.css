@@ -31,9 +31,6 @@
     -webkit-tap-highlight-color: transparent;
   }
   html { transition: background-color .4s ease, color .4s ease; }
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  .lenis.lenis-stopped { overflow: hidden; }
 
   ::selection { background: #d7f55a; color: #111; }
 
@@ -86,6 +83,26 @@
 
 @keyframes wobble { 0%,100% { transform: rotate(var(--r, -4deg)) } 50% { transform: rotate(calc(var(--r, -4deg) + 3deg)) } }
 .animate-wobble { animation: wobble 5s ease-in-out infinite; }
+
+/* Custom cursor (components/Cursor.tsx) */
+.cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; }
+.cursor[data-on="1"] { opacity: 1; }
+.cursor > span { display: block; width: 12px; height: 12px; margin: -6px; border-radius: 9999px; background: rgb(var(--ink)); transition: transform .2s cubic-bezier(.22,1,.36,1), background-color .2s, opacity .2s; }
+.cursor[data-mode="link"] > span, .cursor[data-mode="label"] > span { background: #d7f55a; box-shadow: 0 0 0 .3px rgb(var(--ink)); opacity: .55; }
+.cursor[data-mode="link"] > span { transform: scale(3); }
+.cursor[data-mode="label"] > span { transform: scale(4); }
+
+/* Entrance of the project grid when a filter is picked */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.animate-rise { animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
+
+/* Small scroll drift, run by the browser itself (no JavaScript). Older browsers simply stay still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes drift { from { transform: translateY(40px); } to { transform: translateY(-40px); } }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+  }
+}
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

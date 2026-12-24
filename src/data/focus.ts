@@ -94,6 +94,6 @@ export const focusPages: Focus[] = [
   },
 ];
 
-/** The page being visited. Unknown addresses show the main site. */
-export const focus: Focus =
-  (typeof window !== "undefined" && focusPages.find((f) => f.path === window.location.pathname.replace(/^\/|\/$|\.html$/g, "").toLowerCase())) || mainFocus;
+/** The page being visited. Unknown addresses show the main site. (`__PATH__` is set by scripts/prerender.mjs.) */
+const here = typeof window !== "undefined" ? window.location.pathname : ((globalThis as { __PATH__?: string }).__PATH__ ?? "/");
+export const focus: Focus = focusPages.find((f) => f.path === here.replace(/^\/|\/$|\.html$/g, "").toLowerCase()) || mainFocus;

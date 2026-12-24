@@ -1,6 +1,6 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Check, Copy, Download } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { focus } from "../data/focus";
 import { site } from "../data/site";
 import { useClock } from "../lib/hooks";
@@ -12,9 +12,6 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const time = useClock(site.timezone);
   const reduced = useReducedMotion();
-  const nameRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: nameRef, offset: ["start end", "end end"] });
-  const nameY = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["35%", "0%"]);
 
   const copy = async () => {
     try {
@@ -34,10 +31,10 @@ export default function Contact() {
       <Splatter className="-right-20 bottom-40 h-[28rem] w-[28rem] md:h-[40rem] md:w-[40rem]" seed={61} density={40} />
 
       <div className="wrap relative">
-        <Eyebrow index="06">Contact</Eyebrow>
+        <Eyebrow index="07">Contact</Eyebrow>
 
         <h2 className="mt-8" aria-label="Contact and connect">
-          <motion.span
+          <m.span
             aria-hidden
             className="wide block text-[12.5vw] md:text-[9vw] xl:text-[8.6rem]"
             initial={reduced ? false : { opacity: 0, y: 40 }}
@@ -46,9 +43,9 @@ export default function Contact() {
             transition={{ duration: 0.9, ease }}
           >
             Contact
-          </motion.span>
+          </m.span>
           <span aria-hidden className="mt-2 flex items-center gap-3 md:gap-5">
-            <motion.span
+            <m.span
               className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[10vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
               initial={reduced ? false : { scale: 0, rotate: -30 }}
               whileInView={{ scale: 1, rotate: -6 }}
@@ -56,8 +53,8 @@ export default function Contact() {
               transition={{ type: "spring", stiffness: 140, damping: 12, delay: 0.3 }}
             >
               &amp;
-            </motion.span>
-            <motion.span
+            </m.span>
+            <m.span
               className="wide text-[11vw] md:text-[9vw] xl:text-[8.6rem]"
               initial={reduced ? false : { opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -65,7 +62,7 @@ export default function Contact() {
               transition={{ duration: 0.9, ease, delay: 0.15 }}
             >
               connect
-            </motion.span>
+            </m.span>
           </span>
         </h2>
 
@@ -152,13 +149,13 @@ export default function Contact() {
               <ArrowUp className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-1" />
             </button>
           </div>
-          <div ref={nameRef} className="select-none overflow-hidden" aria-hidden>
-            <motion.div style={{ y: nameY }} className="wide pb-10 pt-2 text-center text-[8.4vw] leading-[0.9] text-chalk md:pb-16">
+          <div className="select-none overflow-hidden" aria-hidden>
+            <div className="wide pb-10 pt-2 text-center text-[8.4vw] leading-[0.9] text-chalk md:pb-16">
               <span className="block">Fabian Ahmad</span>
               <span className="block">
                 Revindra<span className="text-lime">.</span>
               </span>
-            </motion.div>
+            </div>
           </div>
         </div>
       </footer>

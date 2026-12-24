@@ -9,15 +9,16 @@ export const PUB = path.join(ROOT, "public");
 export const MANIFEST = path.join(ROOT, "src/data/images.json");
 export const PDF_LOCK = path.join(ROOT, "scripts/pdf.lock");
 
-const { projects, featuredSlugs, pdfCategoryOrder, categories } = await import("../src/data/projects.ts");
+const { projects, featuredSlugs, moreSlugs, pdfCategoryOrder, categories } = await import("../src/data/projects.ts");
 const { focusPages, mainFocus } = await import("../src/data/focus.ts");
 const { site } = await import("../src/data/site.ts");
 const { experiences, education } = await import("../src/data/experience.ts");
-export { projects, featuredSlugs, pdfCategoryOrder, categories, site, focusPages, mainFocus };
+export { projects, featuredSlugs, moreSlugs, pdfCategoryOrder, categories, site, focusPages, mainFocus };
 
 export const pdfData = { site, projects, featuredSlugs, pdfCategoryOrder, experiences, education };
 export const inPub = (p) => path.join(PUB, p);
-export const covers = [...new Set(projects.map((p) => p.cover).filter(Boolean))];
+/** Images that are also shown small: covers, and the photos in the large panels. */
+export const covers = [...new Set(projects.flatMap((p) => [p.cover, ...(p.highlight?.photos ?? [])]).filter(Boolean))];
 export const images = [...new Set(projects.flatMap((p) => [p.cover, ...(p.gallery ?? [])]).filter(Boolean))];
 
 /** Fingerprint of everything that ends up in the PDF. */

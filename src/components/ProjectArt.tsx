@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import type { Project } from "../data/projects";
 import { responsive } from "../lib/images";
 import { ease } from "./ui";
@@ -27,7 +27,7 @@ export default function ProjectArt({
   const { art } = project;
 
   return (
-    <motion.div
+    <m.div
       className={`${className.includes("absolute") ? "" : "relative "}overflow-hidden ${className}`}
       style={{ backgroundColor: art.bg }}
       initial={reveal && !reduced ? { clipPath: "inset(100% 0% 0% 0%)" } : false}
@@ -52,7 +52,7 @@ export default function ProjectArt({
           <Placeholder project={project} />
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 

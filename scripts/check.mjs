@@ -6,7 +6,9 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { MANIFEST, PDF_LOCK, PUB, categories, featuredSlugs, focusPages, images, inPub, pdfCategoryOrder, pdfHash, projects, site } from "./lib.mjs";
+import { MANIFEST, PDF_LOCK, PUB, categories, featuredSlugs, focusPages, images, inPub, moreSlugs, pdfCategoryOrder, pdfHash, projects, site } from "./lib.mjs";
+
+const { allFits } = await import("../src/data/fit.ts");
 
 const errors = [];
 const warnings = [];
@@ -18,10 +20,12 @@ for (const f of focusPages) {
   f.featured.filter((s) => !slugs.includes(s)).forEach((s) => errors.push(`/${f.path} features an unknown project: ${s}`));
   if (!fs.existsSync(inPub(f.ogImage))) errors.push(`/${f.path} has no preview image: run \`npm run og\``);
 }
+moreSlugs.filter((s) => !slugs.includes(s)).forEach((s) => errors.push(`moreSlugs has an unknown project: ${s}`));
+for (const [k, f] of Object.entries(allFits)) f.proofs.filter((x) => x.to !== "max11" && !slugs.includes(x.to)).forEach((x) => errors.push(`fit.ts (${k || "main"}) links to an unknown project: ${x.to}`));
 categories.filter((c) => !pdfCategoryOrder.includes(c.name)).forEach((c) => errors.push(`pdfCategoryOrder is missing: ${c.name}`));
 
 const localVideos = projects.map((p) => p.video).filter((v) => v?.startsWith("/"));
-const files = [...images, ...localVideos, site.photo, site.pdfUrl, site.cvUrl].filter(Boolean);
+const files = [...images, ...localVideos, site.photo, site.photoSmall, site.pdfUrl, site.cvUrl].filter(Boolean);
 files.filter((f) => !fs.existsSync(inPub(f))).forEach((f) => errors.push(`file not found: public${f}`));
 
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};

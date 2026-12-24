@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { education, experiences, organisations } from "../data/experience";
 import { projects, type Project } from "../data/projects";
@@ -13,14 +13,14 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
   return (
     <section id="experience" className="relative overflow-hidden bg-bone pt-20 md:pt-28">
       <BgWords rows={3} />
-      <StarBurst className="absolute -right-28 top-16 h-80 w-80 opacity-60" color="rgb(var(--sky))" spin={false} />
+      <StarBurst className="absolute -right-28 top-16 h-80 w-80 opacity-60" color="rgb(var(--sky))" />
       <Splatter className="left-[-6%] top-[40%] h-72 w-72" seed={33} density={18} />
 
       <div className="wrap relative">
-        <Eyebrow index="04">Experience</Eyebrow>
+        <Eyebrow index="05">Experience</Eyebrow>
 
         <h2 className="mt-8" aria-label="Experience and education">
-          <motion.span
+          <m.span
             aria-hidden
             className="wide block text-[12.5vw] md:text-[9vw] xl:text-[8.6rem]"
             initial={reduced ? false : { opacity: 0, y: 40 }}
@@ -29,9 +29,9 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
             transition={{ duration: 0.9, ease }}
           >
             Experience
-          </motion.span>
+          </m.span>
           <span aria-hidden className="mt-2 flex items-center gap-3 md:gap-5">
-            <motion.span
+            <m.span
               className="script inline-flex h-[0.95em] items-center rounded-[50%] bg-lime px-[0.45em] text-[10vw] leading-none ring-1 ring-ink md:text-[7vw] xl:text-[6.6rem]"
               initial={reduced ? false : { scale: 0, rotate: -30 }}
               whileInView={{ scale: 1, rotate: -6 }}
@@ -39,8 +39,8 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
               transition={{ type: "spring", stiffness: 140, damping: 12, delay: 0.3 }}
             >
               &amp;
-            </motion.span>
-            <motion.span
+            </m.span>
+            <m.span
               className="wide text-[11vw] md:text-[9vw] xl:text-[8.6rem]"
               initial={reduced ? false : { opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -48,7 +48,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
               transition={{ duration: 0.9, ease, delay: 0.15 }}
             >
               education
-            </motion.span>
+            </m.span>
           </span>
         </h2>
 
@@ -57,7 +57,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
           {experiences.map((x, i) => {
             const related = (x.related ?? []).map(projectOf).filter((p): p is Project => !!p);
             return (
-              <motion.li
+              <m.li
                 key={x.company + x.role}
                 className="grid gap-x-8 gap-y-4 border-b border-ink py-8 md:grid-cols-12 md:py-10"
                 initial={reduced ? false : { opacity: 0, y: 40 }}
@@ -109,7 +109,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
                     </div>
                   )}
                 </div>
-              </motion.li>
+              </m.li>
             );
           })}
         </ol>

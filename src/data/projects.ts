@@ -28,7 +28,10 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
 ];
 
 /** "Selected Works" on the site and the Featured chapter of the PDF, in this order. */
-export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina", "framerent-camera-rental", "bottle-3d-animation"];
+export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina", "framerent-camera-rental", "pijar-bottle-animation"];
+
+/** The first projects in "All projects" before the visitor opens the full list (featured ones are skipped). */
+export const moreSlugs = ["outbreak-last-hospital", "aura-ar-art-assistant", "baznas-kurban-berkah-berdayakan-desa", "character-drawings", "lantai-b3-vr", "campus-ride-food-app", "cplus-serum-render", "baznas-lumbung-pangan", "visual-novel-lms", "uas-2d-animation"];
 
 /** Chapter order in the PDF. */
 export const pdfCategoryOrder: Category[] = ["BAZNAS RI", "UI/UX Design", "3D", "Games", "Graphic Design", "Drawing & Illustration", "Video & Motion"];
@@ -59,6 +62,8 @@ export type Project = {
   challenge?: string;
   process?: string[];
   outcome?: string;
+  /** One line: what came out of it. Shown on the card and at the top of the project page. */
+  result?: string;
   /** Text and photos for the large panel in Selected Works (see `spotlight` in focus.ts). */
   highlight?: { role: string; when: string; text: string; photos: string[] };
 };
@@ -219,6 +224,7 @@ export const projects: Project[] = [
 
   {
     slug: "framerent-camera-rental",
+    result: "Live on its own domain, with all 20 test scenarios passed.",
     title: "FrameRent: Camera Rental Web App",
     category: "UI/UX Design",
     type: "Web App",
@@ -353,6 +359,7 @@ export const projects: Project[] = [
 
   {
     slug: "pijar-bottle-animation",
+    result: "A finished 250-frame product animation you can play here.",
     title: "PIJAR Bottle 3D Animation",
     category: "3D",
     type: "3D Animation",
@@ -512,6 +519,7 @@ export const projects: Project[] = [
 
   {
     slug: "baznas-rakornas-grand-awards",
+    result: "One key visual in use on stage, press, X-banners and signs at a three-day national event.",
     title: "Rakornas & Grand BAZNAS Awards 2026",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
@@ -543,6 +551,7 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-iconz",
+    result: "Logo, website and venue visuals in use at the conference with IPB University.",
     title: "ICONZ 10: International Conference on Zakat",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
@@ -614,6 +623,7 @@ export const projects: Project[] = [
 
   {
     slug: "baznas-membasuh-luka-palestina",
+    result: "Labels and banners used on the ground in Gaza.",
     title: "Membasuh Luka Palestina",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
@@ -638,6 +648,7 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-kurban-berkah-berdayakan-desa",
+    result: "Labels, banner, sign and aprons in use at the factory.",
     title: "Kurban Berkah Berdayakan Desa",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
@@ -685,6 +696,7 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-website-uiux",
+    result: "91 desktop pages with full zakat payment flows and one component set.",
     title: "BAZNAS Website 2.0 Redesign",
     category: "BAZNAS RI",
     client: "BAZNAS RI",

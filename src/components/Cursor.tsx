@@ -1,69 +1,45 @@
-import { motion, useMotionValue } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useFinePointer } from "../lib/hooks";
 
-type Mode = "default" | "link" | "label";
-
 /**
- * Custom cursor · a small dot that follows the mouse with the pointer 1:1.
- * Elements with data-cursor="VIEW" (or any label) turn it into a
- * semi-transparent lime circle (no text). Disabled on touch screens.
+ * Custom cursor: a small dot that follows the mouse 1:1. Links and
+ * data-cursor elements turn it into a semi-transparent lime circle.
+ * Written straight to the DOM so it never waits for React. Off on touch screens.
  */
 export default function Cursor() {
   const fine = useFinePointer();
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const [mode, setMode] = useState<Mode>("default");
-  const [hidden, setHidden] = useState(true);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!fine) return;
-    document.documentElement.classList.add("has-cursor");
+    const el = ref.current!;
+    const root = document.documentElement;
     const move = (e: PointerEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-      setHidden(false);
+      el.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+      if (el.dataset.on !== "1") {
+        el.dataset.on = "1";
+        root.classList.add("has-cursor"); // hide the system cursor only once ours is visible
+      }
     };
     const over = (e: Event) => {
       const t = e.target as HTMLElement;
-      const labelled = t.closest<HTMLElement>("[data-cursor]");
-      if (labelled) {
-        setMode("label");
-        return;
-      }
-      if (t.closest("a,button,[role=button],input,textarea,label")) setMode("link");
-      else setMode("default");
+      el.dataset.mode = t.closest("[data-cursor]") ? "label" : t.closest("a,button,[role=button],input,textarea,label") ? "link" : "";
     };
-    const leave = () => setHidden(true);
+    const leave = () => (el.dataset.on = "0");
     window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerover", over);
-    document.documentElement.addEventListener("pointerleave", leave);
+    document.addEventListener("pointerover", over, { passive: true });
+    root.addEventListener("pointerleave", leave);
     return () => {
-      document.documentElement.classList.remove("has-cursor");
+      root.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerover", over);
-      document.documentElement.removeEventListener("pointerleave", leave);
+      root.removeEventListener("pointerleave", leave);
     };
-  }, [fine, x, y]);
+  }, [fine]);
 
-  if (!fine) return null;
-
-  const size = mode === "label" ? 48 : mode === "link" ? 36 : 12;
-
-  return (
-    <motion.div
-      aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[100]"
-      style={{ x, y }}
-    >
-      <motion.div
-        className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ${
-          mode === "default" ? "bg-ink" : "bg-lime ring-1 ring-ink/40"
-        }`}
-        animate={{ width: size, height: size, opacity: hidden ? 0 : mode === "default" ? 1 : 0.5 }}
-        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      >
-      </motion.div>
-    </motion.div>
-  );
+  return fine ? (
+    <div ref={ref} aria-hidden className="cursor">
+      <span />
+    </div>
+  ) : null;
 }

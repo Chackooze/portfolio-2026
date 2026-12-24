@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { githubUrl, repos } from "../data/repos";
 import { ease } from "./ui";
 
@@ -29,7 +29,7 @@ export default function Code() {
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {repos.map((r, i) => (
-            <motion.li
+            <m.li
               key={r.name}
               initial={reduced ? false : { opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export default function Code() {
                   )}
                 </div>
               </div>
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </div>
