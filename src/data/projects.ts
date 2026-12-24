@@ -391,7 +391,8 @@ export const projects: Project[] = [
       "A 2D pixel-art climbing game made in Unity. A toxic fog rises through a ruined city, and the player jumps from platform to platform to reach the helicopter on top of the last hospital. I was the game designer; Christian Pieter was the programmer. The backgrounds and buttons were generated with AI; the rest of the art is handmade.",
     tools: ["Unity"],
     cover: "/projects/outbreak/cover.webp",
-    gallery: ["/projects/outbreak/01-character-ui.webp", "/projects/outbreak/02-you-died.webp"],
+    video: "/videos/outbreak-gameplay.mp4",
+    gallery: ["/projects/outbreak/01-character-ui.webp"],
     challenge: "Make a short climb feel tense without enemies or combat, so the pressure comes only from the fog below and the next jump above.",
     process: [
       "Core loop: read the next platform, jump, land safely, stay above the fog.",
@@ -622,6 +623,26 @@ export const projects: Project[] = [
     art: { bg: "#111111", fg: "#FFFFFF", shape: "stripes", glyph: "MLP" },
   },
   {
+    slug: "baznas-kurban-berkah-berdayakan-desa",
+    title: "Kurban Berkah Berdayakan Desa",
+    category: "BAZNAS RI",
+    client: "BAZNAS RI",
+    role: "Graphic Designer",
+    type: "Packaging · Program Branding",
+    // TO CONFIRM: whether he also designed the roll-up banner, standing sign and aprons in the photos
+    description:
+      "Can label for Kurban Berkah Berdayakan Desa, the BAZNAS program that turns kurban meat into 200 g cans so it keeps longer and reaches further. The label carries the program story, three clear benefits, and the halal and food-safety marks, shown here on the real production line.",
+    tools: ["Photoshop", "Illustrator"],
+    year: 2026,
+    cover: "/projects/kbbd/01-can-label.webp",
+    gallery: [
+      "/projects/kbbd/02-production-line.webp",
+      "/projects/kbbd/03-factory-sign.webp",
+      "/projects/kbbd/04-boxes-ready.webp",
+    ],
+    art: { bg: "#C8161D", fg: "#FFFFFF", shape: "stripes", glyph: "KBBD" },
+  },
+  {
     slug: "baznas-office-branding",
     title: "BAZNAS Office Branding",
     category: "BAZNAS RI",
@@ -662,6 +683,7 @@ export const projects: Project[] = [
     year: 2026,
     cover: "/projects/baznas-web/cover.webp",
     gallery: [
+      "/projects/baznas-web/00-before-after.webp",
       "/projects/baznas-web/01-home-hero.webp",
       "/projects/baznas-web/02-home-map.webp",
       "/projects/baznas-web/03-pay-zakat.webp",
