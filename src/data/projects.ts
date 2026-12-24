@@ -515,12 +515,12 @@ export const projects: Project[] = [
     title: "Rakornas & Grand BAZNAS Awards 2026",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
-    role: "Branding Team Lead · Graphic Designer",
+    role: "Person in Charge, Branding · Graphic Designer",
     type: "Event Branding",
     highlight: {
-      role: "Branding Team Lead",
+      role: "Person in Charge, Branding · Team of 6",
       when: "Jakarta · 13–15 October 2026",
-      text: "I was in charge of the branding team for BAZNAS's National Coordination Meeting and awards. We carried one key visual from the main LED stage to the speaker title cards, press backdrop, X-banners and venue signs.",
+      text: "I was in charge of a six-person branding team for BAZNAS's National Coordination Meeting and awards. We carried one key visual from the main LED stage to the speaker title cards, press backdrop, X-banners and venue signs.",
       photos: ["/projects/rakornas/05-led-menag.webp", "/projects/rakornas/01-press-backdrop.webp", "/projects/rakornas/02-ballroom-signage.webp"],
     },
     description: "Event branding for BAZNAS's National Coordination Meeting and Grand BAZNAS Awards 2026 (Jakarta, 13–15 October 2026), themed \"Konsolidasi Zakat Indonesia yang Produktif dan Berdampak\". The key visual was rolled out across the main LED stage screens, speaker title cards, press-conference backdrop, X-banners and venue signage.",
@@ -546,12 +546,12 @@ export const projects: Project[] = [
     title: "ICONZ 10: International Conference on Zakat",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
-    role: "Branding Team Lead · Logo, Identity & Website Design",
+    role: "Person in Charge, Branding · Logo, Identity & Website Design",
     type: "Event Branding · Website",
     highlight: {
-      role: "Branding Team Lead",
+      role: "Person in Charge, Branding · Team of 3",
       when: "IPB University, Bogor · 2–3 December 2026",
-      text: "I was in charge of the branding team for the 10th International Conference on Zakat, and designed its logo, identity and website. The same mark runs from the call for papers to the stage, registration desk and room signs.",
+      text: "I was in charge of a three-person branding team for the 10th International Conference on Zakat, and designed its logo, identity and website. The same mark runs from the call for papers to the stage, registration desk and room signs.",
       photos: ["/projects/iconz/13-press.webp", "/projects/iconz/05-logo.webp", "/projects/iconz/12-registration.webp"],
     },
     description:
@@ -643,9 +643,8 @@ export const projects: Project[] = [
     client: "BAZNAS RI",
     role: "Graphic Designer",
     type: "Packaging · Program Branding",
-    // TO CONFIRM: whether he also designed the roll-up banner, standing sign and aprons in the photos
     description:
-      "Can label for Kurban Berkah Berdayakan Desa, the BAZNAS program that turns kurban meat into 200 g cans so it keeps longer and reaches further. The label carries the program story, three clear benefits, and the halal and food-safety marks, shown here on the real production line.",
+      "Can label, roll-up banner, standing sign and aprons for Kurban Berkah Berdayakan Desa, the BAZNAS program that turns kurban meat into 200 g cans so it keeps longer and reaches further. The label carries the program story, three clear benefits, and the halal and food-safety marks. All of it is shown here in use at the factory.",
     tools: ["Photoshop", "Illustrator"],
     year: 2026,
     cover: "/projects/kbbd/01-can-label.webp",

@@ -36,7 +36,7 @@ CV = {
             "meta": "Full-time  ·  Feb 2026 – Dec 2026",
             "bullets": [
                 "Designed campaign and event visuals for a national audience, from LED stage screens and venue signage to social media, print and publications.",
-                "Led the branding team for the National Coordination Meeting and Grand BAZNAS Awards 2026 and for ICONZ 10, the International Conference on Zakat, from identity to stage, press and signage.",
+                "Person in charge of branding for the National Coordination Meeting and Grand BAZNAS Awards 2026 (team of 6) and for ICONZ 10, the International Conference on Zakat (team of 3), from identity to stage, press and signage.",
                 "Redesigned the BAZNAS website in Figma: 91 desktop pages, zakat payment flows, a zakat calculator and a reusable component set.",
                 "Worked to fixed deadlines with stakeholder reviews on every round, within the national brand guidelines.",
             ],
