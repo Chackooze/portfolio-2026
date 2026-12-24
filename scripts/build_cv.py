@@ -16,7 +16,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 CV = {
     "name": "Fabian Ahmad Revindra",
     "title": "UI/UX, Graphic & Multimedia Designer",
-    "line": "Jakarta, Indonesia  ·  Open to internships from January 2027",
+    "line": "Jakarta, Indonesia  ·  Internship from January 2027, full-time, 6+ months, on-site or hybrid",
     "contacts": [
         ("Email", "ahmadrevindra@gmail.com", "mailto:ahmadrevindra@gmail.com"),
         ("Portfolio", "fabianrevindra.netlify.app", "https://fabianrevindra.netlify.app"),
@@ -25,7 +25,7 @@ CV = {
         ("GitHub", "github.com/Chackooze", "https://github.com/Chackooze"),
     ],
     "summary": (
-        "Multimedia Engineering Technology student and in-house graphic designer at BAZNAS RI, Indonesia's national "
+        "8th-semester Multimedia Engineering Technology student and in-house graphic designer at BAZNAS RI, Indonesia's national "
         "zakat agency. I design app and web flows in Figma, build them in code, and carry the same idea into campaign "
         "visuals, motion, 3D and video. Designing since 2020."
     ),

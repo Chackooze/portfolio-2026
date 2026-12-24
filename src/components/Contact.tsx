@@ -69,7 +69,7 @@ export default function Contact() {
         <Reveal className="mt-10 max-w-2xl text-2xl leading-snug text-ink/80 md:text-3xl">
           Hiring a design intern for 2027?
           <br />
-          I&apos;m free from January and happy to talk about the role.
+          I&apos;m free full-time from January, for 6 months or more, on-site or hybrid.
         </Reveal>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">

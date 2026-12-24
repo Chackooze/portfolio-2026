@@ -20,9 +20,10 @@ export const site = {
   status: "Open to internships from January 2027",
   statusShort: "Available January 2027",
   // Facts in "At a glance"
-  availableFrom: "From January 2027",
+  availableFrom: "From January 2027, full-time, for 6 months or more",
+  workStyle: "On-site or hybrid",
   now: "Graphic Designer at BAZNAS RI, Indonesia's national zakat agency (until December 2026)",
-  studying: "Multimedia Engineering Technology, Politeknik Negeri Media Kreatif (since 2023)",
+  studying: "Multimedia Engineering Technology, 8th semester, Politeknik Negeri Media Kreatif",
 
   headline: ["I turn ideas", "into visual", "experiences."],
 

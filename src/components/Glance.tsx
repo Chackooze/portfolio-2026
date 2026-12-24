@@ -12,6 +12,7 @@ export default function Glance({ onOpen }: { onOpen: (p: Project) => void }) {
   const facts = [
     ["Looking for", fit.looking],
     ["Available", site.availableFrom],
+    ["Work style", site.workStyle],
     ["Based in", site.location],
     ["Now", site.now],
     ["Studying", site.studying],
