@@ -112,7 +112,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <h2 id="project-title" className="wide mt-3 text-2xl md:text-4xl">
                     {project.title}
                   </h2>
-                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75 md:text-lg">{project.description}</p>
+                  <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/75">{project.description}</p>
 
                   </header>
                 <dl className="grid grid-cols-2 border-y border-ink md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
