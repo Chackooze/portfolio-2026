@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } 
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { focus } from "../data/focus";
+import { sizeOf } from "../lib/images";
 import { categories, projects, type Category, type Project } from "../data/projects";
 import { BgWords, Flower, Splatter } from "./Decor";
 import Leadership from "./Leadership";
@@ -24,8 +25,11 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
     [filter],
   );
 
+  const lead = filter === "All" ? list.slice(0, focus.spotlight) : [];
+  const cards = list.slice(lead.length);
+
   // 2-up grid when the count would leave a lone card in a 3-up row
-  const two = list.length % 3 === 1 && list.length <= 4;
+  const two = cards.length % 3 === 1 && cards.length <= 4;
 
   return (
     <section id="work" className="relative overflow-hidden pt-20 md:pt-28">
@@ -92,13 +96,21 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
           </div>
         </div>
 
+        {lead.length > 0 && (
+          <div className="mx-auto mt-16 max-w-[1280px] space-y-16 md:mt-24 md:space-y-28">
+            {lead.map((p, i) => (
+              <Spotlight key={p.slug} project={p} index={i} onOpen={onOpen} />
+            ))}
+          </div>
+        )}
+
         {/* 3-up showcase · middle column raised, like the reference */}
         <motion.div
           layout
           className={`mx-auto mt-16 grid gap-x-8 gap-y-16 md:mt-24 lg:gap-x-14 ${two ? "max-w-[1080px] md:grid-cols-2" : "max-w-[1280px] md:grid-cols-3"}`}
         >
           <AnimatePresence mode="popLayout">
-            {list.map((p, i) => (
+            {cards.map((p, i) => (
               <motion.div
                 key={p.slug}
                 layout
@@ -108,7 +120,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
                 transition={{ duration: 0.6, ease }}
                 className={two ? (i % 2 === 1 ? "md:mt-16" : "") : i % 3 === 1 ? "md:-mt-8" : "md:mt-8"}
               >
-                <WorkCard project={p} index={i} big={two ? false : i % 3 === 1} onOpen={onOpen} />
+                <WorkCard project={p} index={lead.length + i} big={two ? false : i % 3 === 1} onOpen={onOpen} />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -118,6 +130,45 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
       <Leadership />
       <Archive onOpen={onOpen} />
     </section>
+  );
+}
+
+/* ─── Large panel for the lead projects: cover, three photos, my role ─── */
+function Spotlight({ project: p, index, onOpen }: { project: Project; index: number; onOpen: (p: Project) => void }) {
+  const h = p.highlight;
+  if (!h) return null;
+  const flip = index % 2 === 1;
+  return (
+    <button
+      type="button"
+      data-cursor="VIEW"
+      onClick={() => onOpen(p)}
+      className="group grid w-full gap-6 text-left md:grid-cols-12 md:items-center md:gap-10"
+      aria-label={`View project details: ${p.title}, ${h.role}`}
+    >
+      <div className={`grid grid-cols-3 gap-2 md:col-span-8 md:gap-3 ${flip ? "md:order-2" : ""}`}>
+        <div className="relative col-span-3 aspect-[3/2] overflow-hidden rounded-2xl shadow-[0_20px_50px_-25px_rgba(17,17,17,0.45)] ring-1 ring-ink/10 md:aspect-[16/9]">
+          <ProjectArt project={p} className="absolute inset-0" sizes="(max-width: 767px) 92vw, 850px" />
+        </div>
+        {h.photos.map((src) => (
+          <div key={src} className="relative aspect-[3/2] overflow-hidden rounded-lg ring-1 ring-ink/10 md:rounded-xl">
+            <img src={src} {...sizeOf(src)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+      <div className="md:col-span-4">
+        <span className="inline-block rounded-full bg-lime px-3 py-1.5 text-sm font-semibold text-coal ring-1 ring-ink">{h.role}</span>
+        <div className="mt-4 text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+          {String(index + 1).padStart(2, "0")} / {p.title}
+        </div>
+        <div className="mt-2 text-sm text-ink/65 md:text-base">{h.when}</div>
+        <p className="mt-4 text-[15px] leading-relaxed text-ink/75">{h.text}</p>
+        <span className="mt-5 inline-flex items-center gap-2 border-b border-ink pb-0.5 text-base font-semibold">
+          View project
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
+        </span>
+      </div>
+    </button>
   );
 }
 

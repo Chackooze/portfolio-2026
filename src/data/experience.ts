@@ -19,7 +19,7 @@ export const experiences: Experience[] = [
     employment: "Full-time",
     period: "Feb 2026 – Dec 2026",
     summary:
-      "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines.",
+      "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines. In charge of the branding team for Rakornas & Grand BAZNAS Awards 2026 and the ICONZ 10 conference.",
     scope: [
       "Graphic Design",
       "Event & Campaign Visuals",

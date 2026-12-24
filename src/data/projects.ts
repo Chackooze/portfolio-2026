@@ -59,6 +59,8 @@ export type Project = {
   challenge?: string;
   process?: string[];
   outcome?: string;
+  /** Text and photos for the large panel in Selected Works (see `spotlight` in focus.ts). */
+  highlight?: { role: string; when: string; text: string; photos: string[] };
 };
 
 const img = (n: string) => `/projects/${n}.webp`;
@@ -513,8 +515,14 @@ export const projects: Project[] = [
     title: "Rakornas & Grand BAZNAS Awards 2026",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
-    role: "Graphic Designer",
+    role: "Branding Team Lead · Graphic Designer",
     type: "Event Branding",
+    highlight: {
+      role: "Branding Team Lead",
+      when: "Jakarta · 13–15 October 2026",
+      text: "I was in charge of the branding team for BAZNAS's National Coordination Meeting and awards. We carried one key visual from the main LED stage to the speaker title cards, press backdrop, X-banners and venue signs.",
+      photos: ["/projects/rakornas/05-led-menag.webp", "/projects/rakornas/01-press-backdrop.webp", "/projects/rakornas/02-ballroom-signage.webp"],
+    },
     description: "Event branding for BAZNAS's National Coordination Meeting and Grand BAZNAS Awards 2026 (Jakarta, 13–15 October 2026), themed \"Konsolidasi Zakat Indonesia yang Produktif dan Berdampak\". The key visual was rolled out across the main LED stage screens, speaker title cards, press-conference backdrop, X-banners and venue signage.",
     tools: ["Photoshop", "Illustrator"],
     year: 2026,
@@ -535,11 +543,17 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-iconz",
-    title: "ICONZ 10: International Conference of Zakat",
+    title: "ICONZ 10: International Conference on Zakat",
     category: "BAZNAS RI",
     client: "BAZNAS RI",
-    role: "Logo, Identity & Website Design",
+    role: "Branding Team Lead · Logo, Identity & Website Design",
     type: "Event Branding · Website",
+    highlight: {
+      role: "Branding Team Lead",
+      when: "IPB University, Bogor · 2–3 December 2026",
+      text: "I was in charge of the branding team for the 10th International Conference on Zakat, and designed its logo, identity and website. The same mark runs from the call for papers to the stage, registration desk and room signs.",
+      photos: ["/projects/iconz/13-press.webp", "/projects/iconz/05-logo.webp", "/projects/iconz/12-registration.webp"],
+    },
     description:
       "Logo, visual identity and website design for the 10th International Conference on Zakat (ICONZ 10), an international forum hosted by BAZNAS RI with IPB University. The identity runs across the conference website, call-for-papers poster, stage and venue visuals and digital materials.",
     tools: ["Figma", "Illustrator", "Photoshop"],

@@ -19,8 +19,10 @@ export type Focus = {
   aboutRole: string;
   aboutLead: string;
   aboutText: string;
-  /** Selected Works, in this order. 3, 4 or 6 projects fill the grid. */
+  /** Selected Works, in this order. After the large panels, 3, 4 or 6 cards fill the grid. */
   featured: string[];
+  /** How many of the first featured projects get a large panel (they need `highlight` in projects.ts). */
+  spotlight: number;
   disciplines: string[];
   rotatingWords: string[];
   showCode: boolean;
@@ -39,6 +41,7 @@ export const mainFocus: Focus = {
   aboutText:
     "I map the user flow, design the screens in Figma and turn them into a clickable prototype. Then I carry the same system into campaign visuals, motion, 3D and video, so the product and its launch look like one brand.",
   featured: featuredSlugs,
+  spotlight: 2,
   disciplines,
   rotatingWords,
   showCode: true,
@@ -58,6 +61,7 @@ export const focusPages: Focus[] = [
     aboutText:
       "I map the user flow, design the screens in Figma and turn them into a clickable prototype. I also write frontend and backend code, so I design with real states, real data and real constraints in mind.",
     featured: ["baznas-website-uiux", "framerent-camera-rental", "aura-ar-art-assistant", "baznas-iconz"],
+    spotlight: 0,
     disciplines: ["Product Design (UI/UX)", "Mobile & Web App Design", "Figma Prototyping", "Web & App Development", "Branding & Logo Design"],
     rotatingWords: ["products", "interfaces", "user flows", "prototypes", "web apps"],
     showCode: true,
@@ -81,6 +85,7 @@ export const focusPages: Focus[] = [
       "baznas-lumbung-pangan",
       "baznas-daily-design",
     ],
+    spotlight: 2,
     disciplines: ["Campaign & Key Visual Design", "Branding & Logo Design", "Event Branding", "Character Design & Illustration", "Motion Graphics & Video Editing", "3D Product Rendering & Animation"],
     rotatingWords: ["campaigns", "identities", "key visuals", "events", "posters"],
     showCode: false,
