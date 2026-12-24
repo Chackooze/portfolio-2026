@@ -18,7 +18,7 @@
 export type Category = "BAZNAS RI" | "Graphic Design" | "Drawing & Illustration" | "UI/UX Design" | "3D" | "Games" | "Video & Motion";
 
 export const categories: { name: Category; short: string; items: string[] }[] = [
-  { name: "BAZNAS RI", short: "BAZNAS", items: ["Event Branding", "Program Branding", "Office Branding", "Website UI/UX", "Daily Design"] },
+  { name: "BAZNAS RI", short: "BAZNAS", items: ["Event Branding", "Program Branding", "Office Branding", "Plaque Design", "Website UI/UX", "Daily Design"] },
   { name: "Graphic Design", short: "Design", items: ["Branding", "Poster", "Packaging", "Brochure"] },
   { name: "Drawing & Illustration", short: "Drawing", items: ["Character Design", "Illustration", "Sketch"] },
   { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Web App", "Redesign", "Interactive Learning", "AR App"] },
@@ -31,7 +31,7 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
 export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina", "framerent-camera-rental", "pijar-bottle-animation"];
 
 /** Order of the "All" tab after the featured projects; the rest follows by itself. */
-export const moreSlugs = ["outbreak-last-hospital", "aura-ar-art-assistant", "baznas-kurban-berkah-berdayakan-desa", "character-drawings", "lantai-b3-vr", "campus-ride-food-app", "cplus-serum-render", "baznas-lumbung-pangan", "visual-novel-lms", "uas-2d-animation"];
+export const moreSlugs = ["outbreak-last-hospital", "aura-ar-art-assistant", "baznas-kurban-berkah-berdayakan-desa", "character-drawings", "lantai-b3-vr", "campus-ride-food-app", "cplus-serum-render", "baznas-plaques", "baznas-lumbung-pangan", "visual-novel-lms", "uas-2d-animation"];
 
 /** Chapter order in the PDF. */
 export const pdfCategoryOrder: Category[] = ["BAZNAS RI", "UI/UX Design", "3D", "Games", "Graphic Design", "Drawing & Illustration", "Video & Motion"];
@@ -742,6 +742,28 @@ export const projects: Project[] = [
     art: { bg: "#111111", fg: "#D7F55A", shape: "grid", glyph: "UX" },
   },
   {
+    slug: "baznas-plaques",
+    result: "Presented to guests at Rakornas 2026 and other official meetings.",
+    title: "BAZNAS & ICONZ 10 Plaques",
+    category: "BAZNAS RI",
+    client: "BAZNAS RI",
+    role: "Graphic Designer",
+    type: "Plaque Design",
+    description:
+      "Two plaques designed for BAZNAS RI. The gold BAZNAS plaque pairs the emblem and a hadith with wood-texture pattern corners, and is presented to guests and partners. The ICONZ 10 plaque is a gold plate in an A4 frame, with a production guide covering the frame size, frame style and caption.",
+    tools: ["Photoshop", "Illustrator"],
+    year: 2026,
+    cover: "/projects/plaque/cover.webp",
+    gallery: [
+      "/projects/plaque/01-handover-rakornas.webp",
+      "/projects/plaque/02-handover-meeting.webp",
+      "/projects/plaque/03-iconz-framed.webp",
+      "/projects/plaque/04-baznas-artwork.webp",
+      "/projects/plaque/05-iconz-guide.webp",
+    ],
+    art: { bg: "#E8C766", fg: "#111111", shape: "arch", glyph: "PLQ" },
+  },
+  {
     slug: "baznas-daily-design",
     title: "Daily Design for BAZNAS",
     category: "BAZNAS RI",
@@ -749,7 +771,7 @@ export const projects: Project[] = [
     role: "Graphic Designer",
     type: "Daily Design",
     description:
-      "Day-to-day visual production for BAZNAS RI: infographics, greeting and leadership posters, event and speaker posters, twibbons, story thumbnails, ambulance livery and plaque guides, all inside the BAZNAS brand system.",
+      "Day-to-day visual production for BAZNAS RI: infographics, greeting and leadership posters, event and speaker posters, twibbons, story thumbnails and ambulance livery, all inside the BAZNAS brand system.",
     tools: ["Photoshop", "Illustrator"],
     year: 2026,
     cover: "/projects/daily/01-infographic-balai-ternak.webp",
@@ -766,7 +788,6 @@ export const projects: Project[] = [
       "/projects/daily/10-papua-thumbnail.webp",
       "/projects/daily/11-ambulance-luxio.webp",
       "/projects/daily/12-ambulance-hiace.webp",
-      "/projects/daily/13-plaque-guide.webp",
     ],
     art: { bg: "#EDEDED", fg: "#111111", shape: "type", glyph: "LED" },
   },

@@ -79,8 +79,9 @@ CV = {
     ],
     "organisations": [
         "Event Chair, Media Art Exhibition 11 (2025), leading a committee of 140+",
-        "Field Coordinator, IMEDIA 2025 and Media Art Exhibition 1.0 (2024)",
-        "Event Coordinator, IMEDIA 2024, Multimedia Student Association",
+        "Field Coordinator Division, IMEDIA 2025",
+        "Security Division, Media Art Exhibition 1.0 (2024)",
+        "Event Division, IMEDIA 2024",
         "Staff, Research & Development, Student Association",
     ],
 }

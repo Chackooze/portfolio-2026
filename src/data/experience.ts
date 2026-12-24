@@ -57,11 +57,12 @@ export const education = [
   { school: "State Vocational High School 50 Jakarta", program: "Multimedia", period: "2020 – 2023" },
 ];
 
+/** Roles as written on the certificates. */
 export const organisations = [
   { role: "Event Chair", org: "Media Art Exhibition 11 (2025)" },
-  { role: "Field Coordinator", org: "IMEDIA 2025, Multimedia Student Association" },
-  { role: "Field Coordinator", org: "Media Art Exhibition 1.0 (2024)" },
-  { role: "Event Coordinator", org: "IMEDIA 2024, Multimedia Student Association" },
+  { role: "Field Coordinator Division", org: "IMEDIA 2025, Multimedia Student Association" },
+  { role: "Security Division", org: "Media Art Exhibition 1.0 (2024)" },
+  { role: "Event Division", org: "IMEDIA 2024, Multimedia Student Association" },
   { role: "Staff, Research & Development", org: "Student Association" },
 ];
 
