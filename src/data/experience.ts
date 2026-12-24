@@ -67,8 +67,8 @@ export const organisations = [
 
 /** Full certificates, shown at the same height next to each other. */
 export const certificates = [
-  { src: "/certificates/internship.webp", w: 692, h: 492, title: "Graphic design internship, grade A (90–95)", by: "PT Urus Izin Indonesia · Apr–Oct 2022" },
-  { src: "/certificates/max11-chair.webp", w: 694, h: 492, title: "Event Chair, Media Art Exhibition 11", by: "Politeknik Negeri Media Kreatif · Nov 2025" },
-  { src: "/certificates/imedia-2025.webp", w: 696, h: 492, title: "Field Coordinator Division, IMEDIA 2025", by: "Multimedia Student Association · Aug 2025" },
-  { src: "/certificates/igdx-career.webp", w: 758, h: 490, title: "IGDX Career Webinar: game store pages", by: "Indonesia Game Developer Exchange · Nov 2024" },
+  { src: "/certs/pkl-urus-izin-2022.webp", w: 692, h: 492, title: "Graphic design internship, grade A (90–95)", by: "PT Urus Izin Indonesia · Apr–Oct 2022" },
+  { src: "/certs/max-11-2025.webp", w: 694, h: 492, title: "Event Chair, Media Art Exhibition 11", by: "Politeknik Negeri Media Kreatif · Nov 2025" },
+  { src: "/certs/imedia-2025.webp", w: 696, h: 492, title: "Field Coordinator Division, IMEDIA 2025", by: "Multimedia Student Association · Aug 2025" },
+  { src: "/certs/igdx-2024.webp", w: 758, h: 490, title: "IGDX Career Webinar: game store pages", by: "Indonesia Game Developer Exchange · Nov 2024" },
 ];

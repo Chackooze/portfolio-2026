@@ -35,7 +35,7 @@ if (listed.some((i) => !manifest[i]) || Object.keys(manifest).some((k) => !liste
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const used = new Set(files);
-for (const f of ["projects", "videos", "certificates"].flatMap((d) => walk(inPub(d)))) {
+for (const f of ["projects", "videos"].flatMap((d) => walk(inPub(d)))) {
   const rel = "/" + path.relative(PUB, f).split(path.sep).join("/");
   if (!rel.startsWith("/projects/_sm/") && !used.has(rel)) warnings.push(`not used anywhere: public${rel}`);
 }
