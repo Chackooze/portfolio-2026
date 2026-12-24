@@ -63,7 +63,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
                 <h3 className="border-t border-ink pt-3 text-lg font-bold">{l.title}</h3>
                 <ul className="mt-2 space-y-2.5">
                   {l.rows.map(([a, b]) => (
-                    <li key={a}>
+                    <li key={a + b}>
                       <div className="text-[15px] font-semibold leading-snug">{a}</div>
                       <div className="text-sm text-ink/65">{b}</div>
                     </li>
@@ -75,12 +75,10 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
         </div>
 
         <h3 className="mt-8 text-lg font-bold">Certificates</h3>
-        <ul
-          ref={reveal}
-          className="rv no-scrollbar -mx-5 mt-3 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0"
-        >
+        <ul ref={reveal} className="rv no-scrollbar -mx-5 mt-3 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:gap-5 lg:overflow-visible lg:px-0">
           {certificates.map((c, i) => (
-            <li key={c.src} className="rv-up w-[240px] shrink-0 snap-start lg:w-auto" style={{ ...delay(i, 90), ["--tilt" as string]: i % 2 ? "4deg" : "-4deg" }}>
+            // width follows the shape of each certificate, so all of them are complete and equally high
+            <li key={c.src} className="rv-up shrink-0 snap-start lg:min-w-0 lg:shrink" style={{ ...delay(i, 90), flexGrow: c.w / c.h, flexBasis: Math.round((165 * c.w) / c.h), ["--tilt" as string]: i % 2 ? "4deg" : "-4deg" }}>
               <img
                 src={c.src}
                 alt={`Certificate: ${c.title}`}
@@ -88,7 +86,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
                 height={c.h}
                 loading="lazy"
                 decoding="async"
-                className="aspect-[2.18] w-full rounded-xl object-cover ring-1 ring-ink/15 transition-transform duration-500 ease-[cubic-bezier(.3,1.5,.5,1)] hover:-translate-y-1 hover:-rotate-2"
+                className="h-auto w-full rounded-xl ring-1 ring-ink/15 transition-transform duration-500 ease-[cubic-bezier(.3,1.5,.5,1)] hover:-translate-y-1 hover:-rotate-2"
               />
               <div className="mt-2 text-[15px] font-semibold leading-snug">{c.title}</div>
               <div className="text-sm text-ink/65">{c.by}</div>

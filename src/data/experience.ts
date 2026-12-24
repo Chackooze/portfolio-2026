@@ -60,13 +60,15 @@ export const education = [
 export const organisations = [
   { role: "Event Chair", org: "Media Art Exhibition 11 (2025)" },
   { role: "Field Coordinator", org: "IMEDIA 2025, Multimedia Student Association" },
+  { role: "Field Coordinator", org: "Media Art Exhibition 1.0 (2024)" },
+  { role: "Event Coordinator", org: "IMEDIA 2024, Multimedia Student Association" },
   { role: "Staff, Research & Development", org: "Student Association" },
 ];
 
-/** From the certificate page of the 2025 portfolio. Images: top part of each certificate. */
+/** Full certificates, shown at the same height next to each other. */
 export const certificates = [
-  { src: "/certificates/internship.webp", w: 720, h: 330, title: "Graphic design internship, grade A (90–95)", by: "PT Urus Izin Indonesia · Apr–Oct 2022" },
-  { src: "/certificates/max11-chair.webp", w: 720, h: 330, title: "Event Chair, Media Art Exhibition 11", by: "Politeknik Negeri Media Kreatif · Nov 2025" },
-  { src: "/certificates/imedia-2025.webp", w: 720, h: 331, title: "Field Coordinator Division, IMEDIA 2025", by: "Multimedia Student Association · Aug 2025" },
-  { src: "/certificates/igdx-career.webp", w: 720, h: 328, title: "IGDX Career Webinar: game store pages", by: "Ministry of Communication and Informatics · Nov 2024" },
+  { src: "/certificates/internship.webp", w: 692, h: 492, title: "Graphic design internship, grade A (90–95)", by: "PT Urus Izin Indonesia · Apr–Oct 2022" },
+  { src: "/certificates/max11-chair.webp", w: 694, h: 492, title: "Event Chair, Media Art Exhibition 11", by: "Politeknik Negeri Media Kreatif · Nov 2025" },
+  { src: "/certificates/imedia-2025.webp", w: 696, h: 492, title: "Field Coordinator Division, IMEDIA 2025", by: "Multimedia Student Association · Aug 2025" },
+  { src: "/certificates/igdx-career.webp", w: 758, h: 490, title: "IGDX Career Webinar: game store pages", by: "Indonesia Game Developer Exchange · Nov 2024" },
 ];

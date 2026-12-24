@@ -41,15 +41,12 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
 
       <div className="wrap relative">
         <Eyebrow index="03">Projects</Eyebrow>
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <h2 ref={reveal} className="rv script text-[15vw] leading-[0.95] md:text-7xl lg:text-8xl">
-            <span className="rv-line inline-block">Selected</span>{" "}
-            <span className="rv-line inline-block" style={delay(1, 140)}>
-              works
-            </span>
-          </h2>
-          <p className="max-w-sm text-[15px] leading-relaxed text-ink/75">Short on time? Open the first two. Hiring for one field? Open its folder and see only that work.</p>
-        </div>
+        <h2 ref={reveal} className="rv script mt-4 text-[15vw] leading-[0.95] md:text-7xl lg:text-8xl">
+          <span className="rv-line inline-block">Selected</span>{" "}
+          <span className="rv-line inline-block" style={delay(1, 140)}>
+            works
+          </span>
+        </h2>
 
         {/* Folders per field, like the desktop in the 2025 portfolio */}
         <div
