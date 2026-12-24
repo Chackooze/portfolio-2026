@@ -23,7 +23,7 @@ export const site = {
   availableFrom: "From January 2027, full-time, for 6 months or more",
   workStyle: "On-site or hybrid",
   now: "Graphic Designer at BAZNAS RI, Indonesia's national zakat agency (until December 2026)",
-  studying: "Multimedia Engineering Technology, 8th semester, Politeknik Negeri Media Kreatif",
+  studying: "Multimedia Engineering Technology, Politeknik Negeri Media Kreatif. Active 8th-semester student, on campus once or twice a month",
 
   headline: ["I turn ideas", "into visual", "experiences."],
 
