@@ -2,6 +2,7 @@ import { ArrowUp, ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { useState } from "react";
 import { site } from "../data/site";
 import { useClock } from "../lib/hooks";
+import { delay, reveal } from "../lib/motion";
 import { scrollToId } from "../lib/scroll";
 import { Splatter } from "./Decor";
 import { Button, Eyebrow, Title } from "./ui";
@@ -32,10 +33,8 @@ export default function Contact() {
       <div className="wrap relative grid grid-cols-1 gap-8 pb-12 md:pb-16 lg:grid-cols-2 lg:gap-14">
         <div>
           <Eyebrow index="06">Contact</Eyebrow>
-          <Title script="connect">Contact &amp;</Title>
-          <p className="mt-5 max-w-md text-lg leading-snug text-ink/80 md:text-xl">
-            Hiring a design intern for 2027? I&apos;m free full-time from January, for 6 months or more, on-site or hybrid.
-          </p>
+          <Title script="collaborate">Let&apos;s</Title>
+          <p className="mt-5 max-w-md text-lg leading-snug text-ink/80 md:text-xl">Hiring a design intern for 2027? I&apos;m free full-time from January, for 6 months or more, on-site or hybrid.</p>
           <div className="mt-6 flex flex-wrap gap-2.5">
             <Button href={`mailto:${site.email}?subject=${subject}`} icon={<ArrowUpRight className="h-4 w-4" />}>
               Email me about a role
@@ -49,21 +48,26 @@ export default function Contact() {
           </div>
         </div>
 
-        <ul className="self-end border-t border-ink">
-          <li className={row}>
+        <ul ref={reveal} className="rv self-end border-t border-ink">
+          <li className={`rv-up ${row}`}>
             <span className={name}>Email</span>
             <a href={`mailto:${site.email}`} className={`${value} hover:underline`}>
               {site.email}
             </a>
-            <button type="button" onClick={copy} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 ring-ink transition-colors hover:bg-lime" aria-label="Copy email address">
+            <button
+              type="button"
+              onClick={copy}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 ring-ink transition-colors hover:bg-lime"
+              aria-label="Copy email address"
+            >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             </button>
             <span role="status" className="sr-only">
               {copied ? "Email copied" : ""}
             </span>
           </li>
-          {site.socials.map((s) => (
-            <li key={s.label}>
+          {site.socials.map((s, i) => (
+            <li key={s.label} className="rv-up" style={delay(i + 1)}>
               <a href={s.href} target="_blank" rel="noreferrer" className={row}>
                 <span className={name}>{s.label}</span>
                 <span className={`${value} group-hover:underline`}>{handle(s.href)}</span>

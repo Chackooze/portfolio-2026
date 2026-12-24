@@ -1,6 +1,6 @@
 # Portfolio 2027 · Fabian Ahmad Revindra
 
-Product and multimedia design portfolio. React 19, TypeScript, Tailwind CSS and Framer Motion, built with Vite and deployed on Netlify (every push to `main` goes live).
+Product and multimedia design portfolio. React components built with Preact, TypeScript and Tailwind CSS, bundled with Vite and deployed on Netlify (every push to `main` goes live). Animations are plain CSS: scroll reveals use the `rv` classes in `src/index.css` and `src/lib/motion.ts`.
 
 ## Run it
 

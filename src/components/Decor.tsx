@@ -107,12 +107,43 @@ export function BgWords({ word = "design", rows = 3, className = "" }: { word?: 
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
       <div className="flex h-full flex-col justify-around">
         {Array.from({ length: rows }).map((_, i) => (
-          <div key={i} className={`whitespace-nowrap text-[22vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.035] ${i % 2 ? "-ml-[24vw]" : "-ml-[6vw]"}`}>
+          <div key={i} className={`drift w-max whitespace-nowrap text-[22vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.035] ${i % 2 ? "-ml-[24vw]" : "-ml-[6vw]"}`}>
             {`${word} ${word} ${word}`}
           </div>
         ))}
       </div>
     </div>
+  );
+}
+
+/* ─── Spinning round lettering (from the Figma file of the 2025 portfolio) ─── */
+export function Badge({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <div aria-hidden className={`pointer-events-none ${className}`}>
+      <svg viewBox="0 0 200 200" className="animate-spin-badge absolute inset-0 h-full w-full [will-change:transform]">
+        <circle cx="100" cy="100" r="98" fill="rgb(var(--night))" />
+        <path id="ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0" fill="none" />
+        <text fill="#F4F5F1" fontSize="23" fontWeight="700" textLength="456" className="font-sans">
+          <textPath href="#ring">{text}</textPath>
+        </text>
+      </svg>
+      <StarBurst className="absolute inset-[29%]" />
+    </div>
+  );
+}
+
+/* ─── Folder (from the 2025 portfolio) with a piece of work sticking out ─── */
+export function Folder({ cover, active, className = "" }: { cover?: ReactNode; active: boolean; className?: string }) {
+  return (
+    <span aria-hidden className={`folder relative block aspect-[5/4] ${className}`}>
+      <span className="absolute left-0 top-[8%] h-[30%] w-[46%] rounded-t-lg bg-skyd" />
+      <span className="absolute inset-x-0 bottom-0 top-[20%] rounded-lg bg-skyd" />
+      <span className="folder-paper absolute inset-x-[10%] bottom-[14%] top-[26%] rounded bg-chalk ring-1 ring-coal/10" style={{ ["--r" as string]: "6deg" }} />
+      <span className="folder-paper absolute inset-x-[7%] bottom-[10%] top-[30%] overflow-hidden rounded bg-chalk ring-1 ring-coal/10" style={{ ["--r" as string]: "-5deg" }}>
+        {cover}
+      </span>
+      <span className={`folder-flap absolute inset-x-0 bottom-0 top-[42%] rounded-lg ring-1 ring-coal/15 ${active ? "bg-lime" : "bg-[#CFEAF9]"}`} />
+    </span>
   );
 }
 

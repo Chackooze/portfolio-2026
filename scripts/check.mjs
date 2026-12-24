@@ -9,6 +9,7 @@ import path from "node:path";
 import { MANIFEST, PDF_LOCK, PUB, categories, extraImages, featuredSlugs, focusPages, images, inPub, moreSlugs, pdfCategoryOrder, pdfHash, projects, site } from "./lib.mjs";
 
 const { allFits } = await import("../src/data/fit.ts");
+const { certificates } = await import("../src/data/experience.ts");
 
 const errors = [];
 const warnings = [];
@@ -25,7 +26,7 @@ for (const [k, f] of Object.entries(allFits)) f.proofs.filter((x) => x.to !== "m
 categories.filter((c) => !pdfCategoryOrder.includes(c.name)).forEach((c) => errors.push(`pdfCategoryOrder is missing: ${c.name}`));
 
 const localVideos = projects.map((p) => p.video).filter((v) => v?.startsWith("/"));
-const files = [...images, ...extraImages, ...localVideos, site.photo, site.photoSmall, site.pdfUrl, site.cvUrl].filter(Boolean);
+const files = [...images, ...extraImages, ...localVideos, ...certificates.map((c) => c.src), site.photo, site.photoSmall, site.pdfUrl, site.cvUrl].filter(Boolean);
 files.filter((f) => !fs.existsSync(inPub(f))).forEach((f) => errors.push(`file not found: public${f}`));
 
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
@@ -34,7 +35,7 @@ if (listed.some((i) => !manifest[i]) || Object.keys(manifest).some((k) => !liste
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const used = new Set(files);
-for (const f of ["projects", "videos"].flatMap((d) => walk(inPub(d)))) {
+for (const f of ["projects", "videos", "certificates"].flatMap((d) => walk(inPub(d)))) {
   const rel = "/" + path.relative(PUB, f).split(path.sep).join("/");
   if (!rel.startsWith("/projects/_sm/") && !used.has(rel)) warnings.push(`not used anywhere: public${rel}`);
 }

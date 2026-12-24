@@ -62,3 +62,11 @@ export const organisations = [
   { role: "Field Coordinator", org: "IMEDIA 2025, Multimedia Student Association" },
   { role: "Staff, Research & Development", org: "Student Association" },
 ];
+
+/** From the certificate page of the 2025 portfolio. Images: top part of each certificate. */
+export const certificates = [
+  { src: "/certificates/internship.webp", w: 720, h: 330, title: "Graphic design internship, grade A (90–95)", by: "PT Urus Izin Indonesia · Apr–Oct 2022" },
+  { src: "/certificates/max11-chair.webp", w: 720, h: 330, title: "Event Chair, Media Art Exhibition 11", by: "Politeknik Negeri Media Kreatif · Nov 2025" },
+  { src: "/certificates/imedia-2025.webp", w: 720, h: 331, title: "Field Coordinator Division, IMEDIA 2025", by: "Multimedia Student Association · Aug 2025" },
+  { src: "/certificates/igdx-career.webp", w: 720, h: 328, title: "IGDX Career Webinar: game store pages", by: "Ministry of Communication and Informatics · Nov 2024" },
+];

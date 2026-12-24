@@ -4,6 +4,7 @@ import { type Category } from "../data/projects";
 import { site } from "../data/site";
 import { allTools } from "../data/tools";
 import { useMediaQuery } from "../lib/hooks";
+import { delay, reveal } from "../lib/motion";
 import { scrollToId } from "../lib/scroll";
 import { BgWords, StarBurst, Tag } from "./Decor";
 import { Eyebrow } from "./ui";
@@ -50,32 +51,34 @@ export default function About() {
     <section id="about" className="relative overflow-hidden bg-bone py-12 md:py-16">
       <BgWords rows={2} />
       <div className="wrap relative">
-        <Eyebrow index="04">About &amp; skills</Eyebrow>
+        <Eyebrow index="01">About &amp; skills</Eyebrow>
 
         <div className="mt-4 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center lg:gap-10">
-          <div className="md:col-span-7 lg:col-span-4">
+          <div ref={reveal} className="rv md:col-span-7 lg:col-span-4">
             <h2 aria-label="Hello!" className="wide text-[17vw] !leading-[0.9] md:text-7xl lg:text-8xl">
               <span aria-hidden>
-                Hel<span className="script normal-case text-azure">lo!</span>
+                <span className="rv-line inline-block">Hel</span>
+                <span className="script rv-line inline-block normal-case text-azure" style={delay(1, 140)}>
+                  lo!
+                </span>
               </span>
             </h2>
-            <p className="mt-4 text-xl font-semibold tracking-tight">
+            <p className="rv-up mt-4 text-xl font-semibold tracking-tight" style={delay(2)}>
               I&apos;m {site.fullName}, {focus.aboutRole}
             </p>
-            <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink/75">
+            <div className="rv-up mt-3 space-y-3 text-[15px] leading-relaxed text-ink/75" style={delay(3)}>
               <p>
                 <strong className="font-semibold text-ink">{focus.aboutLead}</strong> {focus.aboutText}
               </p>
-              <p>
-                At BAZNAS RI I ship campaign and event visuals for a national audience, from LED stage screens to social feeds, on fixed deadlines with
-                stakeholders reviewing every round.
-              </p>
+              <p>At BAZNAS RI I ship campaign and event visuals for a national audience, from LED stage screens to social feeds, on fixed deadlines with stakeholders reviewing every round.</p>
             </div>
           </div>
 
           {/* Photo on star burst */}
-          <div className="relative mx-auto flex w-full max-w-[340px] items-end justify-center md:col-span-5 lg:col-span-4">
-            <StarBurst className="absolute left-[-8%] top-[4%] h-auto w-[116%] rotate-[8deg]" />
+          <div ref={reveal} className="rv relative mx-auto flex w-full max-w-[340px] items-end justify-center md:col-span-5 lg:col-span-4">
+            <div className="rv-pop absolute left-[-8%] top-[4%] w-[116%]">
+              <StarBurst className="turn h-auto w-full" />
+            </div>
             <img
               {...{ src: site.photo, srcSet: `${site.photoSmall} 640w, ${site.photo} 992w`, sizes: "300px" }}
               alt={`Portrait of ${site.fullName}`}
@@ -83,28 +86,29 @@ export default function About() {
               height={1317}
               loading="lazy"
               decoding="async"
-              className="relative z-10 w-[86%] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)]"
+              style={delay(2)}
+              className="rv-up relative z-10 w-[86%] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)]"
             />
-            <div className="absolute bottom-[12%] right-0 z-20">
+            <div className="rv-pop absolute bottom-[12%] right-0 z-20" style={delay(8)}>
               <Tag rotate={-4} color="bg-lime" className="text-coal">
                 I make <RotatingWord />
               </Tag>
             </div>
           </div>
 
-          <div className="md:col-span-12 lg:col-span-4">
+          <div ref={reveal} className="rv md:col-span-12 lg:col-span-4">
             <h3 className="text-lg font-bold">Tools</h3>
             <ul className="mt-3 flex flex-wrap gap-2.5">
-              {allTools.map((t) => (
-                <li key={t.key} title={t.name}>
-                  <img src={t.icon} alt={t.name} width={96} height={96} loading="lazy" className="h-11 w-11 object-contain" />
+              {allTools.map((t, i) => (
+                <li key={t.key} title={t.name} className="rv-pop" style={delay(i, 40)}>
+                  <img src={t.icon} alt={t.name} width={96} height={96} loading="lazy" className="h-11 w-11 object-contain transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-6" />
                 </li>
               ))}
             </ul>
             <h3 className="mt-6 text-lg font-bold">Skills</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {focus.disciplines.map((d) => (
-                <li key={d}>
+              {focus.disciplines.map((d, i) => (
+                <li key={d} className="rv-up" style={delay(5 + i, 50)}>
                   <button
                     type="button"
                     onClick={() => goToWorks(skillTarget[d] ?? "Graphic Design")}

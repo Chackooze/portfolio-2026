@@ -47,7 +47,7 @@ test("mobile menu opens over the page and jumps to a section", async ({ page }) 
 test("menu links and Back to top work from the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  for (const id of ["contact", "code", "experience", "about", "work"]) {
+  for (const id of ["contact", "code", "experience", "work", "about"]) {
     await page.locator(`nav ul a[href="#${id}"]`).click();
     await page.waitForTimeout(1500);
     // at the end of the page a short section cannot reach the top: then all of it must be on screen
@@ -138,6 +138,17 @@ test("the app takes over the ready-made first screen without redrawing it", asyn
   expect(await page.evaluate(() => (window as any).first === document.querySelector("#top h1"))).toBe(true);
   expect(await page.evaluate(() => [document.querySelectorAll("header").length, document.querySelectorAll("#top").length])).toEqual([1, 1]);
   await expect(page.getByRole("button", { name: "Switch to light mode" }).first()).toBeAttached();
+});
+
+test("with animations on, scrolling through the page leaves nothing hidden", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#glance .rv:not([data-in])").first()).toBeAttached();
+  await seeAll(page);
+  await expect(page.locator(".rv:not([data-in])")).toHaveCount(0);
+  // the counting numbers end on their exact text
+  await expect(page.locator("#glance [data-count]")).toHaveText(allFits[""].numbers.map((x) => x.n));
+  // sections follow the order: hello, offer, works
+  expect(await page.evaluate(() => [...document.querySelectorAll("main > section[id]")].map((e) => e.id))).toEqual(["top", "about", "glance", "work", "experience", "code", "contact"]);
 });
 
 test("theme toggle switches and is remembered", async ({ page }) => {

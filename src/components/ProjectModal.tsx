@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import { categories, projects, type Project } from "../data/projects";
 import { galleryLayout, sizeOf } from "../lib/images";
+import { Folder } from "./Decor";
 import ProjectArt from "./ProjectArt";
 
 /** Project page in a dialog. The entrance animations are CSS. */
@@ -62,6 +63,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
             onClick={(e) => e.stopPropagation()}
             className="animate-rise relative max-h-[86vh] w-full max-w-[880px] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-bone shadow-[0_40px_80px_-20px_rgba(17,17,17,0.55)]"
           >
+              <Uploader key={`up-${project.slug}`} title={project.title} />
               <article key={project.slug} className="animate-fade">
                 {/* Top bar */}
                 <div className="bg-bone">
@@ -231,6 +233,27 @@ function Meta({ k, v }: { k: string; v: string }) {
     <div className="border-ink px-5 py-4 even:border-l sm:px-8 md:border-l md:first:border-l-0 lg:px-10 [&:nth-child(n+3)]:col-span-2 [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:col-span-1 md:[&:nth-child(n+3)]:border-t-0">
       <dt className="eyebrow">{k}</dt>
       <dd className="mt-1.5 text-sm font-semibold">{v}</dd>
+    </div>
+  );
+}
+
+/** The window that opened every chapter of the 2025 portfolio. Decoration: the project under it is ready at once. */
+function Uploader({ title }: { title: string }) {
+  return (
+    <div aria-hidden className="pointer-events-none sticky top-[44vh] z-20 flex h-0 justify-center px-5">
+      <div className="uploader h-max w-full max-w-[340px] rounded-3xl bg-night p-4 text-chalk shadow-[0_24px_50px_-12px_rgba(17,17,17,0.6)] ring-1 ring-chalk/20">
+        <div className="flex items-center gap-4">
+          <Folder active className="w-16 shrink-0" />
+          <span className="text-[17px] font-semibold leading-tight">{title}</span>
+        </div>
+        <div className="mt-4 rounded-xl bg-chalk/10 p-3">
+          <div className="flex items-center justify-between text-sm">
+            <span>Uploading …</span>
+            <span className="uploader-pct text-lg font-bold tabular-nums" />
+          </div>
+          <div className="uploader-bar mt-2 h-1.5 rounded-full bg-lime" />
+        </div>
+      </div>
     </div>
   );
 }

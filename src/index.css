@@ -69,6 +69,7 @@
 
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .animate-spin-slower { animation: spin-slow 40s linear infinite; }
+.animate-spin-badge { animation: spin-slow 18s linear infinite; }
 
 @keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
 .animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
@@ -81,7 +82,6 @@
 .cursor[data-mode="link"] > span { transform: scale(3); }
 .cursor[data-mode="label"] > span { transform: scale(4); }
 
-/* Entrance of the project grid when a filter is picked */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 .animate-rise { animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
 
@@ -93,6 +93,72 @@
 .animate-unroll { animation: unroll .35s cubic-bezier(.22,1,.36,1); }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .animate-draw { stroke-dasharray: 1; animation: draw 1.4s cubic-bezier(.22,1,.36,1) both; }
+
+/* ---------- motion: transform, opacity and clip-path only, so scrolling stays smooth ---------- */
+@keyframes line { from { clip-path: inset(0 0 100% 0); transform: translateY(70%) rotate(3deg); } to { clip-path: inset(-20% -10% -25% -10%); } }
+@keyframes slide-in { from { transform: translateY(101%) scale(1.2); } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.5) rotate(-10deg); } 65% { opacity: 1; transform: scale(1.07) rotate(2deg); } }
+@keyframes drop { from { opacity: 0; transform: translateY(48px) rotate(var(--tilt, 2deg)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* blocks that play once when they scroll into view (lib/motion.ts) */
+  .rv:not([data-in]) :is(.rv-up, .rv-pop, .rv-line, .rv-wipe) { opacity: 0; }
+  .rv[data-in] .rv-up { animation: drop .8s var(--d, 0ms) cubic-bezier(.22,1,.36,1) backwards; }
+  .rv[data-in] .rv-pop { animation: pop .6s var(--d, 0ms) cubic-bezier(.22,1,.36,1) backwards; }
+  .rv[data-in] .rv-line { animation: line .9s var(--d, 0ms) cubic-bezier(.22,1,.36,1) backwards; }
+  /* the picture slides up inside its own frame (moving the frame's clip instead would repaint every step) */
+  .rv[data-in] .rv-wipe { animation: fade .3s var(--d, 0ms) backwards; }
+  .rv[data-in] .rv-wipe > * { animation: slide-in 1s var(--d, 0ms) cubic-bezier(.22,1,.36,1) backwards; }
+
+  /* tied to the scroll position; the browser runs these without any script */
+  @supports (animation-timeline: view()) {
+    @keyframes drift { from { transform: translateX(6%); } to { transform: translateX(-14%); } }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+    .drift:nth-child(even) { animation-direction: reverse; }
+    @keyframes turn { from { transform: rotate(-50deg) scale(.86); } to { transform: rotate(50deg) scale(1.06); } }
+    .turn { animation: turn linear both; animation-timeline: view(); }
+    @keyframes progress { from { transform: scaleX(0); } }
+    .scroll-progress { animation: progress linear both; animation-timeline: scroll(); }
+  }
+
+  /* hero letters: readable from the first frame, then they land one after another */
+  @keyframes land { 0% { transform: translateY(-.3em) rotate(-9deg) scaleY(1.12); } 60% { transform: translateY(.04em) rotate(2deg) scaleY(.94); } }
+  .letter { animation: land .75s calc(var(--i) * 55ms) cubic-bezier(.3,.9,.4,1) backwards; }
+  @keyframes mark { from { background-size: 0 100%; } }
+  .mark { animation: mark .7s .8s cubic-bezier(.22,1,.36,1) backwards; }
+
+  @media (hover: hover) {
+    .letter { transition: transform .45s cubic-bezier(.3,1.6,.5,1), color .2s; }
+    .letter:hover { transform: translateY(-.07em) rotate(-5deg); color: rgb(var(--azure)); }
+  }
+}
+@supports not (animation-timeline: scroll()) { .scroll-progress { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+
+.letter { display: inline-block; }
+.mark { background: linear-gradient(#D7F55A, #D7F55A) no-repeat 0 0 / 100% 100%; }
+
+/* ---------- folders (from the 2025 portfolio): the flap tips forward and the work comes up ---------- */
+.folder { perspective: 420px; }
+.folder-flap { transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.22,1,.36,1), background-color .25s; }
+.folder-paper { transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+[aria-pressed="true"] .folder-flap { transform: rotateX(-34deg); }
+[aria-pressed="true"] .folder-paper { transform: translateY(-34%) rotate(var(--r)); }
+@media (hover: hover) {
+  .group:hover .folder-flap { transform: rotateX(-34deg); }
+  .group:hover .folder-paper { transform: translateY(-34%) rotate(var(--r)); }
+}
+
+/* ---------- "Uploading… 100%" window (from the 2025 portfolio): shows over an opening project, blocks nothing ---------- */
+@property --pct { syntax: "<integer>"; inherits: false; initial-value: 100; }
+@keyframes pct { from { --pct: 0; } }
+@keyframes bar { from { transform: scaleX(0); } }
+@keyframes upload { 0% { opacity: 0; transform: translateY(24px) scale(.92); } 18%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px) scale(.96); visibility: hidden; } }
+.uploader { animation: upload .95s cubic-bezier(.4,0,.2,1) both; }
+.uploader-bar { transform-origin: 0 50%; animation: bar .55s .1s cubic-bezier(.5,0,.3,1) both; }
+.uploader-pct { counter-reset: pct var(--pct); animation: pct .55s .1s cubic-bezier(.5,0,.3,1) both; }
+.uploader-pct::after { content: counter(pct) "%"; }
+@media (prefers-reduced-motion: reduce) { .uploader { display: none; } }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { delay, reveal } from "../lib/motion";
 
 /* ─── Button: a fill wipes up on hover ─── */
 export function Button({
@@ -70,11 +71,14 @@ export function Eyebrow({ index, children, className = "" }: { index: string; ch
   );
 }
 
-/* ─── Section title on one line: WIDE & script ─── */
+/* ─── Section title on one line: WIDE & script, each part rises into place ─── */
 export function Title({ children, script, className = "" }: { children: ReactNode; script: string; className?: string }) {
   return (
-    <h2 className={`wide mt-4 text-[11vw] !leading-[0.95] md:text-6xl lg:text-7xl ${className}`}>
-      {children} <span className="script normal-case text-azure">{script}</span>
+    <h2 ref={reveal} className={`rv wide mt-4 text-[11vw] !leading-[0.95] md:text-6xl lg:text-7xl ${className}`}>
+      <span className="rv-line inline-block">{children}</span>{" "}
+      <span className="script rv-line inline-block normal-case text-azure" style={delay(1, 140)}>
+        {script}
+      </span>
     </h2>
   );
 }

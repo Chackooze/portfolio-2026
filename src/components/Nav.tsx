@@ -7,8 +7,8 @@ import { useTheme } from "../lib/theme";
 import { StarBurst } from "./Decor";
 
 const links = [
-  { id: "work", label: "Works" },
   { id: "about", label: "About & skills" },
+  { id: "work", label: "Works" },
   { id: "experience", label: "Experience" },
   { id: "code", label: "Code" },
   { id: "contact", label: "Contact" },
@@ -130,6 +130,8 @@ export default function Nav() {
           <span className={`absolute h-[2px] w-5 transition-transform duration-300 ${open ? "-rotate-45 bg-coal" : "translate-y-[4px] bg-paper"}`} />
         </button>
       </nav>
+
+      <div aria-hidden className="scroll-progress absolute inset-x-0 -bottom-[3px] h-[3px] origin-left bg-lime" />
 
       {open && (
           <div

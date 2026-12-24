@@ -52,9 +52,9 @@ export default function App() {
   return (
     <>
       <Top>
+        <About />
         <Glance onOpen={open} />
         <Works onOpen={open} />
-        <About />
         <Experience onOpen={open} />
         {focus.showCode && <Code />}
         <Contact />
