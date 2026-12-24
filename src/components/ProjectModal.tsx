@@ -168,7 +168,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                         )}
                       </div>
                     )}
-                    {galleryLayout(gallery).map(({ src, wide, tall }, i) => (
+                    {galleryLayout(gallery, project.wide).map(({ src, wide, tall }, i) => (
                       <img
                         key={src}
                         src={src}

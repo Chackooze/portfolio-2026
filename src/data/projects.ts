@@ -56,6 +56,8 @@ export type Project = {
   role?: string;
   cover?: string;
   gallery?: string[];
+  /** Gallery images that take the full width; all others pair up. Without this, every third image is wide. */
+  wide?: string[];
   video?: string; // YouTube/Vimeo embed URL
   link?: string; // external link (Behance, YouTube, live site)
   art: Art; // fallback when there is no cover
@@ -755,12 +757,13 @@ export const projects: Project[] = [
     year: 2026,
     cover: "/projects/plaque/cover.webp",
     gallery: [
-      "/projects/plaque/01-handover-rakornas.webp",
-      "/projects/plaque/02-handover-meeting.webp",
-      "/projects/plaque/03-iconz-framed.webp",
-      "/projects/plaque/04-baznas-artwork.webp",
-      "/projects/plaque/05-iconz-guide.webp",
+      "/projects/plaque/01-handover-event.webp",
+      "/projects/plaque/02-handover-guest.webp",
+      "/projects/plaque/03-iconz-plaque.webp",
+      "/projects/plaque/04-baznas-plaque.webp",
+      "/projects/plaque/05-iconz-production-guide.webp",
     ],
+    wide: ["/projects/plaque/05-iconz-production-guide.webp"],
     art: { bg: "#E8C766", fg: "#111111", shape: "arch", glyph: "PLQ" },
   },
   {
