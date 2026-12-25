@@ -127,9 +127,12 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                       </div>
                     )}
                     {project.process?.length ? (
-                      <div className="border-t border-ink pad py-10 md:col-span-7 md:border-l md:border-t-0 md:py-14">
-                        <div className="eyebrow">(B) Process</div>
-                        <ol className="mt-4">
+                      // without a challenge next to it, the steps fill the whole width side by side
+                      <div className={project.challenge ? "border-t border-ink pad py-10 md:col-span-7 md:border-l md:border-t-0 md:py-14" : "pad py-10 md:col-span-12"}>
+                        <div className="eyebrow">
+                          ({project.challenge ? "B" : "A"}) {project.processLabel ?? "Process"}
+                        </div>
+                        <ol className={project.challenge ? "mt-4" : "mt-4 md:grid md:grid-cols-3 md:gap-x-8"}>
                           {project.process.map((s, i) => (
                             <li key={i} className="flex gap-6 border-t border-ink py-4 text-base leading-relaxed">
                               <span className="label pt-1 text-mute">{String(i + 1).padStart(2, "0")}</span>
@@ -187,7 +190,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <section className="border-t border-ink bg-paper pad py-14 md:py-20">
                     {project.outcome && (
                       <>
-                        <div className="eyebrow">(C) Outcome</div>
+                        <div className="eyebrow">({project.challenge ? "C" : project.process ? "B" : "A"}) Outcome</div>
                         <p className={project.outcome.length > 80 ? "mt-4 max-w-2xl text-lg font-medium leading-relaxed" : "anton mt-5 max-w-5xl text-4xl uppercase md:text-6xl"}>{project.outcome}</p>
                       </>
                     )}

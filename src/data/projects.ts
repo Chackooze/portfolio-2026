@@ -51,7 +51,8 @@ export type Project = {
   type: string; // sub-category shown under the title
   description: string;
   tools: string[];
-  year?: number;
+  /** 2025, or a range such as "2020–2025" */
+  year?: number | string;
   client?: string;
   role?: string;
   cover?: string;
@@ -63,6 +64,8 @@ export type Project = {
   art: Art; // fallback when there is no cover
   challenge?: string;
   process?: string[];
+  /** Title above the steps, "Process" by default */
+  processLabel?: string;
   outcome?: string;
   /** One line: what came out of it. Shown on the card and at the top of the project page. */
   result?: string;
@@ -88,6 +91,7 @@ export const projects: Project[] = [
     description:
       "Promotion and brand work: the “Laper Ma Bro” snack promotion, a price poster for the Pure Step shoe-cleaning service and The Sain logo, plus personal posters for IMAX Spider-Man and Max Verstappen.",
     tools: ["Photoshop", "Illustrator"],
+    year: 2025,
     cover: "/projects/brand/cover.webp",
     gallery: [
       "/projects/brand/01-the-sain-logo.webp",
@@ -107,6 +111,7 @@ export const projects: Project[] = [
     description:
       "Product poster studies: Pocari Sweat, Iced Matcha Latte, Puma Speedcat, Fresh Nipis Madu, a Mr. Buns bakery menu and a wireless headphone ad.",
     tools: ["Photoshop", "Illustrator"],
+    year: 2025,
     cover: "/projects/posters/cover.webp",
     gallery: [
       "/projects/posters/01-puma-speedcat.webp",
@@ -126,6 +131,7 @@ export const projects: Project[] = [
     description:
       "A collection of 24 drawings made since 2020: fan art, original characters, portraits, marker doodles on paper, pencil studies and rough sketches, all the way to fully rendered digital characters.",
     tools: ["Clip Studio Paint"],
+    year: "2020–2025",
     cover: "/projects/drawings/15-streetwear-trio.webp",
     gallery: [
       "/projects/drawings/02-jinx.webp",
@@ -166,8 +172,15 @@ export const projects: Project[] = [
     description:
       "Mobile app concept for ordering rides, deliveries and food around the Polimedia campus: home and quick access, live route map, driver chat and calls, order status, and ratings. Designed together with Mohammad Rizky Hadi and Muhammad Labib.",
     tools: ["Figma"],
+    year: 2025,
     cover: "/projects/ride-app/cover.webp",
     gallery: ["/projects/ride-app/01-booking-flow.webp", "/projects/ride-app/02-chat-orders.webp"],
+    processLabel: "Design decisions",
+    process: [
+      "Saved places: common campus spots are ready to pick, so students type less.",
+      "Clear price: the fare shows before ordering, so there are no surprises.",
+      "Driver contact: chat and call sit beside the driver's name, which makes pickup easier.",
+    ],
     art: { bg: "#D7F55A", fg: "#111111", shape: "grid" },
   },
   {
@@ -180,8 +193,15 @@ export const projects: Project[] = [
     description:
       "Augmented-reality art assistant for museum exhibitions: browse current exhibitions, scan an artwork, and view its details in AR. Designed together with Mohammad Rizky Hadi and Muhammad Labib.",
     tools: ["Figma"],
+    year: 2025,
     cover: "/projects/aura/cover.webp",
     gallery: ["/projects/aura/01-splash-scan.webp"],
+    processLabel: "Design decisions",
+    process: [
+      "Three menu items: a short menu keeps visitors looking at the art, not the app.",
+      "Scan frame: corner marks show exactly where to point the camera.",
+      "Details in place: the artwork's information opens on the same screen as the scan.",
+    ],
     art: { bg: "#111111", fg: "#FFFFFF", shape: "arch" },
   },
   {
@@ -194,6 +214,7 @@ export const projects: Project[] = [
     description:
       "Pixel-art visual novel learning platform that teaches color theory through dialogue with a teacher character, multiple-choice questions, and assignment uploads. It also covers a grading panel for reviewers and an admin editor for stories and scenes. Designed together with Pieter, Dzakwan, Baran and Zein. Some of the pixel art was generated with AI; the interface and flow are the team's own design.",
     tools: ["Figma"],
+    year: 2025,
     cover: "/projects/visual-novel/cover.webp",
     gallery: [
       "/projects/visual-novel/01-welcome.webp",
@@ -214,6 +235,7 @@ export const projects: Project[] = [
     description:
       "A personal study of the Wattpad app: thirteen screens rebuilt from scratch in Figma, from onboarding and sign-up to home, search, library and the Premium offer. The aim was to learn how a large reading app handles layout, hierarchy and a dark interface. The original design belongs to Wattpad.",
     tools: ["Figma"],
+    year: 2024,
     cover: "/projects/wattpad/cover.webp",
     gallery: ["/projects/wattpad/01-signup-to-library.webp"],
     process: [
@@ -278,6 +300,7 @@ export const projects: Project[] = [
     description:
       "A 3D product visualization of the CPlus+ serum: amber glass bottle, peach label and a floating dropper, lit like a studio shoot with soft window shadows. CPlus+ is a practice brand made for a class; I designed its label too.",
     tools: ["Blender"],
+    year: 2025,
     cover: img("cplus-3d"),
     challenge: "Show a small skincare bottle so it feels premium and real before the product exists, and give the brand images it can use on a website, ads and social posts.",
     process: [
@@ -295,10 +318,11 @@ export const projects: Project[] = [
     category: "3D",
     type: "3D Modeling",
     role: "3D Artist",
-    // TO CONFIRM: year and context (likely the Environment & Interior Design course)
+    // TO CONFIRM: context (likely the Environment & Interior Design course)
     description:
       "Three interior spaces modeled and rendered in Blender: a teal kitchen with a breakfast bar, a bright study with tall windows, and a music and work bedroom shown in two design versions. Cutaway views show each layout at once.",
     tools: ["Blender"],
+    year: 2025,
     cover: "/projects/interior/01-kitchen.webp",
     gallery: [
       "/projects/interior/02-kitchen-counter.webp",
@@ -344,6 +368,7 @@ export const projects: Project[] = [
     description:
       "Product animation and still renders of a glass perfume bottle: hard window light, a studio front view, a wood table and a scene among tropical plants.",
     tools: ["Blender"],
+    year: 2025,
     cover: "/projects/perfume/01-hard-light.webp",
     gallery: [
       "/projects/perfume/02-front.webp",
@@ -360,6 +385,7 @@ export const projects: Project[] = [
     type: "3D Animation",
     description: "Product animation of three labelled glass bottles in a moody, low-key setup.",
     tools: ["Blender"],
+    year: 2025,
     cover: img("anim-bottles"),
     gallery: ["/projects/bottle/01-curtain.webp"],
     art: { bg: "#111111", fg: "#FFFFFF", shape: "stripes" },
@@ -374,6 +400,7 @@ export const projects: Project[] = [
     description:
       "Product animation for a PIJAR drink bottle with a gold cap and batik-style wrap. The bottle hops along the PIJAR letters and drops into place as the J, rendered in Blender as a 250-frame sequence.",
     tools: ["Blender"],
+    year: 2026,
     cover: "/projects/pijar/cover.webp",
     video: "/videos/pijar-bottle.mp4",
     gallery: [
@@ -391,6 +418,7 @@ export const projects: Project[] = [
     description:
       "A red armoured robot with a shield, made entirely from paper. I cut, folded and assembled every part by hand from an existing papercraft template, so the build is mine and the robot design is not.",
     tools: ["Paper"],
+    year: 2022,
     cover: "/projects/papercraft/01-front-back.webp",
     art: { bg: "#EDEDED", fg: "#111111", shape: "cube" },
   },
@@ -454,6 +482,7 @@ export const projects: Project[] = [
     type: "Cinematic",
     description: "Cinematic footage of everyday neighborhood scenes, with careful framing, color grading, and pacing.",
     tools: ["Premiere Pro", "DaVinci Resolve"],
+    year: "2023–2025",
     cover: img("cinematic"),
     art: { bg: "#CFEAF9", fg: "#111111", shape: "type", glyph: "▶" },
   },
@@ -464,6 +493,7 @@ export const projects: Project[] = [
     type: "Short Movie",
     description: "A short film shot in an urban parking structure.",
     tools: ["Premiere Pro", "DaVinci Resolve"],
+    year: 2025,
     cover: img("short-movie"),
     art: { bg: "#111111", fg: "#FFFFFF", shape: "type", glyph: "▶" },
   },
