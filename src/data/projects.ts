@@ -489,6 +489,7 @@ export const projects: Project[] = [
   {
     slug: "short-movie",
     title: "Short Movie",
+    role: "Video Editor",
     category: "Video & Motion",
     type: "Short Movie",
     description: "A short film shot in an urban parking structure.",
@@ -500,6 +501,7 @@ export const projects: Project[] = [
   {
     slug: "video-clip",
     title: "Music Video Clip",
+    role: "On-Screen Talent & Video Editor",
     category: "Video & Motion",
     type: "Video Clip",
     description: "Music video clip with green-screen compositing, produced for an Audio Video course.",
@@ -511,6 +513,7 @@ export const projects: Project[] = [
   {
     slug: "clip-edit",
     title: "Rainbow Six Siege Edit",
+    role: "Video Editor",
     category: "Video & Motion",
     type: "Clip Edit",
     description: "Fast-paced Rainbow Six Siege gameplay montage with kinetic typography and effects.",
@@ -522,9 +525,10 @@ export const projects: Project[] = [
   {
     slug: "audio-video-project",
     title: "Audio Video Project",
+    role: "Video Editor",
     category: "Video & Motion",
     type: "Video Production",
-    description: "Coursework video for an Audio Video class, shot and edited from start to finish.",
+    description: "Coursework video for an Audio Video class. I edited it from raw footage to the final cut.",
     tools: ["Premiere Pro", "DaVinci Resolve"],
     year: 2025,
     ...yt("70dALychgaw", "audio-video-project"),
