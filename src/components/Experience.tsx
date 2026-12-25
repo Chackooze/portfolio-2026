@@ -34,6 +34,7 @@ export default function Experience({ onOpen }: { onOpen: (p: Project) => void })
                         {x.role} <span className="font-normal text-ink/65">· {x.company}</span>
                       </h3>
                       <p className="mt-1.5 text-[15px] leading-relaxed text-ink/75">{x.summary}</p>
+                      {x.feedback && <p className="mt-3 rounded-xl bg-sky px-4 py-3 text-[15px] font-medium leading-relaxed">{x.feedback}</p>}
                       {related.length > 0 && (
                         <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5">
                           {related.map((p) => (

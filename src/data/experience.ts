@@ -5,6 +5,8 @@ export type Experience = {
   employment: "Full-time" | "Internship" | "Freelance";
   period: string;
   summary: string;
+  /** What a mentor or client said, reported in his own words (not a quote until they approve one) */
+  feedback?: string;
   scope: string[];
   note?: string;
   // Related project slugs (from projects.ts) shown as work documentation
@@ -20,6 +22,8 @@ export const experiences: Experience[] = [
     period: "Feb 2026 – Dec 2026",
     summary:
       "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines. Person in charge of branding for Rakornas & Grand BAZNAS Awards 2026 (team of 6) and the ICONZ 10 conference (team of 3).",
+    feedback:
+      "My mentor in Corporate Communication told me that I am reliable and trustworthy, work on time, manage my time well and have good people skills. She trusted me to make big decisions on behalf of the company.",
     scope: [
       "Graphic Design",
       "Event & Campaign Visuals",
