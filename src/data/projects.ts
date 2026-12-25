@@ -194,7 +194,7 @@ export const projects: Project[] = [
       "Augmented-reality art assistant for museum exhibitions: browse current exhibitions, scan an artwork, and view its details in AR. Designed together with Mohammad Rizky Hadi and Muhammad Labib.",
     tools: ["Figma"],
     year: 2025,
-    cover: "/projects/aura/cover.webp",
+    cover: "/projects/aura/cover-screens.webp",
     gallery: ["/projects/aura/01-splash-scan.webp"],
     processLabel: "Design decisions",
     process: [
