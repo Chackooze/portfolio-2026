@@ -555,6 +555,16 @@ export const projects: Project[] = [
       "/projects/rakornas/09-plaque.webp",
       "/projects/rakornas/10-front-row.webp",
     ],
+    challenge:
+      "In my sixth month at BAZNAS, my supervisor chose me to lead the branding team, although I was still one of the newer people there. I had to improvise to meet every requirement. I never introduced myself as the leader, but whenever someone needed one, I answered.",
+    process: [
+      "Team: I split the design work between the six of us and took about 40% of the designs myself.",
+      "One contact point: logistics and sponsor requests came through me, and my team came to me first when something went wrong.",
+      "Committee and sponsors: I agreed the requirements with the committee chair and the sponsor team.",
+      "Hotel: I checked sizes with the venue team, and what could and could not be installed.",
+      "Logistics: I agreed with the team where each of our designs would be placed.",
+      "Video and streaming: I aligned the LED backdrops and the YouTube thumbnails with the crew.",
+    ],
     art: { bg: "#111111", fg: "#D7F55A", shape: "circle", glyph: "GBA" },
   },
   {
