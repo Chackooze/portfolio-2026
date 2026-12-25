@@ -23,7 +23,7 @@ export const experiences: Experience[] = [
     summary:
       "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines. Person in charge of branding for Rakornas & Grand BAZNAS Awards 2026 (team of 6) and the ICONZ 10 conference (team of 3).",
     feedback:
-      "My mentor in Corporate Communication told me that I am reliable and trustworthy, work on time, manage my time well and have good people skills. She trusted me to make big decisions on behalf of the company.",
+      "My mentor in Corporate Communication describes me as reliable and trustworthy, with strong time management and people skills, and a record of delivering on time. She entrusted me with major decisions on the organisation's behalf.",
     scope: [
       "Graphic Design",
       "Event & Campaign Visuals",
