@@ -66,10 +66,14 @@ export const organisations = [
   { role: "Staff, Research & Development", org: "Student Association" },
 ];
 
-/** Full certificates, shown at the same height next to each other. */
-export const certificates = [
+/** Full certificates in equal boxes. `fill` continues the edges of one that has a different shape. */
+export const certificates: { src: string; w: number; h: number; title: string; by: string; fill?: string }[] = [
   { src: "/certs/pkl-urus-izin-2022.webp", w: 692, h: 492, title: "Graphic design internship, grade A (90–95)", by: "PT Urus Izin Indonesia · Apr–Oct 2022" },
   { src: "/certs/max-11-2025.webp", w: 694, h: 492, title: "Event Chair, Media Art Exhibition 11", by: "Politeknik Negeri Media Kreatif · Nov 2025" },
   { src: "/certs/imedia-2025.webp", w: 696, h: 492, title: "Field Coordinator Division, IMEDIA 2025", by: "Multimedia Student Association · Aug 2025" },
-  { src: "/certs/igdx-2024.webp", w: 758, h: 490, title: "IGDX Career Webinar: game store pages", by: "Indonesia Game Developer Exchange · Nov 2024" },
+  { src: "/certs/igdx-2024.webp", w: 758, h: 490, fill: "linear-gradient(#fff 50%, #FEB102 50%)", title: "IGDX Career Webinar: game store pages", by: "Indonesia Game Developer Exchange · Nov 2024" },
+  { src: "/certs/max-1-2024.webp", w: 694, h: 490, title: "Security Division, Media Art Exhibition 1.0", by: "Politeknik Negeri Media Kreatif · Dec 2024" },
+  { src: "/certs/imedia-2024.webp", w: 698, h: 492, title: "Event Division, IMEDIA 2024", by: "Multimedia Student Association · Aug 2024" },
+  { src: "/certs/amuba-2024.webp", w: 698, h: 492, title: "Committee member, AMUBA 2024", by: "Aksi Multimedia Berbagi · May 2024" },
+  { src: "/certs/sekolah-eksekutif-2024.webp", w: 706, h: 492, title: "Participant, Sekolah Eksekutif 2024", by: "BEM PoliMedia Jakarta · Oct 2024" },
 ];
