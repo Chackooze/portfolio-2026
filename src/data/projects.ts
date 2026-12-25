@@ -525,10 +525,10 @@ export const projects: Project[] = [
   {
     slug: "audio-video-project",
     title: "Audio Video Project",
-    role: "Video Editor",
+    role: "Videographer & Video Editor",
     category: "Video & Motion",
     type: "Video Production",
-    description: "Coursework video for an Audio Video class. I edited it from raw footage to the final cut.",
+    description: "Coursework video for an Audio Video class, shot and edited from start to finish.",
     tools: ["Premiere Pro", "DaVinci Resolve"],
     year: 2025,
     ...yt("70dALychgaw", "audio-video-project"),
