@@ -55,7 +55,7 @@ export default function Nav() {
   // No backdrop-blur here: it repaints on every scroll frame, and it would make this header the containing block of the fixed menu
   return (
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-ink/10 bg-bone">
-      <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
+      <nav className="wrap flex h-14 items-center md:h-16 justify-between gap-6" aria-label="Main">
         <a
           href="#top"
           onClick={(e) => {
@@ -123,7 +123,7 @@ export default function Nav() {
           }}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className={`relative flex h-11 w-11 items-center justify-center rounded-full md:hidden ${open ? "bg-lime" : "bg-ink"}`}
+          className={`relative flex h-10 w-10 items-center justify-center rounded-full md:hidden ${open ? "bg-lime" : "bg-ink"}`}
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           <span className={`absolute h-[2px] w-5 transition-transform duration-300 ${open ? "rotate-45 bg-coal" : "-translate-y-[4px] bg-paper"}`} />

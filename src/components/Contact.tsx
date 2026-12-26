@@ -23,19 +23,20 @@ export default function Contact() {
     }
   };
   const subject = encodeURIComponent(`Internship opportunity for ${site.fullName}`);
-  const row = "group flex min-h-[3.5rem] items-center gap-4 border-b border-ink/25 py-2";
+  // phones: the four profiles as names in two columns, the full addresses from md
+  const row = "group flex min-h-[3rem] md:min-h-[3.5rem] items-center gap-4 border-b border-ink/25 py-2";
   const name = "w-20 shrink-0 text-sm text-ink/65 md:w-28";
   const value = "min-w-0 flex-1 text-[15px] font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-lg md:text-xl";
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-bone pt-12 md:pt-16">
+    <section id="contact" className="relative overflow-hidden bg-bone pt-9 md:pt-16">
       <Splatter className="-right-20 -top-10 h-96 w-96" seed={61} />
-      <div className="wrap relative grid grid-cols-1 gap-8 pb-12 md:pb-16 lg:grid-cols-2 lg:gap-14">
+      <div className="wrap relative grid grid-cols-1 gap-5 pb-8 md:gap-8 md:pb-16 lg:grid-cols-2 lg:gap-14">
         <div>
           <Eyebrow index="06">Contact</Eyebrow>
           <Title script="collaborate">Let&apos;s</Title>
-          <p className="mt-5 max-w-md text-lg leading-snug text-ink/80 md:text-xl">Hiring a design intern for 2027? I&apos;m free full-time from January, for 6 months or more, on-site or hybrid.</p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <p className="mt-3 max-w-md text-base leading-snug md:mt-5 text-ink/80 md:text-xl">Hiring a design intern for 2027? I&apos;m free full-time from January, for 6 months or more, on-site or hybrid.</p>
+          <div className="mt-4 flex flex-wrap gap-2 md:mt-6 md:gap-2.5">
             <Button href={`mailto:${site.email}?subject=${subject}`} icon={<ArrowUpRight className="h-4 w-4" />}>
               Email me about a role
             </Button>
@@ -48,9 +49,9 @@ export default function Contact() {
           </div>
         </div>
 
-        <ul ref={reveal} className="rv self-end border-t border-ink">
-          <li className={`rv-up ${row}`}>
-            <span className={name}>Email</span>
+        <ul ref={reveal} className="rv grid grid-cols-2 gap-x-5 self-end border-t border-ink md:block">
+          <li className={`rv-up col-span-2 ${row}`}>
+            <span className={`${name} max-md:hidden`}>Email</span>
             <a href={`mailto:${site.email}`} className={`${value} hover:underline`}>
               {site.email}
             </a>
@@ -69,9 +70,10 @@ export default function Contact() {
           {site.socials.map((s, i) => (
             <li key={s.label} className="rv-up" style={delay(i + 1)}>
               <a href={s.href} target="_blank" rel="noreferrer" className={row}>
-                <span className={name}>{s.label}</span>
-                <span className={`${value} group-hover:underline`}>{handle(s.href)}</span>
-                <ArrowUpRight className="mr-2.5 h-5 w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
+                <span className="flex-1 text-[15px] font-semibold md:hidden">{s.label}</span>
+                <span className={`${name} max-md:hidden`}>{s.label}</span>
+                <span className={`${value} max-md:hidden group-hover:underline`}>{handle(s.href)}</span>
+                <ArrowUpRight className="h-4 w-4 md:mr-2.5 md:h-5 md:w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
               </a>
             </li>
           ))}
@@ -83,11 +85,11 @@ export default function Contact() {
           <span className="label">
             © {site.year} {site.fullName}
           </span>
-          <span className="label text-chalk/60">
+          <span className="label text-chalk/60 max-md:hidden">
             {site.location} · {time} WIB
           </span>
-          <button type="button" onClick={() => scrollToId("top")} className="group label flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-coal">
-            Back to top
+          <button type="button" onClick={() => scrollToId("top")} className="group label flex items-center gap-2 rounded-full bg-lime p-3 text-coal md:px-4 md:py-2">
+            <span className="max-md:sr-only">Back to top</span>
             <ArrowUp className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-1" />
           </button>
         </div>

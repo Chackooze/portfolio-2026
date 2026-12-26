@@ -30,6 +30,9 @@ export const site = {
   intro:
     "A product and multimedia designer who designs app flows and screens in Figma, then carries the same idea into campaign visuals, motion, 3D and video. Designing since 2020, most recently in-house at BAZNAS RI, Indonesia's national zakat agency, creating campaign and event visuals for a national audience.",
 
+  /** The intro on phones: one breath instead of a paragraph */
+  introShort: "Designing since 2020, most recently in-house at BAZNAS RI, Indonesia's national zakat agency.",
+
   email: "ahmadrevindra@gmail.com",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/raden.vindra/" },

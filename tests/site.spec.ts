@@ -9,6 +9,14 @@ import { site } from "../src/data/site";
 const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 const top = (page: Page, id: string) => page.evaluate((i) => document.getElementById(i)!.getBoundingClientRect().top, id);
 
+/** At the end of the page a short section cannot reach the top: then all of it must be on screen. */
+const arrivedAt = (page: Page, id: string) =>
+  page.evaluate((i) => {
+    const r = document.getElementById(i)!.getBoundingClientRect();
+    const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    return Math.abs(r.top) < 80 || (end && r.top > 0 && r.bottom <= window.innerHeight + 2);
+  }, id);
+
 /** Scroll through the page once so lazy images and reveal animations have run. */
 async function seeAll(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -40,7 +48,7 @@ test("mobile menu opens over the page and jumps to a section", async ({ page }) 
     const menu = page.locator("#mobile-menu");
     await expect.poll(async () => (await menu.boundingBox())?.height ?? 0).toBeGreaterThan(600);
     await menu.locator(`a[href="#${id}"]`).click();
-    await expect.poll(async () => Math.abs(await top(page, id)), { timeout: 6000 }).toBeLessThan(80);
+    await expect.poll(() => arrivedAt(page, id), { timeout: 6000 }).toBe(true);
   }
 });
 
@@ -50,14 +58,7 @@ test("menu links and Back to top work from the bottom of the page", async ({ pag
   for (const id of ["contact", "code", "experience", "work", "about"]) {
     await page.locator(`nav ul a[href="#${id}"]`).click();
     await page.waitForTimeout(1500);
-    // at the end of the page a short section cannot reach the top: then all of it must be on screen
-    const arrived = () =>
-      page.evaluate((i) => {
-        const r = document.getElementById(i)!.getBoundingClientRect();
-        const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-        return Math.abs(r.top) < 80 || (end && r.top > 0 && r.bottom <= window.innerHeight + 2);
-      }, id);
-    await expect.poll(arrived, { timeout: 6000 }).toBe(true);
+    await expect.poll(() => arrivedAt(page, id), { timeout: 6000 }).toBe(true);
   }
   await page.locator('nav ul a[href="#contact"]').click();
   await page.waitForTimeout(1500);
@@ -230,4 +231,36 @@ test("a project with several clips shows a player for each one", async ({ page }
   const videos = page.locator("[role=dialog] video");
   await expect(videos).toHaveCount(3);
   for (const src of await videos.evaluateAll((v) => v.map((x) => (x as HTMLVideoElement).src))) expect((await page.request.get(src)).status()).toBe(200);
+});
+
+test("phones get the short version, lists open on tap", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await seeAll(page);
+  // 17 screens before the phone layout of 26 Dec 2026; keep it under 10
+  expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(10);
+  const list = page.getByText("Field Coordinator Division", { exact: true });
+  await expect(list).toBeHidden();
+  await page.getByRole("button", { name: /Organisations/ }).click();
+  await expect(list).toBeVisible();
+});
+
+test("phones open a project with the picture first and the story behind a tap", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/#/work/baznas-rakornas-grand-awards");
+  const dialog = page.locator("[role=dialog]");
+  const y = (sel: string) => dialog.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
+  expect(await y("img[alt*='Event Branding']")).toBeLessThan(await y("#project-title"));
+  await expect(dialog.getByText("Process", { exact: false }).first()).toBeHidden();
+  await dialog.getByRole("button", { name: "How I made it" }).click();
+  await expect(dialog.getByText("(B) Process")).toBeVisible();
+});
+
+test("desktop shows the lists and the story without a tap", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await expect(page.getByText("Field Coordinator Division", { exact: true })).toBeVisible();
+  await page.goto("/#/work/baznas-rakornas-grand-awards");
+  await expect(page.locator("[role=dialog]").getByText("(B) Process")).toBeVisible();
 });

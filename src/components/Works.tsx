@@ -35,13 +35,13 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
   const cards = list.slice(lead.length);
 
   return (
-    <section id="work" className="relative overflow-hidden bg-bone pt-12 md:pt-16">
-      <BgWords rows={4} />
+    <section id="work" className="relative overflow-hidden bg-bone pt-10 md:pt-16">
+      <BgWords rows={4} className="max-md:hidden" />
       <Flower className="absolute -left-40 top-10 h-64 w-64 animate-spin-slower opacity-50" />
 
       <div className="wrap relative">
         <Eyebrow index="03">Projects</Eyebrow>
-        <h2 ref={reveal} className="rv script mt-4 text-[15vw] leading-[0.95] md:text-7xl lg:text-8xl">
+        <h2 ref={reveal} className="rv script mt-3 text-5xl md:mt-4 leading-[0.95] md:text-7xl lg:text-8xl">
           <span className="rv-line inline-block">Selected</span>{" "}
           <span className="rv-line inline-block" style={delay(1, 140)}>
             works
@@ -54,7 +54,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
           ref={reveal}
           role="group"
           aria-label="Filter projects by category"
-          className="rv no-scrollbar -mx-5 mt-5 flex gap-4 overflow-x-auto px-5 pb-1 pt-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:justify-between lg:gap-5 lg:overflow-visible lg:px-0"
+          className="rv no-scrollbar -mx-5 mt-2 flex gap-3 overflow-x-auto px-5 pb-1 pt-4 md:mt-5 md:gap-4 md:pt-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:justify-between lg:gap-5 lg:overflow-visible lg:px-0"
         >
           {(["Featured", "All", ...categories.map((c) => c.name)] as Filter[]).map((f, i) => {
             const active = filter === f;
@@ -68,11 +68,11 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
                 onClick={() => setFilter(f)}
                 title={f}
                 style={delay(i, 55)}
-                className="rv-pop group w-[84px] shrink-0 text-center lg:w-auto lg:max-w-[128px] lg:flex-1"
+                className="rv-pop group w-[70px] shrink-0 md:w-[84px] text-center lg:w-auto lg:max-w-[128px] lg:flex-1"
               >
                 <Folder active={active} cover={cover && <img {...responsive(cover, "128px")} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />} />
                 <span
-                  className={`mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[15px] font-semibold transition-colors ${active ? "bg-lime text-coal ring-1 ring-inset ring-ink" : "text-ink/75 group-hover:text-ink"}`}
+                  className={`mt-1.5 inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[13px] md:mt-2 md:px-2.5 md:text-[15px] font-semibold transition-colors ${active ? "bg-lime text-coal ring-1 ring-inset ring-ink" : "text-ink/75 group-hover:text-ink"}`}
                 >
                   {label} <sup className="text-[10px]">{listOf(f).length}</sup>
                 </span>
@@ -82,7 +82,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         </div>
 
         {lead.length > 0 && (
-          <div className="mt-6 grid gap-x-8 gap-y-10 lg:grid-cols-2">
+          <div className="mt-5 grid gap-x-8 gap-y-7 md:mt-6 md:gap-y-10 lg:grid-cols-2">
             {lead.map((p, i) => (
               <Spotlight key={p.slug} project={p} index={i} onOpen={onOpen} />
             ))}
@@ -91,7 +91,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
 
         <ul
           key={filter}
-          className={`grid gap-x-4 gap-y-7 md:gap-x-6 ${lead.length ? "mt-10" : "mt-6"} ${filter === "All" ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-2 lg:grid-cols-4"}`}
+          className={`grid gap-x-3 gap-y-5 md:gap-x-6 md:gap-y-7 ${lead.length ? "mt-7 md:mt-10" : "mt-5 md:mt-6"} ${filter === "All" ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-2 lg:grid-cols-4"}`}
         >
           {cards.map((p, i) => (
             <li key={p.slug} ref={reveal} className="rv" style={delay(i % (filter === "All" ? 5 : 4), 90)}>
@@ -107,7 +107,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               setFilter("All");
               scrollToId("filters", 80);
             }}
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink bg-bone px-6 py-3 font-semibold transition-colors hover:bg-lime hover:text-coal"
+            className="mt-6 inline-flex md:mt-8 items-center gap-2 rounded-full border border-ink bg-bone px-6 py-3 font-semibold transition-colors hover:bg-lime hover:text-coal"
           >
             Show all {projects.length} projects <ArrowDown className="h-4 w-4" />
           </button>
@@ -148,16 +148,16 @@ function Spotlight({ project: p, index, onOpen }: { project: Project; index: num
           </span>
         ))}
       </div>
-      <span className="rv-pop mt-4 inline-block rounded-full bg-lime px-3 py-1 text-sm font-semibold text-coal ring-1 ring-ink">{h.role}</span>
+      <span className="rv-pop mt-3 inline-block rounded-full bg-lime px-2.5 py-0.5 text-[13px] md:mt-4 md:px-3 md:py-1 md:text-sm font-semibold text-coal ring-1 ring-ink">{h.role}</span>
       <span className="rv-up block" style={delay(3 + index, 80)}>
-        <span className="mt-2 flex items-start justify-between gap-4 text-xl font-bold leading-tight tracking-tight md:text-2xl">
+        <span className="mt-2 flex items-start justify-between gap-4 text-lg font-bold leading-tight tracking-tight md:text-2xl">
           <span>
             {String(index + 1).padStart(2, "0")} / {p.title}
           </span>
           <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
         </span>
         <span className="mt-1 block text-sm text-ink/65">{h.when}</span>
-        <span className="mt-2 block max-w-xl text-[15px] leading-relaxed text-ink/75">{h.text}</span>
+        <span className="mt-2 hidden max-w-xl text-[15px] md:block leading-relaxed text-ink/75">{h.text}</span>
       </span>
     </button>
   );
@@ -168,11 +168,11 @@ function WorkCard({ project: p, index, dense, onOpen }: { project: Project; inde
     <button type="button" data-cursor="VIEW" onClick={() => onOpen(p)} className="group block w-full text-left" aria-label={`View project details: ${p.title}`}>
       <ProjectArt project={p} className="rv-wipe aspect-[4/3] rounded-xl ring-1 ring-ink/10" sizes={`(max-width: 1023px) 46vw, ${dense ? 260 : 330}px`} />
       <span className="rv-up mt-2.5 block">
-        <span className={`block font-semibold leading-snug tracking-tight ${dense ? "text-[15px]" : "text-base md:text-lg"}`}>
+        <span className={`block font-semibold leading-snug tracking-tight ${dense ? "text-sm md:text-[15px]" : "text-[15px] md:text-lg"}`}>
           {dense ? "" : `${String(index + 1).padStart(2, "0")} / `}
           {p.title}
         </span>
-        <span className="mt-0.5 block text-sm text-ink/65">
+        <span className="mt-0.5 block text-[13px] text-ink/65 md:text-sm">
           {p.type}
           {p.year && !dense ? ` · ${p.year}` : ""}
         </span>

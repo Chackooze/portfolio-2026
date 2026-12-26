@@ -4,9 +4,11 @@ export type Experience = {
   company: string;
   employment: "Full-time" | "Internship" | "Freelance";
   period: string;
+  /** The same in one line, for phones */
+  short: string;
   summary: string;
   /** What a mentor or client wrote, with their approval */
-  feedback?: { quote: string; by: string };
+  feedback?: { quote: string; /** one sentence of the quote, for phones */ short: string; by: string };
   scope: string[];
   note?: string;
   // Related project slugs (from projects.ts) shown as work documentation
@@ -20,6 +22,7 @@ export const experiences: Experience[] = [
     company: "BAZNAS RI (Head Office)",
     employment: "Full-time",
     period: "Feb 2026 – Dec 2026",
+    short: "Campaign, event and print design for a national audience. In charge of branding for two national events.",
     summary:
       "Turned the programs and campaigns of Indonesia's national zakat agency into visuals for social media, events, publications and print, on high-visibility deadlines. I was also the person in charge of branding for Rakornas & Grand BAZNAS Awards 2026 (team of 6) and the ICONZ 10 conference (team of 3).",
     // Original (Indonesian): "Selama bekerja bersama kamu, saya melihat kamu sebagai pribadi yang bisa diandalkan dan dipercaya. Kamu punya
@@ -29,6 +32,7 @@ export const experiences: Experience[] = [
     feedback: {
       quote:
         "While working with you, I have seen someone who is dependable and trustworthy. You manage your time well, communicate and work easily with others, and always strive to finish on time. Several times I entrusted you with important responsibilities and decisions on behalf of the institution. That shows how much I trust your ability, your integrity and the way you make decisions.",
+      short: "Several times I entrusted you with important responsibilities and decisions on behalf of the institution.",
       by: "Gita, Corporate Communication Staff, BAZNAS RI",
     },
     scope: [
@@ -47,6 +51,7 @@ export const experiences: Experience[] = [
     company: "PT Urus Izin Indonesia",
     employment: "Internship",
     period: "Apr 2022 – Oct 2022",
+    short: "Logos, posters, flyers and short promo videos for small businesses.",
     summary: "Helped small businesses (MSMEs) rebrand with logos, posters, flyers and short promo videos, tailoring every design to the owner's business and audience.",
     scope: ["Logo Design", "Poster Design", "Flyer Design", "Short Promotional Videos"],
     note: "Every business had different visual needs, so each design process was tailored to the client's character and goals.",
@@ -57,6 +62,7 @@ export const experiences: Experience[] = [
     company: "Independent",
     employment: "Freelance",
     period: "2020 – Present",
+    short: "Characters, posters, logos, video, animation and mockups for my own clients.",
     summary: "Independent client work since 2020 (characters, posters, logos, video, animation and mockups), handling briefs, revisions and delivery end to end.",
     scope: ["Character Design", "Poster Design", "Logo Design", "Audio & Video", "Animation", "Mockup"],
     related: ["poster-series", "character-drawings"],
