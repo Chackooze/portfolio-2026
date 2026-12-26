@@ -107,8 +107,8 @@ export function BgWords({ word = "design", rows = 3, className = "" }: { word?: 
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
       <div className="flex h-full flex-col justify-around">
         {Array.from({ length: rows }).map((_, i) => (
-          <div key={i} className={`drift w-max whitespace-nowrap text-[22vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.035] ${i % 2 ? "-ml-[24vw]" : "-ml-[6vw]"}`}>
-            {`${word} ${word} ${word}`}
+          <div key={i} className={`drift w-max whitespace-nowrap text-[min(22vw,20rem)] font-bold leading-none tracking-[-0.06em] text-ink/[0.035] ${i % 2 ? "-ml-[24vw]" : "-ml-[6vw]"}`}>
+            {`${word} `.repeat(6)}
           </div>
         ))}
       </div>

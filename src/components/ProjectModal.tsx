@@ -20,7 +20,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && scrollRef.current) {
         // simple focus trap
-        const f = scrollRef.current.querySelectorAll<HTMLElement>("a[href],button:not([disabled]),iframe");
+        const f = scrollRef.current.querySelectorAll<HTMLElement>("a[href],button:not([disabled]),iframe,video[controls]");
         if (!f.length) return;
         const first = f[0];
         const last = f[f.length - 1];
@@ -46,7 +46,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
 
   const idx = project ? projects.findIndex((p) => p.slug === project.slug) : -1;
   // the cover is already shown at the top (unless a video takes its place)
-  const gallery = project?.gallery?.filter((g) => project.video || g !== project.cover) ?? [];
+  const gallery = project?.gallery?.filter((g) => project.video || project.clips || g !== project.cover) ?? [];
   const next = idx >= 0 ? projects[(idx + 1) % projects.length] : null;
 
   if (!project) return null;
@@ -109,7 +109,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                 </dl>
 
                 {/* Hero visual */}
-                {project.video ? null : project.cover ? (
+                {project.video || project.clips ? null : project.cover ? (
                   <div className="border-b border-ink/15 bg-paper">
                     <img src={project.cover} {...sizeOf(project.cover)} alt={`${project.title} · ${project.type}`} className="mx-auto block w-full" />
                   </div>
@@ -142,6 +142,31 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                         </ol>
                       </div>
                     ) : null}
+                  </section>
+                )}
+
+                {/* Several short videos, each in its own shape: tall ones side by side, wide ones across */}
+                {project.clips && (
+                  <section className="pad grid gap-x-5 gap-y-8 py-10 md:grid-cols-2 md:py-14">
+                    {project.clips.map((c) => {
+                      const size = sizeOf(c.poster);
+                      const tall = (size.height ?? 0) > (size.width ?? 1);
+                      return (
+                        <figure key={c.src} className={tall ? "" : "md:col-span-2"}>
+                          <video
+                            src={c.src}
+                            poster={c.poster}
+                            aria-label={c.title}
+                            controls
+                            playsInline
+                            preload="none"
+                            style={{ aspectRatio: `${size.width} / ${size.height}` }}
+                            className={`mx-auto block rounded-2xl bg-coal ${tall ? "max-h-[76vh] max-w-full" : "w-full"}`}
+                          />
+                          <figcaption className={`mt-3 text-sm font-semibold ${tall ? "text-center" : ""}`}>{c.title}</figcaption>
+                        </figure>
+                      );
+                    })}
                   </section>
                 )}
 

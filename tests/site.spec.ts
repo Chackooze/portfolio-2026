@@ -217,3 +217,17 @@ for (const colorScheme of ["light", "dark"] as const) {
     });
   }
 }
+
+test("a large monitor shows only the hero on the first screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  await page.goto("/");
+  const hero = await page.locator("#top").evaluate((e) => e.getBoundingClientRect().bottom);
+  expect(hero).toBeGreaterThanOrEqual(999);
+});
+
+test("a project with several clips shows a player for each one", async ({ page }) => {
+  await page.goto("/#/work/short-form-edits");
+  const videos = page.locator("[role=dialog] video");
+  await expect(videos).toHaveCount(3);
+  for (const src of await videos.evaluateAll((v) => v.map((x) => (x as HTMLVideoElement).src))) expect((await page.request.get(src)).status()).toBe(200);
+});

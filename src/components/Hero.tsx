@@ -16,8 +16,10 @@ const letters = (word: string, from: number) =>
 /** Also written into the page as plain HTML (src/prerender.tsx), so its animations never hide anything. */
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-bone">
-      <BgWords rows={2} />
+    // at least one full screen under the 4rem menu bar, so the next section never peeks in on a large monitor
+    <section id="top" className="relative flex flex-col overflow-hidden bg-bone md:min-h-[calc(100svh-4rem)]">
+      {/* ends behind the black band, so no letter is cut off in the open */}
+      <BgWords rows={2} className="!bottom-[calc(1.2vw+1.75rem)]" />
       <Splatter className="left-[-4%] top-[6%] h-72 w-72 md:h-[26rem] md:w-[26rem]" seed={7} />
       <Splatter className="bottom-[22%] right-[-6%] h-80 w-80 md:h-[30rem] md:w-[30rem]" seed={11} />
 
@@ -26,17 +28,17 @@ export default function Hero() {
       </h1>
 
       {/* Full-width PORTFOLIO wordmark */}
-      <div className="wrap relative flex flex-col items-center justify-center py-10 md:min-h-[min(calc(100svh-19rem),32rem)]">
+      <div className="wrap relative flex flex-col items-center justify-center py-10 md:grow md:py-[clamp(1.5rem,4.5svh,3rem)]">
         <div className="relative w-full">
           <Scribble className="absolute -left-[2%] top-[-12%] h-[124%] w-[104%]" />
-          <div aria-hidden className="wide relative whitespace-nowrap text-center text-[26vw] leading-[0.88] md:text-[min(15.5vw,12.5rem)]">
+          <div aria-hidden className="wide relative whitespace-nowrap text-center text-[26vw] leading-[0.88] md:text-[min(15.5vw,clamp(10.75rem,24svh,14.25rem))]">
             {letters("PORT", 0)}
             <br className="md:hidden" />
             {letters("FOLIO", 4)}
           </div>
-          <Badge text="PORTFOLIO ✦ JAKARTA ✦ 2027 ✦ " className="absolute right-[-3%] top-[-15%] h-[16vw] w-[16vw] md:right-[-2.5%] md:top-[-26%] md:h-[min(9.5vw,10rem)] md:w-[min(9.5vw,10rem)]" />
+          <Badge text="PORTFOLIO ✦ JAKARTA ✦ 2027 ✦ " className="absolute right-[-3%] top-[-15%] h-[16vw] w-[16vw] md:right-[-4%] md:top-[max(-30%,-4.2svh)] md:h-[min(9.5vw,10rem)] md:w-[min(9.5vw,10rem)]" />
         </div>
-        <span aria-hidden className="script mt-6 block whitespace-nowrap pb-[0.08em] text-[9vw] leading-[1] md:mt-10 md:text-[min(5.2vw,4.75rem)]">
+        <span aria-hidden className="script mt-6 block whitespace-nowrap pb-[0.08em] text-[9vw] leading-[1] md:mt-[clamp(1.25rem,4svh,2.5rem)] md:text-[min(5.2vw,clamp(4rem,9svh,5.75rem))]">
           {site.fullName}
         </span>
         <p className="label mt-3 text-center !text-[13px] text-ink/80 md:mt-4 md:!text-lg">{focus.title}</p>
@@ -47,7 +49,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom row */}
-      <div className="wrap relative grid gap-6 pb-10 md:grid-cols-12 md:items-end">
+      <div className="wrap relative grid gap-6 pb-10 md:pb-[clamp(1.5rem,4svh,2.5rem)] md:grid-cols-12 md:items-end">
         <p className="script text-4xl leading-[1.02] md:col-span-5 md:text-5xl">
           I turn ideas into <span className="mark px-1 text-coal">visual</span> experiences.
         </p>
@@ -62,7 +64,8 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative -mx-4 -rotate-1 bg-ink py-3 text-paper">
+      {/* the band is tilted: the margin leaves room for its lower corner at any width */}
+      <div className="relative -mx-4 mb-[1.2vw] -rotate-1 bg-ink py-3 text-paper">
         <Marquee items={focus.disciplines} speed={45} className="wide text-xl tracking-[-0.02em] md:text-2xl" />
       </div>
     </section>

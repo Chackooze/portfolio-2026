@@ -59,7 +59,9 @@ export type Project = {
   gallery?: string[];
   /** Gallery images that take the full width; all others pair up. Without this, every third image is wide. */
   wide?: string[];
-  video?: string; // YouTube/Vimeo embed URL
+  video?: string; // YouTube/Vimeo embed URL, or /videos/<name>.mp4
+  /** Several short videos on one page, each in its own shape. Used instead of `video`. The poster sets the shape. */
+  clips?: { src: string; poster: string; title: string }[];
   link?: string; // external link (Behance, YouTube, live site)
   art: Art; // fallback when there is no cover
   challenge?: string;
@@ -73,6 +75,7 @@ export type Project = {
   highlight?: { role: string; when: string; text: string; photos: string[] };
 };
 
+const clip = (name: string, title: string) => ({ src: `/videos/${name}.mp4`, poster: `/projects/clips/${name}.webp`, title });
 const img = (n: string) => `/projects/${n}.webp`;
 // YouTube: local thumbnail (public/projects/video/<name>.webp) + privacy-friendly embed
 const yt = (id: string, name: string) => ({
@@ -362,11 +365,11 @@ export const projects: Project[] = [
   },
   {
     slug: "perfume-3d-animation",
-    title: "Perfume 3D Animation",
+    title: "Perfume 3D Render",
     category: "3D",
-    type: "3D Animation · Product Render",
+    type: "3D Product Render",
     description:
-      "Product animation and still renders of a glass perfume bottle: hard window light, a studio front view, a wood table and a scene among tropical plants.",
+      "Product renders of a glass perfume bottle: hard window light, a studio front view, a wood table and a scene among tropical plants.",
     tools: ["Blender"],
     year: 2025,
     cover: "/projects/perfume/01-hard-light.webp",
@@ -380,10 +383,10 @@ export const projects: Project[] = [
   },
   {
     slug: "bottle-3d-animation",
-    title: "Bottle 3D Animation",
+    title: "Bottle 3D Render",
     category: "3D",
-    type: "3D Animation",
-    description: "Product animation of three labelled glass bottles in a moody, low-key setup.",
+    type: "3D Product Render",
+    description: "Product renders of labelled glass bottles: three together in a moody, low-key setup, and one against a grey curtain.",
     tools: ["Blender"],
     year: 2025,
     cover: img("anim-bottles"),
@@ -480,11 +483,26 @@ export const projects: Project[] = [
     title: "Cinematic",
     category: "Video & Motion",
     type: "Cinematic",
-    description: "Cinematic footage of everyday neighborhood scenes, with careful framing, color grading, and pacing.",
-    tools: ["Premiere Pro", "DaVinci Resolve"],
-    year: "2023–2025",
-    cover: img("cinematic"),
+    description:
+      "Two short films of everyday Jakarta. \"Brand New Day\" is a morning at home and out in the city, shot on an iPhone and graded in teal and orange. \"Motorbikes after dark\" sets word-by-word captions over a night at the petrol station.",
+    tools: ["DaVinci Resolve"],
+    year: "2023–2026",
+    cover: "/projects/clips/brand-new-day.webp",
+    clips: [clip("brand-new-day", "Brand New Day, Jakarta"), clip("motorbikes-after-dark", "Motorbikes after dark")],
     art: { bg: "#CFEAF9", fg: "#111111", shape: "type", glyph: "▶" },
+  },
+  {
+    slug: "short-form-edits",
+    title: "Short-Form Social Edits",
+    category: "Video & Motion",
+    type: "Short-Form Video",
+    description:
+      "Quick edits for social feeds: a vertical Valorant montage made for TikTok, a vertical scooter film with natural light and a clean grade, and a nine-second sequence that zooms out of one photo into the next.",
+    tools: ["DaVinci Resolve"],
+    year: 2026,
+    cover: "/projects/clips/short-form-cover.webp",
+    clips: [clip("valorant-tiktok", "Valorant montage for TikTok"), clip("scooters-vertical", "Scooters, vertical film"), clip("photo-zoom", "Photo-to-photo zoom")],
+    art: { bg: "#D7F55A", fg: "#111111", shape: "type", glyph: "▶" },
   },
   {
     slug: "short-movie",

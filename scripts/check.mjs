@@ -25,7 +25,7 @@ moreSlugs.filter((s) => !slugs.includes(s)).forEach((s) => errors.push(`moreSlug
 for (const [k, f] of Object.entries(allFits)) f.proofs.filter((x) => x.to !== "max11" && !slugs.includes(x.to)).forEach((x) => errors.push(`fit.ts (${k || "main"}) links to an unknown project: ${x.to}`));
 categories.filter((c) => !pdfCategoryOrder.includes(c.name)).forEach((c) => errors.push(`pdfCategoryOrder is missing: ${c.name}`));
 
-const localVideos = projects.map((p) => p.video).filter((v) => v?.startsWith("/"));
+const localVideos = projects.flatMap((p) => [p.video, ...(p.clips ?? []).map((c) => c.src)]).filter((v) => v?.startsWith("/"));
 const files = [...images, ...extraImages, ...localVideos, ...certificates.map((c) => c.src), site.photo, site.photoSmall, site.pdfUrl, site.cvUrl].filter(Boolean);
 files.filter((f) => !fs.existsSync(inPub(f))).forEach((f) => errors.push(`file not found: public${f}`));
 
@@ -49,8 +49,8 @@ if (process.argv.includes("--content")) {
     const m = [];
     if (!p.role) m.push("role");
     if (!p.year) m.push("year");
-    if ((p.gallery?.length ?? 0) < 3 && !p.video) m.push(`gallery (${p.gallery?.length ?? 0}/3)`);
-    if (p.category === "Video & Motion" && !p.video) m.push("the video itself");
+    if ((p.gallery?.length ?? 0) < 3 && !p.video && !p.clips) m.push(`gallery (${p.gallery?.length ?? 0}/3)`);
+    if (p.category === "Video & Motion" && !p.video && !p.clips) m.push("the video itself");
     if (p.category === "UI/UX Design" && !(p.challenge && p.process && p.outcome)) m.push("case study");
     if (m.length) console.log(`  ${p.title}: ${m.join(", ")}`);
   }

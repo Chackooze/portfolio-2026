@@ -22,7 +22,7 @@ export const inPub = (p) => path.join(PUB, p);
 export const covers = [...new Set(projects.flatMap((p) => [p.cover, ...(p.highlight?.photos ?? [])]).filter(Boolean))];
 /** Photos outside the projects that also get small versions. */
 export const extraImages = max11.photos.map((p) => p.src);
-export const images = [...new Set(projects.flatMap((p) => [p.cover, ...(p.gallery ?? [])]).filter(Boolean))];
+export const images = [...new Set(projects.flatMap((p) => [p.cover, ...(p.gallery ?? []), ...(p.clips ?? []).map((c) => c.poster)]).filter(Boolean))];
 
 /** Fingerprint of everything that ends up in the PDF. */
 export function pdfHash() {
