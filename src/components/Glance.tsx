@@ -15,7 +15,7 @@ export default function Glance({ onOpen }: { onOpen: (p: Project) => void }) {
     ["Available", site.availableFrom],
     ["Work style", site.workStyle],
     ["Based in", site.location],
-    ["Now", site.now],
+    ["Latest role", site.latestRole],
     ["Studying", site.studying],
   ];
   return (

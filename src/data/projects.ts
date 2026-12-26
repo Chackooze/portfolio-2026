@@ -796,7 +796,7 @@ export const projects: Project[] = [
     role: "Graphic Designer",
     type: "Plaque Design",
     description:
-      "Two plaques designed for BAZNAS RI. The gold BAZNAS plaque pairs the emblem and a hadith with wood-texture pattern corners, and is presented to guests and partners. The ICONZ 10 plaque is a gold plate in an A4 frame, with a production guide covering the frame size, frame style and caption.",
+      "Two plaques designed for BAZNAS RI. The gold BAZNAS plaque pairs the emblem and a hadith with wood-texture pattern corners, and is presented to guests and partners. The ICONZ 10 plaque is a gold plate in an A4 frame, with a production guide for the frame, the exact sizes, and the raised and engraved areas.",
     tools: ["Photoshop", "Illustrator"],
     year: 2026,
     cover: "/projects/plaque/cover.webp",
@@ -805,9 +805,10 @@ export const projects: Project[] = [
       "/projects/plaque/02-handover-guest.webp",
       "/projects/plaque/03-iconz-plaque.webp",
       "/projects/plaque/04-baznas-plaque.webp",
-      "/projects/plaque/05-iconz-production-guide.webp",
+      "/projects/plaque/05-iconz-frame-guide.webp",
+      "/projects/plaque/06-iconz-engraving-guide.webp",
     ],
-    wide: ["/projects/plaque/05-iconz-production-guide.webp"],
+    wide: ["/projects/plaque/05-iconz-frame-guide.webp", "/projects/plaque/06-iconz-engraving-guide.webp"],
     art: { bg: "#E8C766", fg: "#111111", shape: "arch", glyph: "PLQ" },
   },
   {

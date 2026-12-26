@@ -5,8 +5,8 @@ export type Experience = {
   employment: "Full-time" | "Internship" | "Freelance";
   period: string;
   summary: string;
-  /** What a mentor or client said, reported in his own words (not a quote until they approve one) */
-  feedback?: string;
+  /** What a mentor or client wrote, with their approval */
+  feedback?: { quote: string; by: string };
   scope: string[];
   note?: string;
   // Related project slugs (from projects.ts) shown as work documentation
@@ -21,9 +21,16 @@ export const experiences: Experience[] = [
     employment: "Full-time",
     period: "Feb 2026 – Dec 2026",
     summary:
-      "In-house Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, turning programs and campaigns into visuals for social media, events, publications and print, on high-visibility deadlines. Person in charge of branding for Rakornas & Grand BAZNAS Awards 2026 (team of 6) and the ICONZ 10 conference (team of 3).",
-    feedback:
-      "My mentor in Corporate Communication describes me as reliable and trustworthy, with strong time management and people skills, and a record of delivering on time. She entrusted me with major decisions on the organisation's behalf.",
+      "Turned the programs and campaigns of Indonesia's national zakat agency into visuals for social media, events, publications and print, on high-visibility deadlines. I was also the person in charge of branding for Rakornas & Grand BAZNAS Awards 2026 (team of 6) and the ICONZ 10 conference (team of 3).",
+    // Original (Indonesian): "Selama bekerja bersama kamu, saya melihat kamu sebagai pribadi yang bisa diandalkan dan dipercaya. Kamu punya
+    // kemampuan manajemen waktu yang baik, mudah berkomunikasi dan bekerja sama dengan orang lain, serta selalu berusaha menyelesaikan
+    // pekerjaan tepat waktu. Saya juga beberapa kali mempercayakan tanggung jawab dan keputusan penting kepada kamu untuk mewakili lembaga.
+    // Hal ini menunjukkan bahwa saya percaya pada kemampuan, integritas, dan cara kamu mengambil keputusan."
+    feedback: {
+      quote:
+        "While working with you, I have seen someone who is dependable and trustworthy. You manage your time well, communicate and work easily with others, and always strive to finish on time. Several times I entrusted you with important responsibilities and decisions on behalf of the institution. That shows how much I trust your ability, your integrity and the way you make decisions.",
+      by: "Gita, Corporate Communication Staff, BAZNAS RI",
+    },
     scope: [
       "Graphic Design",
       "Event & Campaign Visuals",

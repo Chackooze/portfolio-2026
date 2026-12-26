@@ -25,8 +25,8 @@ CV = {
         ("GitHub", "github.com/Chackooze", "https://github.com/Chackooze"),
     ],
     "summary": (
-        "8th-semester Multimedia Engineering Technology student and in-house graphic designer at BAZNAS RI, Indonesia's national "
-        "zakat agency. I design app and web flows in Figma, build them in code, and carry the same idea into campaign "
+        "8th-semester Multimedia Engineering Technology student. From February to December 2026 I was the in-house graphic designer "
+        "at BAZNAS RI, Indonesia's national zakat agency. I design app and web flows in Figma, build them in code, and carry the same idea into campaign "
         "visuals, motion, 3D and video. Designing since 2020."
     ),
     "experience": [

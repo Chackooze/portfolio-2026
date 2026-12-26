@@ -72,7 +72,7 @@ export const focusPages: Focus[] = [
     path: "graphic",
     title: "Graphic & Brand Designer",
     intro:
-      "A graphic and brand designer for campaigns, events and identities. Designing since 2020, now in-house at BAZNAS RI, Indonesia's national zakat agency, shipping campaign and event visuals for a national audience.",
+      "A graphic and brand designer for campaigns, events and identities. Designing since 2020, most recently in-house at BAZNAS RI, Indonesia's national zakat agency, creating campaign and event visuals for a national audience.",
     aboutRole: "graphic & brand designer",
     aboutLead: "One idea, every format.",
     aboutText:

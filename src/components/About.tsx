@@ -70,7 +70,7 @@ export default function About() {
               <p>
                 <strong className="font-semibold text-ink">{focus.aboutLead}</strong> {focus.aboutText}
               </p>
-              <p>At BAZNAS RI I ship campaign and event visuals for a national audience, from LED stage screens to social feeds, on fixed deadlines with stakeholders reviewing every round.</p>
+              <p>At BAZNAS RI I created campaign and event visuals for a national audience, from LED stage screens to social feeds, on fixed deadlines with stakeholders reviewing every round.</p>
             </div>
           </div>
 

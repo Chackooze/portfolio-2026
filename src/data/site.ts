@@ -22,13 +22,13 @@ export const site = {
   // Facts in "At a glance"
   availableFrom: "From January 2027, full-time, for 6 months or more",
   workStyle: "On-site or hybrid",
-  now: "Graphic Designer at BAZNAS RI, Indonesia's national zakat agency (until December 2026)",
+  latestRole: "Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, February to December 2026",
   studying: "Multimedia Engineering Technology, Politeknik Negeri Media Kreatif. Active 8th-semester student, on campus once or twice a month",
 
   headline: ["I turn ideas", "into visual", "experiences."],
 
   intro:
-    "A product and multimedia designer who designs app flows and screens in Figma, then carries the same idea into campaign visuals, motion, 3D and video. Designing since 2020, now in-house at BAZNAS RI, Indonesia's national zakat agency, shipping campaign and event visuals for a national audience.",
+    "A product and multimedia designer who designs app flows and screens in Figma, then carries the same idea into campaign visuals, motion, 3D and video. Designing since 2020, most recently in-house at BAZNAS RI, Indonesia's national zakat agency, creating campaign and event visuals for a national audience.",
 
   email: "ahmadrevindra@gmail.com",
   socials: [
