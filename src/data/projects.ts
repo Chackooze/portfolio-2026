@@ -24,7 +24,7 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
   { name: "UI/UX Design", short: "UI/UX", items: ["Mobile App", "Web App", "Redesign", "Interactive Learning", "AR App"] },
   { name: "3D", short: "3D", items: ["Product Render", "3D Modeling", "3D Animation"] },
   { name: "Games", short: "Games", items: ["2D Platformer", "VR Game"] },
-  { name: "Video & Motion", short: "Video", items: ["Cinematic", "Short Movie", "Video Clip", "Clip Edit", "2D Animation"] },
+  { name: "Video & Motion", short: "Video", items: ["Cinematic", "Video Clip", "Clip Edit", "2D Animation"] },
 ];
 
 /** "Selected Works" on the site and the Featured chapter of the PDF, in this order. */
@@ -503,18 +503,6 @@ export const projects: Project[] = [
     cover: "/projects/clips/short-form-cover.webp",
     clips: [clip("valorant-tiktok", "Valorant montage for TikTok"), clip("scooters-vertical", "Scooters, vertical film"), clip("photo-zoom", "Photo-to-photo zoom")],
     art: { bg: "#D7F55A", fg: "#111111", shape: "type", glyph: "▶" },
-  },
-  {
-    slug: "short-movie",
-    title: "Short Movie",
-    role: "Video Editor",
-    category: "Video & Motion",
-    type: "Short Movie",
-    description: "A short film shot in an urban parking structure.",
-    tools: ["Premiere Pro", "DaVinci Resolve"],
-    year: 2025,
-    cover: img("short-movie"),
-    art: { bg: "#111111", fg: "#FFFFFF", shape: "type", glyph: "▶" },
   },
   {
     slug: "video-clip",
