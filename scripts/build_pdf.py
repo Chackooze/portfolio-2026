@@ -10,7 +10,9 @@ import html
 import json
 import os
 import sys
+from itertools import combinations
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -131,14 +133,13 @@ a{color:inherit}
 /* project */
 .proj .media{position:absolute;right:72px;top:72px;width:1130px;height:936px;border-radius:32px;overflow:hidden;background:#111}
 .proj .media img{width:100%;height:100%;object-fit:cover}
-.proj .media.contain{background:#E9EBE4}
-.proj .media.contain img{object-fit:contain}
 .proj .side{position:absolute;left:96px;top:96px;width:600px;bottom:96px;display:flex;flex-direction:column}
 .proj .tag{display:inline-block;background:#111;color:#F4F5F1;border-radius:999px;padding:8px 18px;margin-bottom:28px;font-size:13px}
 .proj .idx{font-family:'geist';font-weight:500;font-size:16px;color:#1118;margin-bottom:10px}
 .proj h2{font-family:'geist';font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-0.03em}
 .proj .type{font-size:22px;color:#111a;margin-top:12px}
 .proj .desc{font-size:23px;line-height:1.45;margin-top:30px}
+.proj .res{font-size:22px;line-height:1.4;margin-top:24px;border-left:7px solid #D7F55A;padding-left:18px}
 .proj dl{margin-top:auto;display:grid;grid-template-columns:120px 1fr;gap:10px 18px;font-size:19px;border-top:1.5px solid #111;padding-top:22px}
 .proj dt{color:#1119}
 .proj .link{margin-top:18px;font-size:19px;font-weight:600;word-break:break-all}
@@ -147,12 +148,10 @@ a{color:inherit}
 /* gallery */
 .gal .hd{position:absolute;left:96px;top:70px;right:96px;display:flex;justify-content:space-between;align-items:baseline}
 .gal .hd h3{font-family:'geist';font-weight:800;font-size:34px;letter-spacing:-0.03em}
-.gal .grid{position:absolute;left:96px;right:96px;top:150px;bottom:96px;display:grid;gap:20px}
-.gal .grid div{border-radius:22px;overflow:hidden;background:#E9EBE4}
-.gal .grid img{width:100%;height:100%;object-fit:cover;display:block}
+.gal img{position:absolute;border-radius:18px;display:block}
 
 /* video placeholder */
-.badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.badge{position:absolute;right:32px;bottom:32px;zoom:.72}
 .badge .play{width:150px;height:150px;border-radius:50%;background:#D7F55A;position:relative;box-shadow:0 10px 40px #0006}
 .badge .play:after{content:'';position:absolute;left:58px;top:42px;border-left:52px solid #111;border-top:33px solid transparent;border-bottom:33px solid transparent}
 .vid{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#111;color:#F4F5F1}
@@ -209,17 +208,55 @@ add(f"""<section class="page about">
 </div>{foot(2, "About")}</section>""")
 
 
+def ratio(uri: str) -> float:
+    with Image.open(unquote(urlparse(uri).path)) as im:
+        return im.width / im.height
+
+
+def gallery(uris: list[str]) -> str:
+    """Every image whole: rows of equal height, in the split that fills the page best."""
+    W, H, GAP = 1728, 834, 20
+    r = [ratio(u) for u in uris]
+    n, best = len(r), None
+    for k in range(min(3, n)):
+        for cuts in combinations(range(1, n), k):
+            edges = [0, *cuts, n]
+            rows = [range(x, y) for x, y in zip(edges, edges[1:])]
+            hs = [(W - GAP * (len(row) - 1)) / sum(r[j] for j in row) for row in rows]
+            f = min(1, (H - GAP * k) / sum(hs))
+            hs = [h * f for h in hs]
+            smallest = min(r[j] * h * h for row, h in zip(rows, hs) for j in row)
+            area = sum(r[j] * h * h for row, h in zip(rows, hs) for j in row)
+            score = area + 2 * smallest
+            if best is None or score > best[0]:
+                best = (score, rows, hs)
+    _, rows, hs = best
+    y, out = 150 + (H - sum(hs) - GAP * (len(rows) - 1)) / 2, ""
+    for row, h in zip(rows, hs):
+        x = 96 + (W - sum(r[j] * h for j in row) - GAP * (len(row) - 1)) / 2
+        for j in row:
+            out += f'<img src="{uris[j]}" style="left:{x:.1f}px;top:{y:.1f}px;width:{r[j] * h:.1f}px;height:{h:.1f}px">'
+            x += r[j] * h + GAP
+        y += h + GAP
+    return out
+
+
 def project_page(p: dict, idx: int, featured: bool):
     cover = img(p.get("cover", "")) or img(f"/projects/video/{p['slug']}.webp")
-    contain = p["category"] in ("UI/UX Design",) and "framerent" not in p["slug"] and "baznas" not in p["slug"]
+    # the whole cover, never cropped: as large as fits in 1130 x 936, centred
+    box = ""
     if cover:
-        media = f'<img src="{cover}">' + ('<div class="badge"><div class="play"></div></div>' if p.get("video") else "")
+        r = ratio(cover)
+        w, h = (1130, 1130 / r) if r > 1130 / 936 else (936 * r, 936)
+        box = f"width:{w:.0f}px;height:{h:.0f}px;top:{72 + (936 - h) / 2:.0f}px;right:{72 + (1130 - w) / 2:.0f}px"
+    if cover:
+        media = f'<img src="{cover}">' + ('<div class="badge"><div class="play"></div></div>' if p.get("video") or p.get("clips") else "")
     else:
         media = f'<div class="vid"><div class="play"></div><div class="t">Watch the video</div></div>'
-    is_video = bool(p.get("video"))
+    is_video = bool(p.get("video") or p.get("clips"))
     url = p.get("link") or ""
     if is_video and not url:
-        v = p["video"]
+        v = p.get("video") or ""
         url = ("https://youtu.be/" + v.split("/embed/")[1].split("?")[0]) if "/embed/" in v else f"{site['url']}/#/work/{p['slug']}"
     rows = []
     for k, lbl in (("client", "Client"), ("role", "Role"), ("year", "Year")):
@@ -229,26 +266,20 @@ def project_page(p: dict, idx: int, featured: bool):
     link = f'<div class="link">↗ <a href="{e(url)}">{e(url.replace("https://", ""))}</a></div>' if url else ""
     feat = '<div class="label feat"><span class="dot"></span>Featured project</div>' if featured else ""
     desc = p["description"]
-    if p.get("outcome"):
-        desc += " " + p["outcome"]
+    result = (p.get("result") or p.get("outcome") or "").replace(" you can play here", "")  # website wording
+    result = f'<p class="res"><b>{"By the numbers" if p["slug"] == "max11" else "Result"}:</b> {e(result)}</p>' if result else ""
     add(f"""<section class="page proj">{feat}
 <div class="side"><div><span class="tag label">{e(p["category"])}</span></div>
-<div class="idx">{idx:02d}</div><h2>{e(p["title"])}</h2><div class="type">{e(p["type"])}</div>
-<p class="desc">{e(desc)}</p><dl>{"".join(rows)}</dl>{link}</div>
-<div class="media{' contain' if contain else ''}">{media}</div>
+{f'<div class="idx">{idx:02d}</div>' if idx else ""}<h2>{e(p["title"])}</h2><div class="type">{e(p["type"])}</div>
+<p class="desc">{e(desc)}</p>{result}<dl>{"".join(rows)}</dl>{link}</div>
+<div class="media" style="{box}">{media}</div>
 {foot(len(pages) + 1, p["category"])}</section>""")
 
     gal = [g for g in p.get("gallery", []) if g != p.get("cover")][:MAX_GALLERY]
     gal = [x for x in (img(g, 1100) for g in gal) if x]
     if len(gal) >= 2:
-        n = len(gal)
-        cols = {2: "1fr 1fr", 3: "1.9fr 1fr", 4: "1fr 1fr", 5: "1fr 1fr 1fr", 6: "1fr 1fr 1fr"}[n]
-        rowsg = "1fr" if n <= 2 else "1fr 1fr"
-        cells = "".join(
-            f'<div style="{"grid-row:span 2" if (n in (3, 5) and i == 0) else ""}"><img src="{s}"></div>' for i, s in enumerate(gal)
-        )
-        add(f"""<section class="page gal"><div class="hd"><h3>{e(p["title"])}</h3><span class="label">Gallery · {n} of {len(p.get("gallery", []))}</span></div>
-<div class="grid" style="grid-template-columns:{cols};grid-template-rows:{rowsg}">{cells}</div>{foot(len(pages) + 1, p["category"])}</section>""")
+        add(f"""<section class="page gal"><div class="hd"><h3>{e(p["title"])}</h3><span class="label">Gallery · {len(gal)} of {len(p.get("gallery", []))}</span></div>
+{gallery(gal)}{foot(len(pages) + 1, p["category"])}</section>""")
 
 
 # ---- featured first, then every category
@@ -259,6 +290,13 @@ i = 0
 for p in feat:
     i += 1
     project_page(p, i, True)
+
+m = data["max11"]
+project_page({
+    "slug": "max11", "title": f'{m["title"]}: {m["theme"]}', "category": "Leadership", "type": m["org"], "description": m["work"] + " " + m["credit"],
+    "result": ", ".join(f'{x["n"]} {x["l"].lower()}' for x in m["facts"]).replace("committee", "committee members") + ".",
+    "role": m["role"], "year": m["date"], "tools": ["Blender (hall layout)"], "cover": m["photos"][0]["src"], "gallery": [x["src"] for x in m["photos"][1:]],
+}, 0, False)
 
 for cat in ORDER:
     items = [p for p in projects if p["category"] == cat and p["slug"] not in FEATURED]
@@ -272,7 +310,7 @@ for cat in ORDER:
 
 # ---- closing
 rows = "".join(
-    f'<div class="row"><span>{lbl}</span><span>{e(v)}</span></div>'
+    f'<div class="row"><span>{lbl}</span><span><a href="{"mailto:" if "@" in v else "https://"}{e(v)}" style="text-decoration:none">{e(v)}</a></span></div>'
     for lbl, v in [
         ("Email", site["email"]),
         ("LinkedIn", "linkedin.com/in/fabianahmadrevindra"),

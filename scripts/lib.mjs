@@ -16,7 +16,7 @@ const { max11 } = await import("../src/data/max11.ts");
 const { experiences, education } = await import("../src/data/experience.ts");
 export { projects, featuredSlugs, moreSlugs, pdfCategoryOrder, categories, site, focusPages, mainFocus };
 
-export const pdfData = { site, projects, featuredSlugs, pdfCategoryOrder, experiences, education };
+export const pdfData = { site, projects, featuredSlugs, pdfCategoryOrder, experiences, education, max11 };
 export const inPub = (p) => path.join(PUB, p);
 /** Images that are also shown small: covers, and the photos in the large panels. */
 export const covers = [...new Set(projects.flatMap((p) => [p.cover, ...(p.highlight?.photos ?? [])]).filter(Boolean))];
@@ -27,7 +27,7 @@ export const images = [...new Set(projects.flatMap((p) => [p.cover, ...(p.galler
 /** Fingerprint of everything that ends up in the PDF. */
 export function pdfHash() {
   const h = createHash("sha256").update(JSON.stringify(pdfData));
-  for (const f of ["scripts/build_pdf.py", ...[site.photo, ...images].map((p) => "public" + p)]) {
+  for (const f of ["scripts/build_pdf.py", ...[site.photo, ...images, ...extraImages].map((p) => "public" + p)]) {
     const abs = path.join(ROOT, f);
     if (!fs.existsSync(abs)) continue;
     const buf = fs.readFileSync(abs);
