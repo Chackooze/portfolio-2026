@@ -25,7 +25,8 @@ export const site = {
   latestRole: "Graphic Designer at BAZNAS RI, Indonesia's national zakat agency, February to December 2026",
   studying: "Multimedia Engineering Technology, Politeknik Negeri Media Kreatif. Active 8th-semester student, on campus once or twice a month",
 
-  headline: ["I turn ideas", "into visual", "experiences."],
+  /** The first line: one role (the title) plus one piece of proof. The part between * * is highlighted. */
+  proof: "I redesigned the website of Indonesia's zakat agency: *91 pages* in Figma.",
 
   intro:
     "A product and multimedia designer who designs app flows and screens in Figma, then carries the same idea into campaign visuals, motion, 3D and video. Designing since 2020, most recently in-house at BAZNAS RI, Indonesia's national zakat agency, creating campaign and event visuals for a national audience.",

@@ -82,14 +82,14 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
         </div>
 
         {lead.length > 0 && (
-          <div className="mt-5 grid gap-x-8 gap-y-7 md:mt-6 md:gap-y-10 lg:grid-cols-2">
+          <div className="mt-5 grid gap-x-8 gap-y-8 md:mt-6 md:gap-y-12 lg:grid-cols-2">
             {lead.map((p, i) => (
               <Spotlight key={p.slug} project={p} index={i} onOpen={onOpen} />
             ))}
           </div>
         )}
 
-        <ul
+        {cards.length > 0 && <ul
           key={filter}
           className={`grid gap-x-3 gap-y-5 md:gap-x-6 md:gap-y-7 ${lead.length ? "mt-7 md:mt-10" : "mt-5 md:mt-6"} ${filter === "All" ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-2 lg:grid-cols-4"}`}
         >
@@ -98,7 +98,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
               <WorkCard project={p} index={lead.length + i} dense={filter === "All"} onOpen={onOpen} />
             </li>
           ))}
-        </ul>
+        </ul>}
 
         {filter !== "All" && (
           <button
@@ -109,7 +109,7 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
             }}
             className="mt-6 inline-flex md:mt-8 items-center gap-2 rounded-full border border-ink bg-bone px-6 py-3 font-semibold transition-colors hover:bg-lime hover:text-coal"
           >
-            Show all {projects.length} projects <ArrowDown className="h-4 w-4" />
+            {filter === "Featured" ? `More work: ${projects.length - lead.length} projects` : `Show all ${projects.length} projects`} <ArrowDown className="h-4 w-4" />
           </button>
         )}
       </div>
@@ -123,6 +123,8 @@ export default function Works({ onOpen }: { onOpen: (p: Project) => void }) {
 function Spotlight({ project: p, index, onOpen }: { project: Project; index: number; onOpen: (p: Project) => void }) {
   const h = p.highlight;
   if (!h) return null;
+  // the strongest project gets the full width
+  const big = index === 0;
   return (
     <button
       ref={reveal}
@@ -130,11 +132,11 @@ function Spotlight({ project: p, index, onOpen }: { project: Project; index: num
       data-cursor="VIEW"
       onClick={() => onOpen(p)}
       style={delay(index, 120)}
-      className="rv group block w-full self-start text-left"
-      aria-label={`View project details: ${p.title}, ${h.role}`}
+      className={`rv group block w-full self-start text-left ${big ? "lg:col-span-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8" : ""}`}
+      aria-label={`View project details: ${p.headline ?? p.title}, ${p.title}, ${h.role}`}
     >
-      <div className="grid grid-cols-3 gap-2">
-        <ProjectArt project={p} className="rv-wipe col-span-3 aspect-[16/9] rounded-2xl ring-1 ring-ink/10" sizes="(max-width: 1023px) 92vw, 660px" />
+      <div className={`grid grid-cols-3 gap-2 ${big ? "lg:col-span-8" : ""}`}>
+        <ProjectArt project={p} className="rv-wipe col-span-3 aspect-[16/9] rounded-2xl ring-1 ring-ink/10" sizes={big ? "(max-width: 1023px) 92vw, 890px" : "(max-width: 1023px) 92vw, 660px"} />
         {h.photos.map((src, i) => (
           <span key={src} style={delay(3 + index + i, 80)} className="rv-pop relative hidden aspect-[2/1] overflow-hidden rounded-lg ring-1 ring-ink/10 sm:block">
             <img
@@ -148,16 +150,17 @@ function Spotlight({ project: p, index, onOpen }: { project: Project; index: num
           </span>
         ))}
       </div>
+      <span className={`block ${big ? "lg:col-span-4" : ""}`}>
       <span className="rv-pop mt-3 inline-block rounded-full bg-lime px-2.5 py-0.5 text-[13px] md:mt-4 md:px-3 md:py-1 md:text-sm font-semibold text-coal ring-1 ring-ink">{h.role}</span>
       <span className="rv-up block" style={delay(3 + index, 80)}>
-        <span className="mt-2 flex items-start justify-between gap-4 text-lg font-bold leading-tight tracking-tight md:text-2xl">
-          <span>
-            {String(index + 1).padStart(2, "0")} / {p.title}
-          </span>
+        <span className={`mt-2 flex items-start justify-between gap-4 text-xl font-bold leading-tight tracking-tight ${big ? "md:text-4xl" : "md:text-3xl"}`}>
+          <span>{p.headline ?? p.title}</span>
           <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45" />
         </span>
-        <span className="mt-1 block text-sm text-ink/65">{h.when}</span>
+        <span className="mt-1.5 block text-[15px] font-semibold">{p.title}</span>
+        <span className="mt-0.5 block text-sm text-ink/65">{h.when}</span>
         <span className="mt-2 hidden max-w-xl text-[15px] md:block leading-relaxed text-ink/75">{h.text}</span>
+      </span>
       </span>
     </button>
   );

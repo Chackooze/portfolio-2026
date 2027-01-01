@@ -13,6 +13,8 @@ const letters = (word: string, from: number) =>
     </span>
   ));
 
+const [before, marked, after] = focus.proof.split("*");
+
 /** Also written into the page as plain HTML (src/prerender.tsx), so its animations never hide anything. */
 export default function Hero() {
   return (
@@ -24,7 +26,7 @@ export default function Hero() {
       <Splatter className="bottom-[22%] right-[-6%] h-80 w-80 md:h-[30rem] md:w-[30rem]" seed={11} />
 
       <h1 className="sr-only">
-        {site.fullName} · {focus.title}. {site.headline.join(" ")}
+        {site.fullName} · {focus.title}. {focus.proof.replaceAll("*", "")}
       </h1>
 
       {/* Full-width PORTFOLIO wordmark */}
@@ -35,7 +37,7 @@ export default function Hero() {
             {letters("PORT", 0)}
             {letters("FOLIO", 4)}
           </div>
-          <Badge text="PORTFOLIO ✦ JAKARTA ✦ 2027 ✦ " className="absolute hidden md:block right-[-4%] md:top-[max(-30%,-4.2svh)] md:h-[min(9.5vw,10rem)] md:w-[min(9.5vw,10rem)]" />
+          <Badge text="PORTFOLIO ✦ JAKARTA ✦ 2027 ✦ " className="absolute hidden md:block right-[-3%] md:top-[max(-30%,-4.2svh)] md:h-[min(9.5vw,10rem)] md:w-[min(9.5vw,10rem)]" />
         </div>
         <span aria-hidden className="script mt-5 block whitespace-nowrap pb-[0.08em] text-[10.5vw] leading-[1] md:mt-[clamp(1.25rem,4svh,2.5rem)] md:text-[min(5.2vw,clamp(4rem,9svh,5.75rem))]">
           {site.fullName}
@@ -49,8 +51,10 @@ export default function Hero() {
 
       {/* Bottom row */}
       <div className="wrap relative grid gap-4 pb-8 md:gap-6 md:pb-[clamp(1.5rem,4svh,2.5rem)] md:grid-cols-12 md:items-end">
-        <p className="script text-[2rem] leading-[1.02] md:col-span-5 md:text-5xl">
-          I turn ideas into <span className="mark px-1 text-coal">visual</span> experiences.
+        <p className="script text-[2rem] leading-[1.02] md:col-span-5 md:text-[2.75rem]">
+          {before}
+          <span className="mark whitespace-nowrap px-1 text-coal">{marked}</span>
+          {after}
         </p>
         <p className="max-w-md text-[15px] leading-relaxed text-ink/75 md:col-span-4">
           <span className="md:hidden">{site.introShort}</span>

@@ -111,7 +111,7 @@ test("At a glance opens the proof; the tabs and Show all list the right projects
     }
   }
   const cards = page.locator("#work button[aria-label^='View project details']");
-  await page.getByRole("button", { name: `Show all ${projects.length} projects` }).click();
+  await page.getByRole("button", { name: `More work: ${projects.length - 3} projects` }).click();
   await expect(cards).toHaveCount(projects.length);
   for (const c of categories) {
     await page.locator("#filters").getByTitle(c.name, { exact: true }).click();
@@ -261,6 +261,18 @@ test("desktop shows the lists and the story without a tap", async ({ page }) => 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
   await expect(page.getByText("Field Coordinator Division", { exact: true })).toBeVisible();
-  await page.goto("/#/work/baznas-rakornas-grand-awards");
-  await expect(page.locator("[role=dialog]").getByText("(B) Process")).toBeVisible();
+  await page.goto("/?d=1#/work/outbreak-last-hospital");
+  await expect(page.getByRole("button", { name: "How I made it" })).toBeHidden();
+});
+
+test("the three lead projects show three decisions, the process is one click away", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const slug of ["baznas-website-uiux", "baznas-rakornas-grand-awards", "framerent-camera-rental"]) {
+    await page.goto(`/?d=${slug}#/work/${slug}`);
+    const dialog = page.locator("[role=dialog]");
+    await expect(dialog.getByRole("heading", { name: "3 key decisions" })).toBeVisible();
+    await expect(dialog.getByText("(B) Process")).toBeHidden();
+    await dialog.getByRole("button", { name: "How I made it" }).click();
+    await expect(dialog.getByText("(B) Process")).toBeVisible();
+  }
 });

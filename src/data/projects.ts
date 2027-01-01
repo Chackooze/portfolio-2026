@@ -28,10 +28,10 @@ export const categories: { name: Category; short: string; items: string[] }[] = 
 ];
 
 /** "Selected Works" on the site and the Featured chapter of the PDF, in this order. */
-export const featuredSlugs = ["baznas-rakornas-grand-awards", "baznas-iconz", "baznas-website-uiux", "baznas-membasuh-luka-palestina", "framerent-camera-rental", "pijar-bottle-animation"];
+export const featuredSlugs = ["baznas-website-uiux", "baznas-rakornas-grand-awards", "framerent-camera-rental"];
 
 /** Order of the "All" tab after the featured projects; the rest follows by itself. */
-export const moreSlugs = ["outbreak-last-hospital", "aura-ar-art-assistant", "baznas-kurban-berkah-berdayakan-desa", "character-drawings", "lantai-b3-vr", "campus-ride-food-app", "cplus-serum-render", "baznas-plaques", "baznas-lumbung-pangan", "visual-novel-lms", "uas-2d-animation"];
+export const moreSlugs = ["baznas-iconz", "baznas-membasuh-luka-palestina", "pijar-bottle-animation", "outbreak-last-hospital", "aura-ar-art-assistant", "baznas-kurban-berkah-berdayakan-desa", "character-drawings", "lantai-b3-vr", "campus-ride-food-app", "cplus-serum-render", "baznas-plaques", "baznas-lumbung-pangan", "visual-novel-lms", "uas-2d-animation"];
 
 /** Chapter order in the PDF. */
 export const pdfCategoryOrder: Category[] = ["BAZNAS RI", "UI/UX Design", "3D", "Games", "Graphic Design", "Drawing & Illustration", "Video & Motion"];
@@ -71,6 +71,10 @@ export type Project = {
   outcome?: string;
   /** One line: what came out of it. Shown on the card and at the top of the project page. */
   result?: string;
+  /** What changed, in one line. Title of the large panel; `title` becomes the subtitle. */
+  headline?: string;
+  /** Up to three decisions, each with the screen that proves it. `steps` = tried, failed, so, result. Only real ones. */
+  decisions?: { title: string; text?: string; steps?: { tried: string; failed: string; so: string; result: string }; image: string }[];
   /** Text and photos for the large panel in Selected Works (see `spotlight` in focus.ts). */
   highlight?: { role: string; when: string; text: string; photos: string[] };
 };
@@ -251,6 +255,16 @@ export const projects: Project[] = [
 
   {
     slug: "framerent-camera-rental",
+    headline: "Camera rental, moved from chat to online checkout",
+    decisions: [
+      {
+        title: "Change the payment provider",
+        steps: { tried: "Midtrans for online payment.", failed: "it refused QRIS in production.", so: "moved the whole payment flow to DOKU.", result: "QRIS, e-wallets and virtual accounts, live on the site." },
+        image: "/projects/framerent/06-doku-payment.webp",
+      },
+      { title: "Count stock by date", text: "Stock is calculated for the exact rental dates, so two people can't book the last camera at once.", image: "/projects/framerent/05-catalog.webp" },
+      { title: "Ask for photo proof", text: "The renter uploads a photo at pickup and at return, and the admin checks it before closing the order.", image: "/projects/framerent/02-how-it-works.webp" },
+    ],
     highlight: {
       role: "UI/UX Designer & Full-Stack Developer",
       when: "Campus project · 2026 · Live",
@@ -567,6 +581,12 @@ export const projects: Project[] = [
 
   {
     slug: "baznas-rakornas-grand-awards",
+    headline: "One key visual, from the LED stage to the door signs",
+    decisions: [
+      { title: "One visual for every format", text: "Stage screens, speaker title cards, press backdrop and X-banners all come from the same key visual.", image: "/projects/rakornas/05-led-menag.webp" },
+      { title: "One contact point", text: "Logistics and sponsor requests came through me, so the six of us worked from one list of requirements.", image: "/projects/rakornas/01-press-backdrop.webp" },
+      { title: "Check the venue early", text: "I confirmed sizes with the hotel, and what could and could not be installed.", image: "/projects/rakornas/02-ballroom-signage.webp" },
+    ],
     result: "One key visual in use on stage, press, X-banners and signs at a three-day national event.",
     title: "Rakornas & Grand BAZNAS Awards 2026",
     category: "BAZNAS RI",
@@ -609,6 +629,12 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-iconz",
+    headline: "Ten years of a conference in one mark",
+    decisions: [
+      { title: "Three ideas, one shape", text: "The number 10, a rising chart and a globe-like ring merge, so the theme is visible in the mark itself.", image: "/projects/iconz/08-logo-philosophy.webp" },
+      { title: "Plan for every background", text: "Horizontal and vertical lockups, each in full color and negative.", image: "/projects/iconz/06-logo-negative.webp" },
+      { title: "Same mark, screen to door", text: "The identity runs from the conference website to the stage, registration desk and room signs.", image: "/projects/iconz/12-registration.webp" },
+    ],
     result: "Logo, website and venue visuals in use at the conference with IPB University.",
     title: "ICONZ 10: International Conference on Zakat",
     category: "BAZNAS RI",
@@ -681,6 +707,13 @@ export const projects: Project[] = [
 
   {
     slug: "baznas-membasuh-luka-palestina",
+    headline: "Aid labels and banners, used on the ground in Gaza",
+    highlight: {
+      role: "Graphic Designer",
+      when: "BAZNAS RI · 2026",
+      text: "I designed the Qurbani can label, roll-up banners, donor cards and Ramadan food-package labels for BAZNAS's humanitarian aid for Palestine.",
+      photos: ["/projects/palestine/02-can-handover.webp", "/projects/palestine/03-beneficiary-cans.webp", "/projects/palestine/07-ramadan-food-packages.webp"],
+    },
     result: "Labels and banners used on the ground in Gaza.",
     title: "Membasuh Luka Palestina",
     category: "BAZNAS RI",
@@ -754,9 +787,15 @@ export const projects: Project[] = [
   },
   {
     slug: "baznas-website-uiux",
+    headline: "Paying zakat comes first, across 91 redesigned pages",
+    decisions: [
+      { title: "Lead with paying zakat", text: "The homepage opens with the two things most visits are for: paying zakat and finding a program.", image: "/projects/baznas-web/01-home-hero.webp" },
+      { title: "Show where the money goes", text: "A live distribution dashboard and a program map put the reach of each program on the homepage.", image: "/projects/baznas-web/02-home-map.webp" },
+      { title: "Work out the amount on the site", text: "A zakat calculator sits inside the flow, before the payment methods and confirmation.", image: "/projects/baznas-web/05-zakat-calculator.webp" },
+    ],
     highlight: {
       role: "UI/UX & Graphic Designer",
-      when: "BAZNAS RI · 2026 · Figma",
+      when: "BAZNAS RI · 2026 · Figma design",
       text: "I redesigned the official BAZNAS website: the homepage, zakat education, program news and the full payment flow, from choosing a zakat type to picking a payment method.",
       photos: ["/projects/baznas-web/03-pay-zakat.webp", "/projects/baznas-web/04-payment-method.webp", "/projects/baznas-web/05-zakat-calculator.webp"],
     },

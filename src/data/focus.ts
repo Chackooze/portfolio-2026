@@ -14,14 +14,16 @@ export type Focus = {
   /** "" = main site, otherwise the address: /<path> */
   path: string;
   title: string;
+  /** First line a recruiter reads: one piece of proof. The part between * * is highlighted. */
+  proof: string;
   intro: string;
   /** About: "I'm <name>, <aboutRole>" */
   aboutRole: string;
   aboutLead: string;
   aboutText: string;
-  /** Selected Works, in this order. Two large panels plus four cards fill the grid. */
+  /** Selected Works, in this order: the three strongest. Everything else sits behind "More work". */
   featured: string[];
-  /** How many of the first featured projects get a large panel (they need `highlight` in projects.ts). */
+  /** How many of the first featured projects get a large panel (they need `highlight` and `headline` in projects.ts). */
   spotlight: number;
   disciplines: string[];
   rotatingWords: string[];
@@ -35,13 +37,14 @@ export type Focus = {
 export const mainFocus: Focus = {
   path: "",
   title: site.title,
+  proof: site.proof,
   intro: site.intro,
   aboutRole: "product & multimedia designer",
   aboutLead: "Users first, then pixels.",
   aboutText:
     "I map the user flow, design the screens in Figma and turn them into a clickable prototype. Then I carry the same system into campaign visuals, motion, 3D and video, so the product and its launch look like one brand.",
   featured: featuredSlugs,
-  spotlight: 2,
+  spotlight: 3,
   disciplines,
   rotatingWords,
   showCode: true,
@@ -54,14 +57,15 @@ export const focusPages: Focus[] = [
   {
     path: "uiux",
     title: "UI/UX & Product Designer",
+    proof: site.proof,
     intro:
       "A UI/UX and product designer who maps the flow, designs the screens in Figma and can build them too. Recent work: the BAZNAS Website 2.0 redesign and FrameRent, a camera rental web app I designed and developed end to end.",
     aboutRole: "UI/UX & product designer",
     aboutLead: "Users first, then pixels.",
     aboutText:
       "I map the user flow, design the screens in Figma and turn them into a clickable prototype. I also write frontend and backend code, so I design with real states, real data and real constraints in mind.",
-    featured: ["baznas-website-uiux", "framerent-camera-rental", "aura-ar-art-assistant", "baznas-iconz", "campus-ride-food-app", "visual-novel-lms"],
-    spotlight: 2,
+    featured: ["baznas-website-uiux", "framerent-camera-rental", "baznas-iconz"],
+    spotlight: 3,
     disciplines: ["Product Design (UI/UX)", "Mobile & Web App Design", "Figma Prototyping", "Web & App Development", "Branding & Logo Design"],
     rotatingWords: ["products", "interfaces", "user flows", "prototypes", "web apps"],
     showCode: true,
@@ -71,6 +75,7 @@ export const focusPages: Focus[] = [
   {
     path: "graphic",
     title: "Graphic & Brand Designer",
+    proof: "I was in charge of branding *a national event* with a team of six.",
     intro:
       "A graphic and brand designer for campaigns, events and identities. Designing since 2020, most recently in-house at BAZNAS RI, Indonesia's national zakat agency, creating campaign and event visuals for a national audience.",
     aboutRole: "graphic & brand designer",
@@ -81,11 +86,8 @@ export const focusPages: Focus[] = [
       "baznas-rakornas-grand-awards",
       "baznas-iconz",
       "baznas-membasuh-luka-palestina",
-      "baznas-office-branding",
-      "baznas-lumbung-pangan",
-      "baznas-daily-design",
     ],
-    spotlight: 2,
+    spotlight: 3,
     disciplines: ["Campaign & Key Visual Design", "Branding & Logo Design", "Event Branding", "Character Design & Illustration", "Motion Graphics & Video Editing", "3D Product Rendering & Animation"],
     rotatingWords: ["campaigns", "identities", "key visuals", "events", "posters"],
     showCode: false,

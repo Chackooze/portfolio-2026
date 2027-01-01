@@ -1,9 +1,13 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { categories, projects, type Project } from "../data/projects";
+import { focus } from "../data/focus";
+import { categories, moreSlugs, projects, type Project } from "../data/projects";
 import { galleryLayout, sizeOf } from "../lib/images";
 import { Folder } from "./Decor";
 import ProjectArt from "./ProjectArt";
+
+/** "Next project" goes from the strongest project to the rest. */
+const order = [...new Set([...focus.featured, ...moreSlugs, ...projects.map((p) => p.slug)])].map((s) => projects.find((p) => p.slug === s)!);
 
 /** Project page in a dialog. The entrance animations are CSS. */
 export default function ProjectModal({ project, onClose, onNavigate }: { project: Project | null; onClose: () => void; onNavigate: (p: Project) => void }) {
@@ -44,11 +48,12 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
     }
   }, [project]);
 
-  const idx = project ? projects.findIndex((p) => p.slug === project.slug) : -1;
+  const idx = project ? order.findIndex((p) => p.slug === project.slug) : -1;
   // the cover is already shown at the top (unless a video takes its place)
-  const gallery = project?.gallery?.filter((g) => project.video || project.clips || g !== project.cover) ?? [];
+  const shown = project?.decisions?.map((d) => d.image) ?? [];
+  const gallery = project?.gallery?.filter((g) => !shown.includes(g) && (project.video || project.clips || g !== project.cover)) ?? [];
   const pairs = project?.category !== "UI/UX Design";
-  const next = idx >= 0 ? projects[(idx + 1) % projects.length] : null;
+  const next = idx >= 0 ? order[(idx + 1) % order.length] : null;
 
   if (!project) return null;
   return (
@@ -96,6 +101,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <h2 id="project-title" className="wide mt-2 text-[1.4rem] md:mt-3 md:text-4xl">
                     {project.title}
                   </h2>
+                  {project.headline && <p className="mt-2 max-w-2xl text-lg font-semibold leading-snug md:mt-3 md:text-2xl">{project.headline}</p>}
                   <Description text={project.description} />
                   {project.result && (
                     <p className="mt-3 max-w-xl border-l-4 md:mt-4 border-lime pl-3 text-[15px] leading-snug md:leading-relaxed">
@@ -120,9 +126,39 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                   <ProjectArt project={project} className="aspect-[16/9] w-full border-b border-ink max-md:-order-1" hoverZoom={false} eager />
                 )}
 
+                {/* Key decisions: what I chose, why, and the screen that proves it */}
+                {project.decisions && (
+                  <section className="pad border-b border-ink py-6 md:py-12">
+                    <h3 className="text-xl font-bold tracking-tight md:text-2xl">{project.decisions.length} key decisions</h3>
+                    <ol className="mt-4 space-y-7 md:mt-6 md:space-y-8">
+                      {project.decisions.map((d, i) => (
+                        <li key={d.title} className="grid gap-3 md:grid-cols-2 md:items-center md:gap-8">
+                          <img src={d.image} {...sizeOf(d.image)} alt={`${project.title} · ${d.title}`} loading="lazy" decoding="async" className="w-full rounded-xl ring-1 ring-ink/10" />
+                          <div>
+                            <h4 className="text-lg font-bold leading-tight">
+                              <span className="mr-2 rounded-full bg-lime px-2 py-0.5 text-sm text-coal">{i + 1}</span>
+                              {d.title}
+                            </h4>
+                            {d.text && <p className="mt-2 text-[15px] leading-relaxed text-ink/75">{d.text}</p>}
+                            {d.steps && (
+                              <dl className="mt-2 space-y-1.5 text-[15px] leading-snug">
+                                {([["We tried", d.steps.tried], ["It failed because", d.steps.failed], ["So I", d.steps.so], ["The result:", d.steps.result]] as const).map(([k, v]) => (
+                                  <div key={k}>
+                                    <dt className="inline font-semibold">{k}</dt> <dd className="inline text-ink/75">{v}</dd>
+                                  </div>
+                                ))}
+                              </dl>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+
                 {/* Story (optional) */}
                 {(project.challenge || project.process?.length) && (
-                  <Story>
+                  <Story folded={!!project.decisions}>
                     {project.challenge && (
                       <div className="pad pb-5 md:col-span-5 md:py-14">
                         <div className="eyebrow">(A) Challenge</div>
@@ -281,16 +317,16 @@ function Description({ text }: { text: string }) {
   );
 }
 
-/** Challenge, process and outcome: closed on phones until tapped, always open from md. */
-function Story({ children }: { children: ReactNode }) {
+/** Challenge, process and outcome: closed on phones until tapped. On desktops too when the key decisions already tell the story (`folded`). */
+function Story({ folded, children }: { folded: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <section className="border-b border-ink">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="pad flex w-full items-center justify-between py-3.5 text-left font-bold md:hidden">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`pad flex w-full items-center justify-between py-3.5 text-left font-bold ${folded ? "" : "md:hidden"}`}>
         How I made it
         <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
-      <div className={`md:grid md:grid-cols-12 ${open ? "animate-fade pt-1" : "max-md:hidden"}`}>{children}</div>
+      <div className={`md:grid md:grid-cols-12 ${open ? "animate-fade pt-1" : folded ? "!hidden" : "max-md:hidden"}`}>{children}</div>
     </section>
   );
 }
