@@ -142,7 +142,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: { project
                             {d.text && <p className="mt-2 text-[15px] leading-relaxed text-ink/75">{d.text}</p>}
                             {d.steps && (
                               <dl className="mt-2 space-y-1.5 text-[15px] leading-snug">
-                                {([["We tried", d.steps.tried], ["It failed because", d.steps.failed], ["So I", d.steps.so], ["The result:", d.steps.result]] as const).map(([k, v]) => (
+                                {d.steps.map(([k, v]) => (
                                   <div key={k}>
                                     <dt className="inline font-semibold">{k}</dt> <dd className="inline text-ink/75">{v}</dd>
                                   </div>

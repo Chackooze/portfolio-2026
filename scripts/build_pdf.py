@@ -113,6 +113,7 @@ a{color:inherit}
 .txt dl{display:grid;border-top:1.5px solid #111}
 .txt dt{color:#1119}
 .txt dd,.txt .link{font-weight:600}
+.dec{position:absolute;overflow:hidden}.dec h4{font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}.dec i{font-style:normal;background:#D7F55A;border-radius:99px;padding:2px 13px;margin-right:12px;font-size:.8em}.dec p{line-height:1.34;margin-top:6px}
 .cover{background:#F4F5F1}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);background:#CFEAF9}
 .o{color:#D7F55A;-webkit-text-stroke:.017em #111}
@@ -129,6 +130,7 @@ WIDE = """
 .page{width:1920px;height:1080px}
 .label{font-size:16px}
 .foot{left:96px;right:96px;bottom:40px}.foot .label{font-size:14px}
+.dec h4{font-size:30px}.dec p{font-size:24px}
 .cap{font-size:20px}.cap b{font-size:23px}
 .hd{position:absolute;left:96px;right:96px;top:60px}
 .hd h3{font-weight:800;font-size:46px;letter-spacing:-.035em}.hd p{font-size:23px;color:#111b;margin-top:6px}
@@ -157,6 +159,7 @@ TALL = """
 .page{width:1080px;height:1350px}
 .label{font-size:20px}
 .foot{left:64px;right:64px;bottom:30px}.foot .label{font-size:16px}
+.dec h4{font-size:31px}.dec p{font-size:24px}
 .cap{font-size:23px}.cap b{font-size:27px}
 .hd{position:absolute;left:64px;right:64px;top:52px}
 .hd h3{font-weight:800;font-size:56px;letter-spacing:-.035em;line-height:1.05}.hd p{font-size:28px;color:#111b;margin-top:8px}
@@ -248,17 +251,32 @@ def build(tall: bool) -> list[str]:
         text = "Full project on my website" if "/#/" in url else url.replace("https://", "").rstrip("/")
         link = "" if tall else f'<div class="link">↗ <a href="{e(url)}">{e(text)}</a></div>'
         items = [{"src": img(x), "play": bool(p.get("video")) and i == 0, "url": url if p.get("video") else ""} for i, x in enumerate(pics)]
-        add("", grid(items, *box) + f"""<div class="txt fit"><span class="tag label">{e(label)}</span><h2>{e(p["title"])}</h2><div class="type">{e(p["type"])}{" · " + e(str(p["year"])) if tall else ""}</div>
+        add("", grid(items, *box) + f"""<div class="txt fit"><span class="tag label">{e(label)}</span><h2>{e(p.get("headline") or p["title"])}</h2><div class="type">{e(p["title"] + " · " if p.get("headline") else "")}{e(p["type"])}{" · " + e(str(p["year"])) if tall else ""}</div>
 <p class="desc">{e(p["description"])}</p>{f'<p class="res"><b>{e(p.get("resLabel", "Result"))}:</b> {e(result)}</p>' if result else ""}
 <dl>{rows}</dl>{link}</div>""", label)
+
+    def choices(slug: str, label: str):
+        """The decisions of a project, each next to the screen that proves it."""
+        p, out = BY[slug], ""
+        ds = p["decisions"]
+        ys = [200]  # tall: a decision told in steps needs more room
+        for d in ds:
+            ys.append(ys[-1] + (480 if d.get("steps") else 345 if not any(x.get("steps") for x in ds) else 300))
+        for i, d in enumerate(ds):
+            src = img(d["image"], 1300)
+            r = ratio(src)
+            body = f'<p>{e(d["text"])}</p>' if d.get("text") else "".join(f"<p><b>{e(k)}</b> {e(v)}</p>" for k, v in d["steps"])
+            bw, bh = (430, 284) if tall else (556, 360)
+            w, h = (bw, bw / r) if r > bw / bh else (bh * r, bh)
+            x, y = (M, ys[i]) if tall else (M + i * 586, 200)
+            tx, ty = (x + bw + 32, y) if tall else (x, y + bh + 24)
+            out += f'<img class="gi" src="{src}" style="left:{x}px;top:{y + (0 if tall else bh - h):.0f}px;width:{w:.0f}px;height:{h:.0f}px">'
+            out += f'<div class="dec" style="left:{tx}px;top:{ty}px;width:{W - M - tx if tall else bw}px;height:{ys[i + 1] - ys[i] - 12 if tall else 400}px"><h4><i>{i + 1}</i>{e(d["title"])}</h4>{body}</div>'
+        add("", f'<div class="hd"><h3>{len(ds)} key decisions</h3><p>{e(p["title"])}</p></div>{out}', label)
 
     def group(title: str, sub: str, items: list[dict], label: str, cap: int):
         top = 185 if tall else 175
         add("", f'<div class="hd"><h3>{e(title)}</h3><p>{e(sub)}</p></div>' + grid(items, M, top, W - 2 * M, H - top - (80 if tall else 84), cap), label)
-
-    def shots(slug: str, n: list[int], title: str, sub: str, label: str):
-        g = BY[slug]["gallery"]
-        group(title, sub, [{"src": img(g[i], 1300)} for i in n], label, 0)
 
     def tile(slug: str, sub: str, title: str = "", src: str = "") -> dict:
         p = BY[slug]
@@ -276,18 +294,9 @@ def build(tall: bool) -> list[str]:
 
     # 3-10 the four main projects, two pages each
     b, u = "BAZNAS RI", "UI/UX Design"
-    s = "baznas-rakornas-grand-awards"
-    case(BY[s], [BY[s]["cover"]], b)
-    shots(s, [0, 1, 4, 6, 8, 9], "One key visual, everywhere", "Press backdrop, signage, LED title cards, X-banners and plaque", b)
-    s = "baznas-iconz"
-    case(BY[s], [BY[s]["cover"]], b)
-    shots(s, [0, 1, 4, 6, 8, 10], "From logo to venue", "Logo, conference website, stage and room signage", b)
-    s = "baznas-website-uiux"
-    case(BY[s], [BY[s]["cover"]], u)
-    shots(s, [0, 1, 2, 3, 4, 5], "Before, after and the zakat flow", "The old and new homepage, the program map, payment and calculator", u)
-    s = "framerent-camera-rental"
-    case(BY[s], [BY[s]["cover"]], u)
-    shots(s, [0, 1, 2, 3, 4, 5], "From browsing to handover", "Landing page, catalog, DOKU payment, admin dashboard, how it works and login", u)
+    for s, c in [("baznas-website-uiux", u), ("baznas-rakornas-grand-awards", b), ("framerent-camera-rental", u), ("baznas-iconz", b)]:
+        case(BY[s], [BY[s]["cover"]], c)
+        choices(s, c)
 
     # 11-12 the rest of BAZNAS
     s = "baznas-membasuh-luka-palestina"
@@ -341,7 +350,7 @@ def build(tall: bool) -> list[str]:
 FIT = """() => { const bad = []; document.querySelectorAll('.fit').forEach((t, i) => { let f = 1;
   while (t.scrollHeight > t.clientHeight + 1 && f > .75) { f -= .02; t.style.setProperty('--f', f); }
   if (f < 1) bad.push([t.querySelector('h2').innerText, +f.toFixed(2)]); });
-  document.querySelectorAll('.cap').forEach((c) => c.scrollHeight > c.clientHeight + 2 && bad.push(['caption', c.innerText])); return bad; }"""
+  document.querySelectorAll('.cap,.dec').forEach((c) => c.scrollHeight > c.clientHeight + 2 && bad.push(['caption', c.innerText])); return bad; }"""
 
 EXTRA = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 with sync_playwright() as pw:

@@ -73,8 +73,8 @@ export type Project = {
   result?: string;
   /** What changed, in one line. Title of the large panel; `title` becomes the subtitle. */
   headline?: string;
-  /** Up to three decisions, each with the screen that proves it. `steps` = tried, failed, so, result. Only real ones. */
-  decisions?: { title: string; text?: string; steps?: { tried: string; failed: string; so: string; result: string }; image: string }[];
+  /** Up to three decisions, each with the screen that proves it. `steps` = [bold start, rest] per line: plan, why it changed, what I did, result. Only real ones. */
+  decisions?: { title: string; text?: string; steps?: [string, string][]; image: string }[];
   /** Text and photos for the large panel in Selected Works (see `spotlight` in focus.ts). */
   highlight?: { role: string; when: string; text: string; photos: string[] };
 };
@@ -259,7 +259,12 @@ export const projects: Project[] = [
     decisions: [
       {
         title: "Change the payment provider",
-        steps: { tried: "Midtrans for online payment.", failed: "it refused QRIS in production.", so: "moved the whole payment flow to DOKU.", result: "QRIS, e-wallets and virtual accounts, live on the site." },
+        steps: [
+          ["We tried", "Midtrans for online payment."],
+          ["It failed because", "it refused QRIS in production."],
+          ["So I", "moved the whole payment flow to DOKU."],
+          ["The result:", "QRIS, e-wallets and virtual accounts, live on the site."],
+        ],
         image: "/projects/framerent/06-doku-payment.webp",
       },
       { title: "Count stock by date", text: "Stock is calculated for the exact rental dates, so two people can't book the last camera at once.", image: "/projects/framerent/05-catalog.webp" },
@@ -583,9 +588,18 @@ export const projects: Project[] = [
     slug: "baznas-rakornas-grand-awards",
     headline: "One key visual, from the LED stage to the door signs",
     decisions: [
+      {
+        title: "Drop the gate and the exhibition",
+        steps: [
+          ["We planned", "a large welcome gate and an exhibition about the journey of zakat."],
+          ["It didn't fit because", "it got in the way of the guest flow. Many guests were older and would rather rest in their rooms than walk around."],
+          ["So we", "dropped both."],
+          ["The result:", "the branding went where guests already were: the stage, the press area and the signs on their way."],
+        ],
+        image: "/projects/rakornas/02-ballroom-signage.webp",
+      },
       { title: "One visual for every format", text: "Stage screens, speaker title cards, press backdrop and X-banners all come from the same key visual.", image: "/projects/rakornas/05-led-menag.webp" },
       { title: "One contact point", text: "Logistics and sponsor requests came through me, so the six of us worked from one list of requirements.", image: "/projects/rakornas/01-press-backdrop.webp" },
-      { title: "Check the venue early", text: "I confirmed sizes with the hotel, and what could and could not be installed.", image: "/projects/rakornas/02-ballroom-signage.webp" },
     ],
     result: "One key visual in use on stage, press, X-banners and signs at a three-day national event.",
     title: "Rakornas & Grand BAZNAS Awards 2026",
@@ -789,9 +803,18 @@ export const projects: Project[] = [
     slug: "baznas-website-uiux",
     headline: "Paying zakat comes first, across 91 redesigned pages",
     decisions: [
-      { title: "Lead with paying zakat", text: "The homepage opens with the two things most visits are for: paying zakat and finding a program.", image: "/projects/baznas-web/01-home-hero.webp" },
+      {
+        title: "Redesign around new programs",
+        steps: [
+          ["We had", "a first structure and look for the site."],
+          ["It had to change because", "BAZNAS moved to 13 new programs, and new leadership brought new policies."],
+          ["So I", "reworked the flow, added buttons the donor services team asked for, and matched the look to the brand manual."],
+          ["The result:", "all 13 programs sit first in the menu, with paying zakat always one click away."],
+        ],
+        image: "/projects/baznas-web/01-home-hero.webp",
+      },
+      { title: "Lead with paying zakat", text: "The homepage opens with the two things most visits are for: paying zakat and finding a program.", image: "/projects/baznas-web/03-pay-zakat.webp" },
       { title: "Show where the money goes", text: "A live distribution dashboard and a program map put the reach of each program on the homepage.", image: "/projects/baznas-web/02-home-map.webp" },
-      { title: "Work out the amount on the site", text: "A zakat calculator sits inside the flow, before the payment methods and confirmation.", image: "/projects/baznas-web/05-zakat-calculator.webp" },
     ],
     highlight: {
       role: "UI/UX & Graphic Designer",
